@@ -11,6 +11,7 @@
 // allowed for programmatic draws; the importer retains its stricter policy.
 inline void validateDrawItems(std::span<const DrawItem> items) {
     for (size_t i=0; i<items.size(); ++i) {
+        validateArt(items[i].art);
         const auto& m=items[i].object.model;
         auto invalid=[&] { throw std::invalid_argument("Invalid model transform for draw " + std::to_string(i) + " mesh " + std::to_string(items[i].mesh)); };
         for (int c=0;c<4;++c) for(int r=0;r<4;++r)

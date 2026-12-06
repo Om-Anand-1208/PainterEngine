@@ -15,7 +15,7 @@ public:
     Renderer(const Renderer&) = delete;
     Renderer& operator=(const Renderer&) = delete;
 
-    void initialize(const MeshRegistry& registry, const Materials& materials, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, bool benchmark = false);
+    void initialize(const MeshRegistry& registry, const Materials& materials, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, bool benchmark = false, bool painterly = false);
     bool draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items);
     void waitIdle();
     void reportTimings();
@@ -43,6 +43,7 @@ private:
     size_t nextFrame_{};
     bool recreate_{true};
     bool lighting_{};
+    bool painterly_{};
     LightConfig light_{};
     VkQueryPool queryPool_{};
     uint32_t timestampBits_{};

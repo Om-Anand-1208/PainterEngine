@@ -36,6 +36,11 @@ int main(int,char**) {
             catch(const std::invalid_argument& e) { rejected=std::string(e.what()).find("draw 0 mesh 0")!=std::string::npos; }
             if(!rejected) throw std::runtime_error("Renderer accepted singular transform");
             item.object.model=glm::mat4(1);
+            item.art.scales.x=-1; rejected=false;
+            try { renderer.draw(window.drawableSize(),false,camera,std::span(&item,1)); }
+            catch(const std::invalid_argument&) { rejected=true; }
+            if(!rejected) throw std::runtime_error("Invalid artistic data accepted");
+            item.art=ArtProfile{};
             bool presented=false;
             for(int i=0;i<30 && !presented;++i) presented=renderer.draw(window.drawableSize(),false,camera,std::span(&item,1));
             if(!presented) throw std::runtime_error("Renderer failed to recover");

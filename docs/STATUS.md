@@ -270,3 +270,9 @@ M5A continuation checks pass: invalid programmatic normals and unsafe models are
 ## M5 directional lighting and shadows — current status
 
 The specified Linux M5 tests passed. Hard directional shadows use per-frame sampled depth and a fitted local light projection; the original M5A and M4-R tests remain in the 25/25 final Debug, Release and Clang suites. The CPU sanitizer suite passed 15/15. Intel and llvmpipe production-path colour/depth readback, 19 resource failpoints and shadow presentation passed; native Wayland and XWayland lifecycle checks completed. Optional PCF, D16 fallback, Windows, Android, split queues, other GPUs and device loss remain untested. M6 has not started. See [M5_REPORT.md](M5_REPORT.md) for timings, screenshots, exact evidence and bias limits. Earlier M5 incomplete statements are historical and superseded by this section.
+
+## M6 experimental painterly rendering — current status
+
+M6 adds object-local two-scale procedural surface marks, footprint fading, independent neutral/stone/foliage/wood draw profiles, an art lab and standard/painterly comparisons. Existing legacy, lit and shadow paths remain available. Final verification, actual captures, performance and limitations are recorded in [M6_REPORT.md](M6_REPORT.md). M7 has not started.
+
+**M6 gate: INCOMPLETE for final visual acceptance.** Recorded-frame and numerical checks pass, but continuous interactive inspection for flicker/crawling is pending. The measured painterly GPU medians exceed the advisory 2× target (about 6.39× lit and 2.93× shadow in this short matched Release test); see [M6_REPORT.md](M6_REPORT.md) for the exact data, images and limitations. No M7 work has begun.

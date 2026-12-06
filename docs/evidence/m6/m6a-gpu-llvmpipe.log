@@ -1,0 +1,26 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+Neutral within 3 bytes; repeated art identical; varied pixels 143 / 256
+different seed pixels 167
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+Rigid object+camera transform max byte difference 0
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+Art ROI near deviation std 4.35217 far 0.552771
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

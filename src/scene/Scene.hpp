@@ -1,6 +1,7 @@
 #pragma once
 
 #include <glm/glm.hpp>
+#include "scene/Art.hpp"
 #include <cstdint>
 #include <cstddef>
 #include <vector>
@@ -24,10 +25,12 @@ struct ObjectData {
     glm::vec4 tint;
 };
 static_assert(sizeof(ObjectData) == 80 && offsetof(ObjectData, tint) == 64);
+static_assert(sizeof(ObjectData) + sizeof(ArtProfile) <= 128);
 
 struct DrawItem {
     uint32_t mesh;
     ObjectData object;
     uint32_t material{};
+    ArtProfile art{};
 };
 std::vector<DrawItem> makeScene();

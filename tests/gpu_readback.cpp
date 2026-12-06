@@ -59,7 +59,7 @@ struct Diagnostic {
     }
 
     void init(bool unlit = false, bool explicitLod = false, const ImportedScene* arch = nullptr,
-              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1)) {
+              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1), bool painterly = false) {
         lightMatrix = lightProjection;
         if (shadowSize) { shadows=std::make_unique<ShadowPass>(device); shadows->initialize(shadowSize,std::filesystem::path(SDL_GetBasePath())/"shaders"); }
         VkFormatProperties fp;
@@ -161,6 +161,9 @@ struct Diagnostic {
         cancellation.vertices[0].normal = cancellation.vertices[3].normal = {0,0,17};
         cancellation.vertices[1].normal = cancellation.vertices[2].normal = {0,0,-15};
         registry.add(std::move(cancellation),"normal cancellation",true);
+        auto largeCoordinates=quad;
+        for(auto& vertex:largeCoordinates.vertices) vertex.position+=glm::vec3(1e6f,-1e6f,0);
+        registry.add(std::move(largeCoordinates),"bounded art coordinates",true);
         if (arch) registry = arch->meshes;
         meshes.upload(device,pool,registry);
 
@@ -203,7 +206,7 @@ struct Diagnostic {
         check(vkCreateImageView(device.logical,&vi,nullptr,&view),"create diagnostic view");
         depth.create(device,extent,device.depthFormat);
         pipeline.initialize(ii.format,device.depthFormat,cameraLayout,textures.layout(),
-            std::filesystem::path(SDL_GetBasePath())/"shaders",VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,unlit,explicitLod,depthOutput,lighting,shadows ? shadows->descriptorLayout() : VK_NULL_HANDLE);
+            std::filesystem::path(SDL_GetBasePath())/"shaders",VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,unlit,explicitLod,depthOutput,lighting,shadows ? shadows->descriptorLayout() : VK_NULL_HANDLE,painterly);
         VkImageView attachments[]{view,depth.view};
         VkFramebufferCreateInfo fi{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
         fi.renderPass=pipeline.renderPass(); fi.attachmentCount=2; fi.pAttachments=attachments;

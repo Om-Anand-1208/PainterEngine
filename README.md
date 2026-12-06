@@ -67,3 +67,14 @@ The project vision and milestone sequence live in [VISION.md](docs/VISION.md) an
 SDL3, GLM, libpng and the Vulkan loader are system dependencies. libpng uses the libpng license. The test suite also uses Python 3. Vendored cgltf v1.15 is MIT licensed with provenance in `third_party/cgltf/README.md`. GLM is MIT licensed. SDL uses the zlib license for its core, and the Vulkan headers and loader use Apache-2.0. CMake (BSD-3-Clause core), Ninja (Apache-2.0) and glslang (mixed licenses) are build tools. The debug layer and optional SPIRV-Tools verifier use Apache-2.0 for their core. Distribution packages include additional component notices. The Fedora package license identifiers for this machine are recorded in [STATUS.md](docs/STATUS.md#licenses).
 
 M5 provides linear directional and ambient light and hard directional shadows. Legacy remains the default. Run `./build/debug/painter_engine --scene lighting --lighting shadow --shadow-size 1024` or use `--lighting lit`; shadow sizes 512, 1024 and 2048 are supported when the device supports sampled depth. Use `--benchmark --frames 150` to report GPU timestamps after 30 warmup frames. See the [M5 report](docs/M5_REPORT.md) for tests and limitations.
+
+M6 adds an experimental object-local painterly mode alongside the default standard renderer:
+
+```sh
+./build/debug/painter_engine --scene art --lighting shadow --art painterly --art-view mid
+./build/debug/painter_engine --scene art --lighting shadow --art standard --art-view mid
+./build/debug/painter_engine --asset assets/demo/m4/arch_stipple.glb --lighting shadow --art painterly --art-profile stone
+./build/debug/painter_engine --scene art --lighting shadow --art painterly --art-sweep --frames 300
+```
+
+`--art-view` accepts `close`, `mid`, `far` or `grazing` for the art lab. `--art-profile` applies `neutral`, `stone`, `foliage` or `wood` to imported assets and requires painterly mode. Painterly mode requires `--lighting lit` or `--lighting shadow`; legacy plus painterly is rejected. Marks use mesh-local coordinates, so translation and rotation carry them with the object; object scaling stretches them. See [M6 report](docs/M6_REPORT.md) for comparisons, GPU costs and visual limitations.

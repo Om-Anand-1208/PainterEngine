@@ -36,7 +36,8 @@ private:
 }
 
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
-                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout) {
+                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly) {
+    painterly_ = painterly;
     VkAttachmentDescription colour{};
     colour.format = format;
     colour.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -75,7 +76,7 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     check(vkCreateRenderPass(device_, &renderPass, nullptr, &pass_), "create render pass");
 
     Shader vert(device_, shaderDir / "scene.vert.spv");
-    Shader frag(device_, shaderDir / (shadowLayout ? "shadow_scene.frag.spv" : "scene.frag.spv"));
+    Shader frag(device_, shaderDir / (painterly ? (shadowLayout ? "art_shadow.frag.spv" : "art_lit.frag.spv") : (shadowLayout ? "shadow_scene.frag.spv" : "scene.frag.spv")));
     std::array stages{vert.stage(VK_SHADER_STAGE_VERTEX_BIT), frag.stage(VK_SHADER_STAGE_FRAGMENT_BIT)};
     const VkBool32 flags[]{diagnosticUnlit ? VK_TRUE : VK_FALSE, explicitLod ? VK_TRUE : VK_FALSE,
         diagnosticDepth ? VK_TRUE : VK_FALSE, lighting ? VK_TRUE : VK_FALSE};
@@ -84,12 +85,12 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     VkSpecializationInfo specialization{4, map, sizeof(flags), flags};
     stages[1].pSpecializationInfo = &specialization;
     VkPipelineLayoutCreateInfo layout{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
-    VkPushConstantRange object{VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(ObjectData)};
+    VkPushConstantRange object[]{ {VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(ObjectData)}, {VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(ArtProfile)} };
     VkDescriptorSetLayout layouts[]{cameraLayout, textureLayout, shadowLayout};
     layout.setLayoutCount = shadowLayout ? 3 : 2;
     layout.pSetLayouts = layouts;
-    layout.pushConstantRangeCount = 1;
-    layout.pPushConstantRanges = &object;
+    layout.pushConstantRangeCount = painterly ? 2 : 1;
+    layout.pPushConstantRanges = object;
     check(vkCreatePipelineLayout(device_, &layout, nullptr, &layout_), "create pipeline layout");
     VkPipelineVertexInputStateCreateInfo input{VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO};
     VkVertexInputBindingDescription binding{0, sizeof(Vertex), VK_VERTEX_INPUT_RATE_VERTEX};
@@ -166,6 +167,7 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
         auto textureSet = draw.textures.set(item.material);
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 1, 1, &textureSet, 0, nullptr);
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(item.object), &item.object);
+        if (painterly_) vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(item.art), &item.art);
         draw.meshes.draw(cmd, static_cast<MeshId>(item.mesh));
     }
     vkCmdEndRenderPass(cmd);

@@ -19,7 +19,7 @@ public:
     Pipeline(const Pipeline&) = delete;
     Pipeline& operator=(const Pipeline&) = delete;
 
-    void initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, VkImageLayout finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, bool diagnosticUnlit = false, bool explicitLod = false, bool diagnosticDepth = false, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE);
+    void initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, VkImageLayout finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, bool diagnosticUnlit = false, bool explicitLod = false, bool diagnosticDepth = false, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false);
     void record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D extent, const SceneDraw& draw) const;
     VkRenderPass renderPass() const { return pass_; }
 
@@ -28,4 +28,5 @@ private:
     VkRenderPass pass_{};
     VkPipelineLayout layout_{};
     VkPipeline pipeline_{};
+    bool painterly_{};
 };

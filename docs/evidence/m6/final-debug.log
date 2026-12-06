@@ -1,0 +1,63 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+      Start  1: art_cpu
+ 1/27 Test  #1: art_cpu ..........................   Passed    0.00 sec
+      Start  2: art_gpu
+ 2/27 Test  #2: art_gpu ..........................   Passed    0.55 sec
+      Start  3: shadow_projection
+ 3/27 Test  #3: shadow_projection ................   Passed    0.00 sec
+      Start  4: draw_validation
+ 4/27 Test  #4: draw_validation ..................   Passed    0.00 sec
+      Start  5: renderer_validation
+ 5/27 Test  #5: renderer_validation ..............   Passed    0.29 sec
+      Start  6: lighting_cpu
+ 6/27 Test  #6: lighting_cpu .....................   Passed    0.00 sec
+      Start  7: shadow_failures
+ 7/27 Test  #7: shadow_failures ..................   Passed    0.29 sec
+      Start  8: shadow_gpu
+ 8/27 Test  #8: shadow_gpu .......................   Passed    0.38 sec
+      Start  9: lighting_gpu
+ 9/27 Test  #9: lighting_gpu .....................   Passed    0.45 sec
+      Start 10: glb_rejections
+10/27 Test #10: glb_rejections ...................   Passed    0.46 sec
+      Start 11: glb_mutation
+11/27 Test #11: glb_mutation .....................   Passed    0.48 sec
+      Start 12: glb_index_cap
+12/27 Test #12: glb_index_cap ....................   Passed    0.11 sec
+      Start 13: glb_vertex_cap
+13/27 Test #13: glb_vertex_cap ...................   Passed    0.12 sec
+      Start 14: glb_work_cap
+14/27 Test #14: glb_work_cap .....................   Passed    0.09 sec
+      Start 15: glb_numerical
+15/27 Test #15: glb_numerical ....................   Passed    0.16 sec
+      Start 16: glb_synthetic
+16/27 Test #16: glb_synthetic ....................   Passed    0.09 sec
+      Start 17: gpu_failures
+17/27 Test #17: gpu_failures .....................   Passed    0.28 sec
+      Start 18: gpu_arch
+18/27 Test #18: gpu_arch .........................   Passed    1.15 sec
+      Start 19: gpu_readback
+19/27 Test #19: gpu_readback .....................   Passed    1.42 sec
+      Start 20: png_policy
+20/27 Test #20: png_policy .......................   Passed    0.19 sec
+      Start 21: material_rejections
+21/27 Test #21: material_rejections ..............   Passed    0.15 sec
+      Start 22: materials
+22/27 Test #22: materials ........................   Passed    0.25 sec
+      Start 23: present_textured
+23/27 Test #23: present_textured .................   Passed    1.38 sec
+      Start 24: glb_fixture
+24/27 Test #24: glb_fixture ......................   Passed    0.01 sec
+      Start 25: present_asset
+25/27 Test #25: present_asset ....................   Passed    1.29 sec
+      Start 26: scene_math
+26/27 Test #26: scene_math .......................   Passed    0.01 sec
+      Start 27: present_scene
+27/27 Test #27: present_scene ....................   Passed    1.30 sec
+
+100% tests passed, 0 tests failed out of 27
+
+Label Time Summary:
+display    =   8.78 sec*proc (11 tests)
+vulkan     =   8.78 sec*proc (11 tests)
+
+Total Test time (real) =  10.91 sec

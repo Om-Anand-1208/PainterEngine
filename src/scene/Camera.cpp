@@ -9,6 +9,13 @@ glm::vec3 Camera::forward() const {
     return {std::cos(yaw_) * std::cos(pitch_), std::sin(pitch_), std::sin(yaw_) * std::cos(pitch_)};
 }
 
+void Camera::setView(glm::vec3 position, glm::vec3 target) {
+    auto d=target-position; auto length=glm::length(d);
+    for(int i=0;i<3;++i) if(!std::isfinite(position[i]) || !std::isfinite(target[i])) throw std::invalid_argument("Invalid camera view");
+    if(!std::isfinite(length) || length<1e-5f) throw std::invalid_argument("Invalid camera view direction");
+    d/=length; position_=position; yaw_=std::atan2(d.z,d.x); pitch_=std::asin(std::clamp(d.y,-.999f,.999f));
+}
+
 void Camera::fit(glm::vec3 minimum, glm::vec3 maximum) {
     auto center = (minimum + maximum) * 0.5f;
     auto radius = glm::length(maximum - minimum) * 0.5f;

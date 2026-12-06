@@ -11,7 +11,7 @@ public:
     Swapchain& operator=(const Swapchain&) = delete;
 
     VkExtent2D extent() const { return extent_; }
-    bool initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE);
+    bool initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false);
     void record(VkCommandBuffer cmd, uint32_t index, const SceneDraw& draw) const;
     VkSemaphore renderFinished(uint32_t index) const { return images_[index].finished; }
     VkResult present(uint32_t index);

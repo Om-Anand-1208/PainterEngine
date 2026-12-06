@@ -10,11 +10,13 @@ layout(location = 1) out vec3 vertexColour;
 layout(location = 2) out vec2 textureUV;
 layout(location = 3) out float diagnosticLod;
 layout(location = 4) out vec3 worldPosition;
+layout(location = 5) out vec3 localPosition;
 
 void main() {
     vec4 world = object.model * vec4(position, 1);
     gl_Position = camera.viewProjection * object.model * vec4(position, 1);
     worldPosition = world.xyz;
+    localPosition = position;
     worldNormal = transpose(inverse(mat3(object.model))) * normal;
     vertexColour = colour * object.tint.rgb;
     textureUV = uv;

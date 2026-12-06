@@ -6,8 +6,15 @@
 #include <algorithm>
 #include <vector>
 
-void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark) {
+void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly) {
+    painterly_ = painterly;
     light_ = validatedLight(light);
+    if (painterly_) {
+        VkPhysicalDeviceProperties properties{};
+        vkGetPhysicalDeviceProperties(device_.physical, &properties);
+        if (properties.limits.maxPushConstantsSize < sizeof(ObjectData) + sizeof(ArtProfile))
+            throw std::runtime_error("Painterly mode requires 112 bytes of push constants");
+    }
     registry_ = &registry;
     if (benchmark) {
         uint32_t count=0; vkGetPhysicalDeviceQueueFamilyProperties(device_.physical,&count,nullptr);
@@ -83,7 +90,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
             swapchain_.reset();
         }
         auto replacement = std::make_unique<Swapchain>(device_);
-        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE)) {
+        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_)) {
             recreate_ = true;
             return false;
         }

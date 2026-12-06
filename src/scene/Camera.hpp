@@ -11,6 +11,7 @@ struct CameraInput {
 
 class Camera {
 public:
+    void setView(glm::vec3 position, glm::vec3 target);
     void fit(glm::vec3 minimum, glm::vec3 maximum);
     void update(const CameraInput& input, float seconds);
     glm::mat4 view() const;

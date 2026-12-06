@@ -20,6 +20,12 @@ struct Options {
     bool lightingScene{};
     bool shadows{};
     bool benchmark{};
+    bool painterly{};
+    bool artScene{};
+    bool artSweep{};
+    bool artViewSpecified{};
+    int artOverride{-1};
+    std::string_view artView{"mid"};
     uint32_t shadowSize{1024};
 };
 
@@ -37,6 +43,29 @@ Options parse(int argc, char** argv) {
             if (options.asset.empty()) throw std::runtime_error("Asset path is empty");
             continue;
         }
+        if (flag == "--art" && i + 1 < argc) {
+            std::string_view value(argv[++i]);
+            if (value == "standard") options.painterly=false;
+            else if (value == "painterly") options.painterly=true;
+            else throw std::runtime_error("Unknown art mode");
+            continue;
+        }
+        if (flag == "--art-sweep") { options.artSweep=true; continue; }
+        if (flag == "--art-view" && i + 1 < argc) {
+            options.artViewSpecified=true;
+            options.artView=argv[++i];
+            if(options.artView!="close" && options.artView!="mid" && options.artView!="far" && options.artView!="grazing") throw std::runtime_error("Unknown art view");
+            continue;
+        }
+        if (flag == "--art-profile" && i + 1 < argc) {
+            std::string_view value(argv[++i]);
+            if(value=="neutral") options.artOverride=0;
+            else if(value=="stone") options.artOverride=1;
+            else if(value=="foliage") options.artOverride=2;
+            else if(value=="wood") options.artOverride=3;
+            else throw std::runtime_error("Unknown art profile");
+            continue;
+        }
         if (flag == "--lighting" && i + 1 < argc) {
             std::string_view value(argv[++i]);
             if (value == "legacy") { options.lighting = false; options.shadows = false; }
@@ -52,12 +81,14 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--scene" && i + 1 < argc) {
-            if (std::string_view(argv[++i]) != "lighting") throw std::runtime_error("Unknown scene");
-            options.lightingScene = true;
+            std::string_view value(argv[++i]);
+            if (value=="art") { options.artScene=true; options.lightingScene=true; }
+            else if (value=="lighting") { options.artScene=false; options.lightingScene=true; }
+            else throw std::runtime_error("Unknown scene");
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -65,8 +96,12 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
+    if ((options.artViewSpecified || options.artSweep) && !options.artScene) throw std::runtime_error("Art view and sweep require --scene art");
+    if (options.artSweep && !options.frames) throw std::runtime_error("Art sweep requires --frames");
+    if (options.artOverride>=0 && (!options.painterly || options.asset.empty())) throw std::runtime_error("--art-profile requires --art painterly and --asset");
+    if (options.painterly && !options.lighting) throw std::runtime_error("Painterly art requires lit or shadow lighting");
     if (options.lightingScene && !options.asset.empty()) throw std::runtime_error("--scene conflicts with --asset");
     return options;
 }
@@ -88,6 +123,12 @@ void run(Options options, std::atomic_uint& validationErrors) {
             auto receiver = glm::translate(glm::mat4(1), glm::vec3(-1.5f, 0.15f, 2.8f));
             receiver = glm::scale(receiver, glm::vec3(2.5f, 0.3f, 2.5f));
             scene.push_back({static_cast<uint32_t>(Shape::Cube), {receiver, glm::vec4(0.5f,0.55f,0.65f,1)}});
+            if(options.artScene) {
+                auto wood=glm::scale(glm::translate(glm::mat4(1),glm::vec3(3.5f,1.0f,2.6f)),glm::vec3(.55f,2.0f,.55f));
+                auto leaves=glm::scale(glm::translate(glm::mat4(1),glm::vec3(3.5f,2.65f,2.6f)),glm::vec3(1.35f));
+                scene.push_back({static_cast<uint32_t>(Shape::Cube),{wood,glm::vec4(.55f,.32f,.14f,1)}});
+                scene.push_back({static_cast<uint32_t>(Shape::Sphere),{leaves,glm::vec4(.18f,.48f,.21f,1)}});
+            }
         }
     } else {
         auto imported = loadGlb(options.asset);
@@ -109,6 +150,20 @@ void run(Options options, std::atomic_uint& validationErrors) {
         }
         camera.fit(minimum, maximum);
     }
+    if(options.artScene) {
+        glm::vec3 position{5.2f,4.f,9.f};
+        if(options.artView=="close") position={3.f,2.4f,5.3f};
+        else if(options.artView=="far") position={10.4f,6.5f,18.f};
+        else if(options.artView=="grazing") position={8.f,1.2f,9.f};
+        camera.setView(position,{0,1,0});
+    }
+    if (options.painterly) for(size_t i=0;i<scene.size();++i) {
+        auto preset=ArtPreset::Stone;
+        if(options.artOverride>=0) preset=static_cast<ArtPreset>(options.artOverride);
+        else if(options.artScene && (i==4 || i==8)) preset=ArtPreset::Foliage;
+        else if(options.artScene && (i==2 || i==7)) preset=ArtPreset::Wood;
+        scene[i].art=makeArtPreset(preset,uint32_t((i*73u)&65535u));
+    }
     std::cout << "Scene: " << scene.size() << " instances\n";
     Window window(!limit);
     if (options.reverseDrawOrder) std::ranges::reverse(scene);
@@ -118,7 +173,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     const char* base = SDL_GetBasePath();
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
-    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark);
+    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly);
 
     uint64_t presented = 0;
     bool suspended = false;
@@ -137,6 +192,10 @@ void run(Options options, std::atomic_uint& validationErrors) {
         suspended = zeroSize;
         if (suspended) continue;
         if (!limit) camera.update(input, seconds);
+        if (options.artSweep) {
+            const float t=std::min(float(presented)/float(std::max<uint64_t>(1,limit-1)),1.0f);
+            camera.setView(glm::mix(glm::vec3(3.f,2.4f,5.3f),glm::vec3(10.4f,6.5f,18.f),t),{0,1,0});
+        }
         if (renderer.draw(pixels, resized, camera, scene)) ++presented;
         else SDL_Delay(8);
     }

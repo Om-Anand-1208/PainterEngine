@@ -1,0 +1,10 @@
+Scene: 19 instances
+SDL video driver: x11
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Materials: 2
+Textures: 1 images, 1 texture combinations, 1 samplers
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Presented 32 frames
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
