@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.24)
+project(PainterEngine LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(SDL3 CONFIG REQUIRED)
+find_package(Vulkan REQUIRED)
+add_executable(painter_engine src/main.cpp)
+target_link_libraries(painter_engine PRIVATE SDL3::SDL3 Vulkan::Vulkan)
