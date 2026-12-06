@@ -1,0 +1,39 @@
+Scene: 87 instances
+SDL video driver: x11
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Geometry: 15 meshes, 11334 vertices, 17808 indices, 569928 bytes
+Materials: 5
+Textures: 3 images, 3 texture combinations, 1 samplers
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Swapchain: 880x600, 4 images, format 50, depth 126, FIFO
+Swapchain: 1024x640, 4 images, format 50, depth 126, FIFO
+Swapchain: 800x600, 4 images, format 50, depth 126, FIFO
+Swapchain: 960x600, 4 images, format 50, depth 126, FIFO
+Presentation suspended
+Presentation resumed
+Swapchain: 960x600, 4 images, format 50, depth 126, FIFO
+Presented 98 frames
+Texture lifetime totals: 3 image uploads, 3 descriptor allocations, 3 descriptor updates
+
+Scene: 87 instances
+SDL video driver: x11
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Geometry: 15 meshes, 11334 vertices, 17808 indices, 569928 bytes
+Materials: 5
+Textures: 3 images, 3 texture combinations, 1 samplers
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Swapchain: 880x600, 4 images, format 50, depth 126, FIFO
+Swapchain: 1024x640, 4 images, format 50, depth 126, FIFO
+Swapchain: 800x600, 4 images, format 50, depth 126, FIFO
+Swapchain: 960x600, 4 images, format 50, depth 126, FIFO
+Presentation suspended
+Presentation resumed
+Swapchain: 960x600, 4 images, format 50, depth 126, FIFO
+Presented 98 frames
+Texture lifetime totals: 3 image uploads, 3 descriptor allocations, 3 descriptor updates
+
+Difference bounding box: None

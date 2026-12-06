@@ -18,6 +18,8 @@ check('jpeg',lambda d:d['images'][0].update(mimeType='image/jpeg'))
 check('uv-set',lambda d:d['materials'][0]['pbrMetallicRoughness']['baseColorTexture'].update(texCoord=1))
 check('bad-sampler',lambda d:d['samplers'][0].update(wrapS=1234))
 check('alpha',lambda d:d['materials'][0].update(alphaMode='BLEND'))
+check('mask',lambda d:d['materials'][0].update(alphaMode='MASK',alphaCutoff=.5))
+check('double-sided',lambda d:d['materials'][0].update(doubleSided=True))
 bad=bytearray(rest)
 image_offset=base['bufferViews'][base['images'][0]['bufferView']]['byteOffset']
 bad[8+image_offset]=0

@@ -286,3 +286,8 @@ The original arch assets and standard/painterly rendering paths remain intact. A
 ## M7A stone courtyard — current status
 
 The user confirmed the existing stone direction and reported no motion artifacts during near/far review. The stone-only M6 gate passed after current GPU and mask checks; full M6 visual acceptance, foliage and wood remain pending. The original deterministic six-type stone kit and courtyard use the existing importer and standard shadow renderer. Final compiler suites passed 30/30 and CPU sanitizers 17/17; Intel and llvmpipe presentation and draw-order checks were exercised. The generated scene itself awaits user visual review, and its regular construction and texture repetition remain limitations. See [M7A_REPORT.md](M7A_REPORT.md). M7B, M8 and gameplay have not begun.
+
+
+## M7B material and vegetation research — incomplete visual review
+
+Research-only CC0 rock/bark controls and an opaque-geometry overgrown scene have been generated locally; the original M7A stone assets are unchanged. All original tests are retained. M7B visual acceptance is pending, as are the restricted alpha-mask/double-sided path, numerical foliage-shadow verification, and a number of visual comparisons; see [M7B_REPORT.md](M7B_REPORT.md). The third-party materials and derivatives are not approved for shipping. No M8 or gameplay work has begun.

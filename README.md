@@ -102,3 +102,8 @@ python3 tools/assets/generate_m7a.py --seed 714
 ```
 
 `--courtyard-view` selects `overview`, `close`, or `grazing` fixed starting views for imported assets; normal camera controls remain available in interactive runs. The generator refuses to replace a different file; use `--output` to generate alternative seeds in a separate directory. Byte reproducibility is verified using the recorded Python version. See the [M7A report](docs/M7A_REPORT.md) for measurements, screenshots and limitations.
+
+
+## M7B research controls
+
+M7B experiments use the CC0 research inputs in `research/m7b/inputs/` and Pillow/NumPy offline. The inputs, derived controls and evidence are included for reproducibility; they are research-only and are not approved as original shipping assets. See [M7B report](docs/M7B_REPORT.md) and [provenance](docs/M7B_PROVENANCE.md) for commands, results, status and limitations. Opaque leaf geometry is supported by the existing renderer; glTF MASK and double-sided materials remain unsupported.

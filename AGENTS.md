@@ -1,2 +1,4 @@
 # Project rules
 Native C++20 Vulkan desktop-first engine, SDL3, CMake/Ninja, GLSL/SPIR-V. No Unity, Unreal, Godot or web renderer. Mobile later: isolate platform and GPU capabilities; avoid mandatory ray tracing. Original assets only; references are inspiration, not shipped assets. Do not invent game lore or characters. Work in small milestones, compile and test each, document failures honestly. Never claim visual or GPU validation without actual evidence. Do not install packages or change system settings without approval. Keep dependencies minimal and document licenses. Preserve stable object-space brush marks, material-specific shading, and measurable performance. Read docs before editing.
+
+Repository workflow: after each requested change, create a descriptive commit and push it to the tracked branch. Keep private reference videos and extracted reference frames out of Git. CC0 M7B materials are research controls, not approved original shipping assets.

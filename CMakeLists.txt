@@ -106,6 +106,7 @@ if(BUILD_TESTING)
     target_link_libraries(desktop_controls PRIVATE painter_core)
     add_dependencies(desktop_controls painter_shaders)
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    add_test(NAME m7b_assets COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/m7b_assets.py" $<TARGET_FILE:glb_probe>)
     add_test(NAME m7a_assets COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/m7a_assets.py" $<TARGET_FILE:glb_probe>)
     add_test(NAME glb_rejections COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_rejections.py"
