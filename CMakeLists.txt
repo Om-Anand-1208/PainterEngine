@@ -145,6 +145,17 @@ if(BUILD_TESTING)
         DEPENDS tests/generate_stagger.py assets/demo/m4/arch_uv_test.glb VERBATIM)
     add_custom_target(stagger_fixture DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/stagger-arch.glb"
         "${CMAKE_CURRENT_BINARY_DIR}/separated-arch.glb")
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mask_fixture.py" "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mask_fixture.py" "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb" MASK single default
+        DEPENDS tests/mask_fixture.py assets/demo/m4/arch_uv_test.glb VERBATIM)
+    add_custom_target(mask_a1_fixture DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb")
+    add_executable(mask_a1_gpu tests/mask_a1_gpu.cpp)
+    target_link_libraries(mask_a1_gpu PRIVATE painter_core)
+    target_compile_definitions(mask_a1_gpu PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(mask_a1_gpu painter_shaders mask_a1_fixture)
+    add_test(NAME mask_a1_gpu COMMAND mask_a1_gpu "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb")
+    set_tests_properties(mask_a1_gpu PROPERTIES LABELS "display;vulkan" TIMEOUT 60)
     add_executable(m7a_gpu_order tests/m7a_gpu_order.cpp)
     target_link_libraries(m7a_gpu_order PRIVATE painter_core)
     target_compile_definitions(m7a_gpu_order PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")

@@ -29,4 +29,5 @@ private:
     VkPipelineLayout layout_{};
     VkPipeline pipeline_{};
     bool painterly_{};
+    bool maskAllowed_{};
 };

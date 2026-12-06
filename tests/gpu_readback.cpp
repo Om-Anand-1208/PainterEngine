@@ -39,6 +39,7 @@ struct Diagnostic {
     DepthAttachment depth;
     std::vector<MaterialId> filterMaterials;
     MaterialId importedMaterial{};
+    MaterialId maskMaterial{}, maskHalf{}, maskWhite{};
     MaterialId linearClamp{}, linearMirror{};
     uint32_t asymmetricImage{};
     uint32_t asymmetricColumn{};
@@ -59,7 +60,7 @@ struct Diagnostic {
     }
 
     void init(bool unlit = false, bool explicitLod = false, const ImportedScene* arch = nullptr,
-              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1), bool painterly = false, bool hybrid = false) {
+              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1), bool painterly = false, bool hybrid = false, const ImportedScene* maskScene = nullptr) {
         lightMatrix = lightProjection;
         if (shadowSize) { shadows=std::make_unique<ShadowPass>(device); shadows->initialize(shadowSize,std::filesystem::path(SDL_GetBasePath())/"shaders"); }
         VkFormatProperties fp;
@@ -122,6 +123,16 @@ struct Diagnostic {
         auto importedImage = materials.addImage(imported.materials.image(sourceTexture.image));
         auto importedTexture = materials.addTexture({importedImage, sourceTexture.sampler});
         importedMaterial = materials.addMaterial({importedTexture, sourceMaterial.factor});
+        if (maskScene) {
+            const auto& m=maskScene->materials.material(maskScene->items.at(0).material);
+            const auto& t=maskScene->materials.texture(m.texture);
+            auto image=materials.addImage(maskScene->materials.image(t.image));
+            SamplerData n; n.magFilter=n.minFilter=9728; n.wrapS=n.wrapT=33071;
+            auto tex=materials.addTexture({image,n});
+            maskMaterial=materials.addMaterial({tex,{1,1,1,1},AlphaMode::Mask,.5f});
+            maskHalf=materials.addMaterial({tex,{1,1,1,.5f},AlphaMode::Mask,.5f});
+            maskWhite=materials.addMaterial({0,{1,1,1,1},AlphaMode::Mask,.5f});
+        }
         if (arch) materials = arch->materials;
         textures.initialize(materials,pool);
         initialTextureCounts = textures.diagnosticCounts();

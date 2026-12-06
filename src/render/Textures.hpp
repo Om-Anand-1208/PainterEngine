@@ -15,6 +15,7 @@ public:
     std::array<size_t,3> diagnosticCounts() const { return {imageUploads_,descriptorAllocations_,descriptorUpdates_}; }
     VkImage diagnosticImage(uint32_t imageId) const { return images_.at(imageId).image; }
 #endif
+    const MaterialData& material(MaterialId id) const { return materials_.at(id); }
     uint32_t mipLevels(uint32_t imageId) const { return images_.at(imageId).levels; }
     VkDescriptorSetLayout layout() const { return layout_; }
     VkDescriptorSet set(MaterialId id) const { return textures_.at(materialTextures_.at(id)).set; }
@@ -35,6 +36,7 @@ private:
     std::vector<Image> images_;
     std::vector<Texture> textures_;
     std::vector<TextureId> materialTextures_;
+    std::vector<MaterialData> materials_;
     std::vector<SamplerData> samplerKeys_;
     std::vector<VkSampler> samplers_;
     size_t imageUploads_{}, descriptorAllocations_{}, descriptorUpdates_{};

@@ -99,6 +99,8 @@ TextureId Materials::addTexture(TextureData texture) {
 
 MaterialId Materials::addMaterial(MaterialData material) {
     (void)textures_.at(material.texture);
+    if ((material.alphaMode != AlphaMode::Opaque && material.alphaMode != AlphaMode::Mask) || !std::isfinite(material.alphaCutoff) || material.alphaCutoff < 0 || material.alphaCutoff > 1 || !std::isfinite(material.factor[3]) || material.factor[3] < 0 || material.factor[3] > 1 || (material.alphaMode == AlphaMode::Opaque && material.factor[3] != 1))
+        throw std::invalid_argument("Invalid or unsupported material alpha");
     for (size_t i = 0; i < materials_.size(); ++i)
         if (materials_[i] == material) return static_cast<MaterialId>(i);
     materials_.push_back(material);

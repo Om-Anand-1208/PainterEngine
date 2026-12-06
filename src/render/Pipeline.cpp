@@ -38,6 +38,7 @@ private:
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
                           const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid) {
     painterly_ = painterly;
+    maskAllowed_ = lighting && !diagnosticUnlit && !explicitLod && !shadowLayout && !painterly && !hybrid;
     VkAttachmentDescription colour{};
     colour.format = format;
     colour.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -89,7 +90,7 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     VkDescriptorSetLayout layouts[]{cameraLayout, textureLayout, shadowLayout};
     layout.setLayoutCount = shadowLayout ? 3 : 2;
     layout.pSetLayouts = layouts;
-    layout.pushConstantRangeCount = painterly ? 2 : 1;
+    layout.pushConstantRangeCount = 2;
     layout.pPushConstantRanges = object;
     check(vkCreatePipelineLayout(device_, &layout, nullptr, &layout_), "create pipeline layout");
     VkPipelineVertexInputStateCreateInfo input{VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO};
@@ -146,6 +147,10 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
 }
 
 void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D extent, const SceneDraw& draw) const {
+    for (const auto& item : draw.items) {
+        const auto& material=draw.textures.material(item.material);
+        if (material.alphaMode == AlphaMode::Mask && !maskAllowed_) throw std::invalid_argument("MASK requires standard lit pipeline");
+    }
     std::array<VkClearValue, 2> clear{};
     clear[0].color = {{0.052f, 0.079f, 0.106f, 1.0f}};
     clear[1].depthStencil = {1.0f, 0};
@@ -168,6 +173,7 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 1, 1, &textureSet, 0, nullptr);
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(item.object), &item.object);
         if (painterly_) vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(item.art), &item.art);
+        else { const auto& material=draw.textures.material(item.material); const glm::vec4 mask(material.alphaMode == AlphaMode::Mask ? 1.f : 0.f, material.alphaCutoff, material.factor[3], 0.f); vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(mask), &mask); }
         draw.meshes.draw(cmd, static_cast<MeshId>(item.mesh));
     }
     vkCmdEndRenderPass(cmd);

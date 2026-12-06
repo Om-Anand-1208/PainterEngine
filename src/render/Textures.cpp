@@ -166,8 +166,10 @@ void Textures::initialize(const Materials& materials, VkCommandPool pool) {
         vkUpdateDescriptorSets(device_.logical,1,&write,0,nullptr);
         ++descriptorUpdates_;
     }
-    for (size_t i = 0; i < materials.materialCount(); ++i)
-        materialTextures_.push_back(materials.material(static_cast<MaterialId>(i)).texture);
+    for (size_t i = 0; i < materials.materialCount(); ++i) {
+        materials_.push_back(materials.material(static_cast<MaterialId>(i)));
+        materialTextures_.push_back(materials_.back().texture);
+    }
     std::cout << "Materials: " << materialTextures_.size() << "\n";
     std::cout << "Textures: " << images_.size() << " images, " << textures_.size() << " texture combinations, " << samplers_.size() << " samplers\n";
 }

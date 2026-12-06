@@ -172,13 +172,17 @@ ImportedScene loadGlb(const std::filesystem::path& path) {
                 auto& primitive = node->mesh->primitives[i];
                 glm::vec4 tint(1);
                 TextureId textureId = 0;
+                AlphaMode alphaMode = AlphaMode::Opaque;
+                float alphaCutoff = .5f;
                 if (primitive.material) {
                     require(!primitive.material->normal_texture.texture && !primitive.material->occlusion_texture.texture
                         && !primitive.material->emissive_texture.texture
                         && !primitive.material->pbr_metallic_roughness.metallic_roughness_texture.texture
                         && !primitive.material->extensions_count, "Unsupported material texture or extension");
-                    require(primitive.material->alpha_mode == cgltf_alpha_mode_opaque
+                    require((primitive.material->alpha_mode == cgltf_alpha_mode_opaque || primitive.material->alpha_mode == cgltf_alpha_mode_mask)
                         && !primitive.material->double_sided, "Unsupported material alpha or double-sided mode");
+                    if (primitive.material->alpha_mode == cgltf_alpha_mode_mask) { alphaMode = AlphaMode::Mask; alphaCutoff = primitive.material->alpha_cutoff; }
+                    require(std::isfinite(alphaCutoff) && alphaCutoff >= 0 && alphaCutoff <= 1, "Invalid alpha cutoff");
                     if (primitive.material->has_pbr_metallic_roughness)
                         tint = glm::make_vec4(primitive.material->pbr_metallic_roughness.base_color_factor);
                     const auto& view = primitive.material->pbr_metallic_roughness.base_color_texture;
@@ -217,7 +221,7 @@ ImportedScene loadGlb(const std::filesystem::path& path) {
                         textureId = out.materials.addTexture({imageId, sampler});
                     }
                     require(std::isfinite(tint.x) && std::isfinite(tint.y) && std::isfinite(tint.z)
-                        && tint.x >= 0 && tint.x <= 1 && tint.y >= 0 && tint.y <= 1 && tint.z >= 0 && tint.z <= 1 && tint.w == 1,
+                        && tint.x >= 0 && tint.x <= 1 && tint.y >= 0 && tint.y <= 1 && tint.z >= 0 && tint.z <= 1 && std::isfinite(tint.w) && tint.w >= 0 && tint.w <= 1 && (alphaMode == AlphaMode::Mask || tint.w == 1),
                         "Invalid or transparent material");
                 }
                 auto id = loadPrimitive(primitive, node->mesh->name);
@@ -225,8 +229,8 @@ ImportedScene loadGlb(const std::filesystem::path& path) {
                 checkedTotal(out.items.size(), 1, maxInstances, "Expanded scene work limit exceeded");
                 expandedIndices = checkedTotal(expandedIndices, indexCount, maxExpandedIndices,
                     "Expanded scene work limit exceeded");
-                MaterialId material = out.materials.addMaterial({textureId, {tint.x, tint.y, tint.z, tint.w}});
-                out.items.push_back({id, {world, tint}, material});
+                MaterialId material = out.materials.addMaterial({textureId, {tint.x, tint.y, tint.z, tint.w}, alphaMode, alphaCutoff});
+                out.items.push_back({id, {world, glm::vec4(tint.x,tint.y,tint.z,1)}, material});
             }
             for (size_t i = 0; i < node->children_count; ++i) visit(node->children[i], world, depth + 1);
         };

@@ -295,3 +295,7 @@ Research-only CC0 rock/bark controls and an opaque-geometry overgrown scene have
 ## M7B cutout continuation
 
 Checkpoint A remains **incomplete**. An original asymmetric RGBA cutout fixture and importer rejection checks are available, but production MASK and double-sided rendering and matching alpha-tested shadows have not been implemented or GPU-verified. Checkpoint B and M8 have not started. See [M7B_MASK_REPORT.md](M7B_MASK_REPORT.md).
+
+## M7B MASK A1 — standard lit color and depth
+
+The feature branch implements restricted single-sided glTF MASK with material alpha and cutoff in the standard lit color/depth path. Legacy, shadow, painterly, hybrid, BLEND, double-sided and non-unit vertex alpha remain rejected. Color/depth evidence on Intel and llvmpipe and the tested scope are in [M7B_MASK_REPORT.md](M7B_MASK_REPORT.md). A2 cutout shadows, A3 double-sided and artistic modes, checkpoint B and M8 have not started.

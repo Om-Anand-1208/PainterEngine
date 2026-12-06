@@ -9,11 +9,14 @@ layout(location = 2) in vec2 textureUV;
 layout(location = 3) in float diagnosticLod;
 layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; } frame;
 layout(set = 1, binding = 0) uniform sampler2D baseColour;
+layout(push_constant) uniform Coverage { layout(offset = 80) vec4 mask; } coverage;
 layout(location = 0) out vec4 outColour;
 
 void main() {
-    vec3 sampleColour = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod).rgb
-                                              : texture(baseColour, textureUV).rgb;
+    vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod)
+                                         : texture(baseColour, textureUV);
+    vec3 sampleColour = sampled.rgb;
+    if (coverage.mask.x > 0.5 && sampled.a * coverage.mask.z < coverage.mask.y) discard;
     float largest = max(max(abs(worldNormal.x), abs(worldNormal.y)), abs(worldNormal.z));
     vec3 n = vec3(0);
     if (largest > 1e-20 && !isinf(largest) && !isnan(largest)) {

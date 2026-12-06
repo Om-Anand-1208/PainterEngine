@@ -7,6 +7,11 @@
 #include <vector>
 
 void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid) {
+    for (size_t i=0;i<materials.materialCount();++i) {
+        const auto& material=materials.material(static_cast<MaterialId>(i));
+        if (material.alphaMode == AlphaMode::Mask && (!lighting || shadowSize || painterly || hybrid))
+            throw std::invalid_argument("MASK requires standard lit mode without shadows");
+    }
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     painterly_ = painterly;
     hybrid_ = hybrid;
@@ -84,6 +89,11 @@ void Renderer::initialize(const MeshRegistry& registry, const Materials& materia
 
 bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items) {
     validateDrawItems(items);
+    for (const auto& item : items) {
+        const auto& material = textures_.material(item.material);
+        if (material.alphaMode == AlphaMode::Mask && (!lighting_ || shadow_ || painterly_ || hybrid_))
+            throw std::invalid_argument("MASK requires standard lit mode without shadows");
+    }
     glm::mat4 lightViewProjection(1);
     if (shadow_) lightViewProjection=shadowProjection(*registry_, items, light_.direction);
     if (resized || recreate_) {

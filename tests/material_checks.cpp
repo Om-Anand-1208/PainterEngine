@@ -1,5 +1,6 @@
 #include "scene/Glb.hpp"
 #include <fstream>
+#include <limits>
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
@@ -37,6 +38,19 @@ int main(int argc, char** argv) {
         require(sampler.magFilter == 9728 && sampler.minFilter == 9728 && sampler.wrapS == 10497, "Sampler decode");
         require(scene.materials.addImage(image) == 1, "Image deduplication");
         require(scene.materials.addTexture(scene.materials.texture(texture)) == texture, "Texture deduplication");
+        MaterialData mask{texture,{1,1,1,1},AlphaMode::Mask,.5f};
+        auto maskId=scene.materials.addMaterial(mask);
+        require(scene.materials.addMaterial(mask)==maskId && maskId!=scene.items[0].material, "MASK material identity");
+        auto half=mask;half.factor[3]=.5f;require(scene.materials.addMaterial(half)!=maskId,"MASK factor identity");
+        auto cutoff=mask;cutoff.alphaCutoff=.7f;require(scene.materials.addMaterial(cutoff)!=maskId,"MASK cutoff identity");
+        for (float bad : {-1.f,1.1f,std::numeric_limits<float>::quiet_NaN()}) {
+            auto invalid=mask;invalid.alphaCutoff=bad;bool rejected=false;
+            try { scene.materials.addMaterial(invalid); } catch(const std::invalid_argument&) { rejected=true; }
+            require(rejected,"Invalid cutoff accepted");
+            invalid=mask;invalid.factor[3]=bad;rejected=false;
+            try { scene.materials.addMaterial(invalid); } catch(const std::invalid_argument&) { rejected=true; }
+            require(rejected,"Invalid alpha factor accepted");
+        }
         auto distinct = scene.materials.texture(texture);
         distinct.sampler.wrapS = 33071;
         require(scene.materials.addTexture(distinct) != texture && scene.materials.imageCount() == 2, "Distinct sampler");
