@@ -36,7 +36,7 @@ private:
 }
 
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
-                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly) {
+                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid) {
     painterly_ = painterly;
     VkAttachmentDescription colour{};
     colour.format = format;
@@ -76,7 +76,7 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     check(vkCreateRenderPass(device_, &renderPass, nullptr, &pass_), "create render pass");
 
     Shader vert(device_, shaderDir / "scene.vert.spv");
-    Shader frag(device_, shaderDir / (painterly ? (shadowLayout ? "art_shadow.frag.spv" : "art_lit.frag.spv") : (shadowLayout ? "shadow_scene.frag.spv" : "scene.frag.spv")));
+    Shader frag(device_, shaderDir / (hybrid ? (shadowLayout ? "hybrid_shadow.frag.spv" : "hybrid_lit.frag.spv") : (painterly ? (shadowLayout ? "art_shadow.frag.spv" : "art_lit.frag.spv") : (shadowLayout ? "shadow_scene.frag.spv" : "scene.frag.spv"))));
     std::array stages{vert.stage(VK_SHADER_STAGE_VERTEX_BIT), frag.stage(VK_SHADER_STAGE_FRAGMENT_BIT)};
     const VkBool32 flags[]{diagnosticUnlit ? VK_TRUE : VK_FALSE, explicitLod ? VK_TRUE : VK_FALSE,
         diagnosticDepth ? VK_TRUE : VK_FALSE, lighting ? VK_TRUE : VK_FALSE};

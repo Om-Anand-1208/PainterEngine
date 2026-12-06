@@ -21,6 +21,7 @@ struct Options {
     bool shadows{};
     bool benchmark{};
     bool painterly{};
+    bool hybrid{};
     bool artScene{};
     bool artSweep{};
     bool artViewSpecified{};
@@ -45,8 +46,9 @@ Options parse(int argc, char** argv) {
         }
         if (flag == "--art" && i + 1 < argc) {
             std::string_view value(argv[++i]);
-            if (value == "standard") options.painterly=false;
-            else if (value == "painterly") options.painterly=true;
+            if (value == "standard") { options.painterly=false; options.hybrid=false; }
+            else if (value == "painterly") { options.painterly=true; options.hybrid=false; }
+            else if (value == "hybrid") { options.painterly=true; options.hybrid=true; }
             else throw std::runtime_error("Unknown art mode");
             continue;
         }
@@ -88,7 +90,7 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -96,7 +98,7 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
     if ((options.artViewSpecified || options.artSweep) && !options.artScene) throw std::runtime_error("Art view and sweep require --scene art");
     if (options.artSweep && !options.frames) throw std::runtime_error("Art sweep requires --frames");
@@ -173,7 +175,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     const char* base = SDL_GetBasePath();
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
-    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly);
+    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid);
 
     uint64_t presented = 0;
     bool suspended = false;

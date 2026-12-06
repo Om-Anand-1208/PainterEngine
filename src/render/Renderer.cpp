@@ -6,8 +6,10 @@
 #include <algorithm>
 #include <vector>
 
-void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly) {
+void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid) {
+    if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     painterly_ = painterly;
+    hybrid_ = hybrid;
     light_ = validatedLight(light);
     if (painterly_) {
         VkPhysicalDeviceProperties properties{};
@@ -90,7 +92,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
             swapchain_.reset();
         }
         auto replacement = std::make_unique<Swapchain>(device_);
-        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_)) {
+        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_)) {
             recreate_ = true;
             return false;
         }

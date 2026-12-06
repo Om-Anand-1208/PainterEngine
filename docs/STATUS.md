@@ -276,3 +276,8 @@ The specified Linux M5 tests passed. Hard directional shadows use per-frame samp
 M6 adds object-local two-scale procedural surface marks, footprint fading, independent neutral/stone/foliage/wood draw profiles, an art lab and standard/painterly comparisons. Existing legacy, lit and shadow paths remain available. Final verification, actual captures, performance and limitations are recorded in [M6_REPORT.md](M6_REPORT.md). M7 has not started.
 
 **M6 gate: INCOMPLETE for final visual acceptance.** Recorded-frame and numerical checks pass, but continuous interactive inspection for flicker/crawling is pending. The measured painterly GPU medians exceed the advisory 2× target (about 6.39× lit and 2.93× shadow in this short matched Release test); see [M6_REPORT.md](M6_REPORT.md) for the exact data, images and limitations. No M7 work has begun.
+
+
+## M6 refinement — current status
+
+The original arch assets and standard/painterly rendering paths remain intact. An optional `--art hybrid` candidate retains the baked stone appearance and applies bounded surface-local foliage and wood modulation. Final GCC Debug/Release and Clang Debug passed 28/28; CPU ASan/UBSan passed 16/16. Intel and llvmpipe hybrid readback and presentation, and both Wayland lifecycle paths, were exercised. The hybrid is faster than the original procedural path on the measured Intel lab, but foliage/wood still need visual improvement and continuous human review; M6 visual acceptance remains pending. The XWayland forward/reverse lifecycle screenshots differ in 403 pixels, in the same region reported by the earlier M6 lifecycle, despite the distinct-depth numerical test passing. See [M6_REFINE_REPORT.md](M6_REFINE_REPORT.md) for exact evidence and limitations. No M7 work has begun.

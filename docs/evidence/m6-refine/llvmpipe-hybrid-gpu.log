@@ -1,0 +1,71 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: hybrid_gpu
+
+2: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/debug/hybrid_gpu
+2: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+2: Test timeout computed to be: 60
+2: Khronos validation enabled
+2: Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Neutral within 3 bytes; repeated art identical; varied pixels 214 / 256
+2: Large signed object coordinates finite and deterministic
+2: different seed pixels 74
+2: Profile 1 different pixels 228
+2: Profile 2 different pixels 228
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Rigid object+camera transform max byte difference 0
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Art ROI near deviation std 3.04125 far 0.686623 far mean delta -1.52778
+2: Shadow maps: 512x512, format 126, allocation bytes 2097152
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Shadow maps: 512x512, format 126, allocation bytes 2097152
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Painterly shadow RGB 86 124 147; lit 211
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+2: Materials: 23
+2: Textures: 9 images, 23 texture combinations, 16 samplers
+2: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+2: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+1/1 Test #2: hybrid_gpu .......................   Passed    0.47 sec
+
+The following tests passed:
+	hybrid_gpu
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+display    =   0.47 sec*proc (1 test)
+vulkan     =   0.47 sec*proc (1 test)
+
+Total Test time (real) =   0.47 sec

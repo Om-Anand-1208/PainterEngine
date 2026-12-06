@@ -1,0 +1,7 @@
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m6r_capture.py:36: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  changed=sum(x!=y for x,y in zip(a.getdata(),b.getdata()))
+lab-close extent (1280, 720) changed 730491 bbox (0, 0, 1280, 720)
+lab-mid extent (1280, 720) changed 484853 bbox (0, 147, 1280, 720)
+lab-far extent (1280, 720) changed 89651 bbox (285, 275, 960, 550)
+lab-grazing extent (1280, 720) changed 294012 bbox (70, 72, 1280, 720)
+arch extent (1280, 720) changed 63554 bbox (486, 172, 811, 591)

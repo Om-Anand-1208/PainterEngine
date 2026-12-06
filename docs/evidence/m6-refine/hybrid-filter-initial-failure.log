@@ -1,0 +1,53 @@
+Start testing: Dec 06 21:08 IST
+----------------------------------------------------------
+2/28 Testing: hybrid_gpu
+2/28 Test: hybrid_gpu
+Command: "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/hybrid_gpu"
+Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+"hybrid_gpu" start time: Dec 06 21:08 IST
+Output:
+----------------------------------------------------------
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Neutral within 3 bytes; repeated art identical; varied pixels 219 / 256
+Large signed object coordinates finite and deterministic
+different seed pixels 74
+Profile 1 different pixels 228
+Profile 2 different pixels 228
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Rigid object+camera transform max byte difference 0
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Art ROI near deviation std 3.38604 far 2.85558 far mean delta -6.11111
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Footprint did not reduce variation
+<end of output>
+Test time =   0.46 sec
+----------------------------------------------------------
+Test Failed.
+"hybrid_gpu" end time: Dec 06 21:08 IST
+"hybrid_gpu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 06 21:08 IST
+
+display =   0.46 sec*proc
+
+vulkan =   0.46 sec*proc
+

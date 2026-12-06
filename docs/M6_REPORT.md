@@ -87,3 +87,8 @@ SDL_VIDEO_DRIVER=x11 VK_LAYER_VALIDATE_SYNC=1 python3 tests/m6_lifecycle.py
 SDL_VIDEO_DRIVER=wayland ./build/final-release/painter_engine --scene art --art-view mid --lighting shadow --art painterly --benchmark --frames 150
 for s in build/debug/shaders/*.spv; do spirv-val --target-env vulkan1.1 "$s"; done
 ```
+
+
+## Subsequent bounded refinement
+
+The original stone assets and standard/painterly paths were retained. An optional hybrid candidate, matched screenshots, subsequent GPU timings and the final regression matrix are documented in [M6_REFINE_REPORT.md](M6_REFINE_REPORT.md). That report supersedes the performance status above for the later experiment, while retaining these measurements as historical evidence. Continuous interactive acceptance is still pending and M7 has not started.

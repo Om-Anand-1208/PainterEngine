@@ -77,4 +77,15 @@ M6 adds an experimental object-local painterly mode alongside the default standa
 ./build/debug/painter_engine --scene art --lighting shadow --art painterly --art-sweep --frames 300
 ```
 
-`--art-view` accepts `close`, `mid`, `far` or `grazing` for the art lab. `--art-profile` applies `neutral`, `stone`, `foliage` or `wood` to imported assets and requires painterly mode. Painterly mode requires `--lighting lit` or `--lighting shadow`; legacy plus painterly is rejected. Marks use mesh-local coordinates, so translation and rotation carry them with the object; object scaling stretches them. See [M6 report](docs/M6_REPORT.md) for comparisons, GPU costs and visual limitations.
+`--art-view` accepts `close`, `mid`, `far` or `grazing` for the art lab. `--art-profile` applies `neutral`, `stone`, `foliage` or `wood` to imported assets and requires painterly or hybrid mode. Both modes require `--lighting lit` or `--lighting shadow`; legacy plus painterly is rejected. Marks use mesh-local coordinates, so translation and rotation carry them with the object; object scaling stretches them. See [M6 report](docs/M6_REPORT.md) for comparisons, GPU costs and visual limitations.
+
+
+M6 refinement adds an **experimental** hybrid mode. It retains the existing mipmapped base texture, leaves stone and neutral profiles unchanged, and applies a cheaper object-local modulation for foliage and wood. The original standard and painterly modes remain available.
+
+```sh
+./build/debug/painter_engine --scene art --lighting shadow --art hybrid --art-view mid
+./build/debug/painter_engine --asset assets/demo/m4/arch_stipple.glb --lighting shadow --art hybrid --art-profile stone
+./build/debug/painter_engine --scene art --lighting shadow --art hybrid --art-sweep --frames 300
+```
+
+See [M6 refinement results](docs/M6_REFINE_REPORT.md). Continuous interactive visual review remains pending.
