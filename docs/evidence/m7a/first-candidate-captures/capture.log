@@ -1,0 +1,3 @@
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m7a_capture.py:25: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  print('extent',a.size,'difference bbox',d.getbbox(),'pixels',sum(x!=(0,0,0) for x in d.getdata()))
+extent (1280, 720) difference bbox None pixels 0

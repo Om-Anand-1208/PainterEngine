@@ -89,3 +89,16 @@ M6 refinement adds an **experimental** hybrid mode. It retains the existing mipm
 ```
 
 See [M6 refinement results](docs/M6_REFINE_REPORT.md). Continuous interactive visual review remains pending.
+
+
+## M7A stone courtyard
+
+The original offline stone kit and courtyard are generated deterministically using Python's standard library and the unchanged M4 stone texture:
+
+```sh
+python3 tools/assets/generate_m7a.py --seed 714
+./build/debug/painter_engine --asset assets/demo/m7a/ruined_courtyard.glb --lighting shadow --art standard
+./build/debug/painter_engine --asset assets/demo/m7a/ruined_courtyard.glb --lighting shadow --art standard --courtyard-view overview
+```
+
+`--courtyard-view` selects `overview`, `close`, or `grazing` fixed starting views for imported assets; normal camera controls remain available in interactive runs. The generator refuses to replace a different file; use `--output` to generate alternative seeds in a separate directory. Byte reproducibility is verified using the recorded Python version. See the [M7A report](docs/M7A_REPORT.md) for measurements, screenshots and limitations.

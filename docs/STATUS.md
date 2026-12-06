@@ -281,3 +281,8 @@ M6 adds object-local two-scale procedural surface marks, footprint fading, indep
 ## M6 refinement — current status
 
 The original arch assets and standard/painterly rendering paths remain intact. An optional `--art hybrid` candidate retains the baked stone appearance and applies bounded surface-local foliage and wood modulation. Final GCC Debug/Release and Clang Debug passed 28/28; CPU ASan/UBSan passed 16/16. Intel and llvmpipe hybrid readback and presentation, and both Wayland lifecycle paths, were exercised. The hybrid is faster than the original procedural path on the measured Intel lab, but foliage/wood still need visual improvement and continuous human review; M6 visual acceptance remains pending. The XWayland forward/reverse lifecycle screenshots differ in 403 pixels, in the same region reported by the earlier M6 lifecycle, despite the distinct-depth numerical test passing. See [M6_REFINE_REPORT.md](M6_REFINE_REPORT.md) for exact evidence and limitations. No M7 work has begun.
+
+
+## M7A stone courtyard — current status
+
+The user confirmed the existing stone direction and reported no motion artifacts during near/far review. The stone-only M6 gate passed after current GPU and mask checks; full M6 visual acceptance, foliage and wood remain pending. The original deterministic six-type stone kit and courtyard use the existing importer and standard shadow renderer. Final compiler suites passed 30/30 and CPU sanitizers 17/17; Intel and llvmpipe presentation and draw-order checks were exercised. The generated scene itself awaits user visual review, and its regular construction and texture repetition remain limitations. See [M7A_REPORT.md](M7A_REPORT.md). M7B, M8 and gameplay have not begun.

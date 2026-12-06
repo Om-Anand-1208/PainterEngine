@@ -27,6 +27,7 @@ struct Options {
     bool artViewSpecified{};
     int artOverride{-1};
     std::string_view artView{"mid"};
+    std::string_view courtyardView{};
     uint32_t shadowSize{1024};
 };
 
@@ -42,6 +43,11 @@ Options parse(int argc, char** argv) {
         if (flag == "--asset" && i + 1 < argc) {
             options.asset = argv[++i];
             if (options.asset.empty()) throw std::runtime_error("Asset path is empty");
+            continue;
+        }
+        if (flag == "--courtyard-view" && i + 1 < argc) {
+            options.courtyardView=argv[++i];
+            if(options.courtyardView!="overview" && options.courtyardView!="close" && options.courtyardView!="grazing") throw std::runtime_error("Unknown courtyard view");
             continue;
         }
         if (flag == "--art" && i + 1 < argc) {
@@ -90,7 +96,7 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -98,8 +104,9 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
+    if (!options.courtyardView.empty() && options.asset.empty()) throw std::runtime_error("Courtyard view requires --asset");
     if ((options.artViewSpecified || options.artSweep) && !options.artScene) throw std::runtime_error("Art view and sweep require --scene art");
     if (options.artSweep && !options.frames) throw std::runtime_error("Art sweep requires --frames");
     if (options.artOverride>=0 && (!options.painterly || options.asset.empty())) throw std::runtime_error("--art-profile requires --art painterly and --asset");
@@ -151,6 +158,9 @@ void run(Options options, std::atomic_uint& validationErrors) {
             }
         }
         camera.fit(minimum, maximum);
+        if(options.courtyardView=="overview") camera.setView({11.f,11.f,18.f},{0.f,1.f,-1.f});
+        else if(options.courtyardView=="close") camera.setView({0.f,2.5f,2.f},{0.f,1.8f,-6.75f});
+        else if(options.courtyardView=="grazing") camera.setView({6.f,1.3f,5.f},{0.f,1.5f,-6.f});
     }
     if(options.artScene) {
         glm::vec3 position{5.2f,4.f,9.f};

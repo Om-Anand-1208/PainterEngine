@@ -1,0 +1,67 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 11
+    Start 11: m7a_assets
+
+11: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m7a_assets.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/glb_probe"
+11: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+11: Test timeout computed to be: 1500
+11: wall sha256 7645fc5acd7c6be749a9ed4116f8abe2623ba8b50d464ec301cc4946fc713be3 bytes 35832
+11: pillar sha256 caba03936e0e5fabcc47ba685b73cde5a864c349c569bc7417b2f0228a28e69e bytes 13672
+11: arch sha256 3e6ecbeb91d4a507894e84621eaba331905fa2a002439bbeca6daf5227d4e3ff bytes 21220
+11: stairs sha256 37053a12848e73761fd8350e700349a6839ab4d6b139a81afe017a910a14cc2b bytes 17076
+11: floor_tile sha256 a2486f886b6acaf0cefe7948b89598078ed9b9da753d2a00eaa5bb7bfde92ed5 bytes 10264
+11: rubble sha256 52ac6d2dcece0ef54ae86e6d8a7f1764729775f3f7955fc2060e5b312c2af3e7 bytes 13744
+11: ruined_courtyard sha256 19aa583820c3a0c93128da7278bfa0c511d8ad472a7110650d7311783b3f13b6 bytes 84704
+11: seed 714 nodes 79 unique meshes 9 submitted triangles 4668
+11: wall sha256 7645fc5acd7c6be749a9ed4116f8abe2623ba8b50d464ec301cc4946fc713be3 bytes 35832
+11: pillar sha256 caba03936e0e5fabcc47ba685b73cde5a864c349c569bc7417b2f0228a28e69e bytes 13672
+11: arch sha256 3e6ecbeb91d4a507894e84621eaba331905fa2a002439bbeca6daf5227d4e3ff bytes 21220
+11: stairs sha256 37053a12848e73761fd8350e700349a6839ab4d6b139a81afe017a910a14cc2b bytes 17076
+11: floor_tile sha256 a2486f886b6acaf0cefe7948b89598078ed9b9da753d2a00eaa5bb7bfde92ed5 bytes 10264
+11: rubble sha256 52ac6d2dcece0ef54ae86e6d8a7f1764729775f3f7955fc2060e5b312c2af3e7 bytes 13744
+11: ruined_courtyard sha256 19aa583820c3a0c93128da7278bfa0c511d8ad472a7110650d7311783b3f13b6 bytes 84704
+11: seed 714 nodes 79 unique meshes 9 submitted triangles 4668
+11: Deterministic bytes, six modules and courtyard importer, finite data, normals, winding, wedge and tile gaps: PASS
+1/2 Test #11: m7a_assets .......................   Passed    0.11 sec
+test 20
+    Start 20: m7a_gpu_order
+
+20: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/debug/m7a_gpu_order "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m7a/ruined_courtyard.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/m7a-depth.csv"
+20: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+20: Test timeout computed to be: 120
+20: Khronos validation enabled
+20: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+20: Materials: 2
+20: Textures: 2 images, 2 texture combinations, 1 samplers
+20: Geometry: 9 meshes, 1848 vertices, 3168 indices, 93984 bytes
+20: Materials: 2
+20: Textures: 2 images, 2 texture combinations, 1 samplers
+20: Geometry: 9 meshes, 1848 vertices, 3168 indices, 93984 bytes
+20: Materials: 2
+20: Textures: 2 images, 2 texture combinations, 1 samplers
+20: Geometry: 9 meshes, 1848 vertices, 3168 indices, 93984 bytes
+20: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m7a/ruined_courtyard.glb changed=0 ties=0 non_ties=0 same_id=0
+20: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+20: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+20: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+2/2 Test #20: m7a_gpu_order ....................   Passed    0.45 sec
+
+The following tests passed:
+	m7a_assets
+	m7a_gpu_order
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+display    =   0.45 sec*proc (1 test)
+vulkan     =   0.45 sec*proc (1 test)
+
+Total Test time (real) =   0.57 sec

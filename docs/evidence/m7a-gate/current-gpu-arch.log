@@ -1,0 +1,81 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 19
+    Start 19: gpu_arch
+
+19: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/debug/gpu_arch "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_stipple.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/stagger-arch.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/separated-arch.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/arch-evidence"
+19: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+19: Test timeout computed to be: 120
+19: Khronos validation enabled
+19: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb changed=403 ties=403 non_ties=0 same_id=0
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 1 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 1 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 1 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_stipple.glb changed=401 ties=401 non_ties=0 same_id=0
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/stagger-arch.glb changed=1 ties=1 non_ties=0 same_id=0
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: Materials: 2
+19: Textures: 2 images, 2 texture combinations, 2 samplers
+19: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+19: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/separated-arch.glb changed=0 ties=0 non_ties=0 same_id=0
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+19: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+1/1 Test #19: gpu_arch .........................   Passed    0.61 sec
+
+The following tests passed:
+	gpu_arch
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+display    =   0.61 sec*proc (1 test)
+vulkan     =   0.61 sec*proc (1 test)
+
+Total Test time (real) =   0.61 sec

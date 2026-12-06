@@ -1,0 +1,69 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-clang
+      Start  1: art_cpu
+ 1/30 Test  #1: art_cpu ..........................   Passed    0.00 sec
+      Start  2: hybrid_gpu
+ 2/30 Test  #2: hybrid_gpu .......................   Passed    0.42 sec
+      Start  3: art_gpu
+ 3/30 Test  #3: art_gpu ..........................   Passed    0.45 sec
+      Start  4: shadow_projection
+ 4/30 Test  #4: shadow_projection ................   Passed    0.00 sec
+      Start  5: draw_validation
+ 5/30 Test  #5: draw_validation ..................   Passed    0.00 sec
+      Start  6: renderer_validation
+ 6/30 Test  #6: renderer_validation ..............   Passed    0.37 sec
+      Start  7: lighting_cpu
+ 7/30 Test  #7: lighting_cpu .....................   Passed    0.00 sec
+      Start  8: shadow_failures
+ 8/30 Test  #8: shadow_failures ..................   Passed    0.28 sec
+      Start  9: shadow_gpu
+ 9/30 Test  #9: shadow_gpu .......................   Passed    0.35 sec
+      Start 10: lighting_gpu
+10/30 Test #10: lighting_gpu .....................   Passed    0.34 sec
+      Start 11: m7a_assets
+11/30 Test #11: m7a_assets .......................   Passed    0.10 sec
+      Start 12: glb_rejections
+12/30 Test #12: glb_rejections ...................   Passed    0.37 sec
+      Start 13: glb_mutation
+13/30 Test #13: glb_mutation .....................   Passed    0.46 sec
+      Start 14: glb_index_cap
+14/30 Test #14: glb_index_cap ....................   Passed    0.06 sec
+      Start 15: glb_vertex_cap
+15/30 Test #15: glb_vertex_cap ...................   Passed    0.16 sec
+      Start 16: glb_work_cap
+16/30 Test #16: glb_work_cap .....................   Passed    0.08 sec
+      Start 17: glb_numerical
+17/30 Test #17: glb_numerical ....................   Passed    0.16 sec
+      Start 18: glb_synthetic
+18/30 Test #18: glb_synthetic ....................   Passed    0.09 sec
+      Start 19: gpu_failures
+19/30 Test #19: gpu_failures .....................   Passed    0.30 sec
+      Start 20: m7a_gpu_order
+20/30 Test #20: m7a_gpu_order ....................   Passed    0.57 sec
+      Start 21: gpu_arch
+21/30 Test #21: gpu_arch .........................   Passed    0.61 sec
+      Start 22: gpu_readback
+22/30 Test #22: gpu_readback .....................   Passed    0.31 sec
+      Start 23: png_policy
+23/30 Test #23: png_policy .......................   Passed    0.07 sec
+      Start 24: material_rejections
+24/30 Test #24: material_rejections ..............   Passed    0.08 sec
+      Start 25: materials
+25/30 Test #25: materials ........................   Passed    0.09 sec
+      Start 26: present_textured
+26/30 Test #26: present_textured .................   Passed    1.32 sec
+      Start 27: glb_fixture
+27/30 Test #27: glb_fixture ......................   Passed    0.00 sec
+      Start 28: present_asset
+28/30 Test #28: present_asset ....................   Passed    1.22 sec
+      Start 29: scene_math
+29/30 Test #29: scene_math .......................   Passed    0.00 sec
+      Start 30: present_scene
+30/30 Test #30: present_scene ....................   Passed    1.16 sec
+
+100% tests passed, 0 tests failed out of 30
+
+Label Time Summary:
+display    =   7.69 sec*proc (13 tests)
+vulkan     =   7.69 sec*proc (13 tests)
+
+Total Test time (real) =   9.47 sec

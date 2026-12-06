@@ -1,0 +1,2 @@
+x,y,forward_id,reverse_id,forward_depth,reverse_depth,delta_ulp,reason
+575,282,33,65,0.993236959,0.993236959,0,tie

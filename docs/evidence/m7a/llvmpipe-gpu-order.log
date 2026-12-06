@@ -1,0 +1,42 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 20
+    Start 20: m7a_gpu_order
+
+20: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/debug/m7a_gpu_order "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m7a/ruined_courtyard.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/m7a-depth.csv"
+20: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+20: Test timeout computed to be: 120
+20: Khronos validation enabled
+20: Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+20: Materials: 2
+20: Textures: 2 images, 2 texture combinations, 1 samplers
+20: Geometry: 9 meshes, 1848 vertices, 3168 indices, 93984 bytes
+20: Materials: 2
+20: Textures: 2 images, 2 texture combinations, 1 samplers
+20: Geometry: 9 meshes, 1848 vertices, 3168 indices, 93984 bytes
+20: Materials: 2
+20: Textures: 2 images, 2 texture combinations, 1 samplers
+20: Geometry: 9 meshes, 1848 vertices, 3168 indices, 93984 bytes
+20: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m7a/ruined_courtyard.glb changed=0 ties=0 non_ties=0 same_id=0
+20: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+20: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+20: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+1/1 Test #20: m7a_gpu_order ....................   Passed    0.61 sec
+
+The following tests passed:
+	m7a_gpu_order
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+display    =   0.61 sec*proc (1 test)
+vulkan     =   0.61 sec*proc (1 test)
+
+Total Test time (real) =   0.62 sec
