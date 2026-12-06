@@ -1,0 +1,14 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+19 shadow ownership failpoints cleaned up; recovery succeeded

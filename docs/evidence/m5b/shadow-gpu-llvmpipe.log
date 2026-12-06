@@ -1,0 +1,46 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+pixel (8,8) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+GPU shadow depth: blocker 0.3 receiver 0.5 expected .3 .5 tolerance .00003
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (8,8) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (8,8) actual 41 59 72 255 expected 40 59 72 255 tolerance 3
+pixel (8,8) actual 109 101 93 255 expected 109 102 93 255 tolerance 3
+Shadow production readback passed at 512
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+pixel (8,8) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+GPU shadow depth: blocker 0.3 receiver 0.5 expected .3 .5 tolerance .00003
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (8,8) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (8,8) actual 41 59 72 255 expected 40 59 72 255 tolerance 3
+pixel (8,8) actual 109 101 93 255 expected 109 102 93 255 tolerance 3
+Shadow production readback passed at 1024
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+pixel (8,8) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+pixel (8,8) actual 191 185 177 255 expected 192 185 177 255 tolerance 3
+pixel (11,8) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 11 meshes, 44 vertices, 66 indices, 2200 bytes
+pixel (10,8) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+pixel (4,4) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

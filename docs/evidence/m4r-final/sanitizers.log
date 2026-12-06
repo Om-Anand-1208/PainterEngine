@@ -1,0 +1,123 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: glb_rejections
+
+1: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_rejections.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+1: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+1: Test timeout computed to be: 1500
+1: Malformed asset checks passed
+ 1/12 Test  #1: glb_rejections ...................   Passed    2.27 sec
+test 2
+      Start  2: glb_mutation
+
+2: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_mutation.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+2: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+2: Test timeout computed to be: 1500
+2: Seed 19763, 150 cases, 3.00 seconds
+ 2/12 Test  #2: glb_mutation .....................   Passed    3.07 sec
+test 3
+      Start  3: glb_index_cap
+
+3: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_index_cap.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe"
+3: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+3: Test timeout computed to be: 30
+3: Valid backing data rejected by accessor count cap
+ 3/12 Test  #3: glb_index_cap ....................   Passed    0.11 sec
+test 4
+      Start  4: glb_vertex_cap
+
+4: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_vertex_cap.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe"
+4: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+4: Test timeout computed to be: 30
+4: Valid backing data rejected by vertex cap
+ 4/12 Test  #4: glb_vertex_cap ...................   Passed    0.26 sec
+test 5
+      Start  5: glb_work_cap
+
+5: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_work_cap.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+5: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+5: Test timeout computed to be: 1500
+5: Expanded index work limit passed
+ 5/12 Test  #5: glb_work_cap .....................   Passed    0.19 sec
+test 6
+      Start  6: glb_numerical
+
+6: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_numerical.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe"
+6: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+6: Test timeout computed to be: 1500
+6: Numerical GLB decoding and nested transforms passed
+ 6/12 Test  #6: glb_numerical ....................   Passed    0.72 sec
+test 7
+      Start  7: glb_synthetic
+
+7: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_synthetic.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+7: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+7: Test timeout computed to be: 1500
+7: Synthetic GLB cases passed
+ 7/12 Test  #7: glb_synthetic ....................   Passed    0.36 sec
+test 11
+      Start 11: png_policy
+
+11: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/png_policy.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/png_probe"
+11: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+11: Test timeout computed to be: 1500
+11: PNG colour metadata, alpha and corruption checks passed
+ 8/12 Test #11: png_policy .......................   Passed    0.29 sec
+test 12
+      Start 12: material_rejections
+
+12: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/material_rejections.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb"
+12: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+12: Test timeout computed to be: 1500
+12: Unsupported texture and PNG rejections passed
+ 9/12 Test #12: material_rejections ..............   Passed    0.21 sec
+test 13
+      Start 13: materials
+
+13: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/sanitize/material_checks "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.png"
+13: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+13: Test timeout computed to be: 1500
+13: PNG, pixels, sampler, material and aggregate budget checks passed
+10/12 Test #13: materials ........................   Passed    0.16 sec
+test 15
+      Start 15: glb_fixture
+
+15: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/sanitize/glb_checks "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+15: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+15: Test timeout computed to be: 1500
+15: GLB fixture and registry checks passed
+11/12 Test #15: glb_fixture ......................   Passed    0.03 sec
+test 17
+      Start 17: scene_math
+
+17: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/sanitize/scene_checks
+17: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+17: Test timeout computed to be: 1500
+17: Mesh winding, indices, transforms, projection and camera checks passed
+12/12 Test #17: scene_math .......................   Passed    0.04 sec
+
+The following tests passed:
+	glb_rejections
+	glb_mutation
+	glb_index_cap
+	glb_vertex_cap
+	glb_work_cap
+	glb_numerical
+	glb_synthetic
+	png_policy
+	material_rejections
+	materials
+	glb_fixture
+	scene_math
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =   7.70 sec

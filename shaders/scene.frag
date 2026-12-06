@@ -1,0 +1,32 @@
+#version 450
+layout(constant_id = 0) const bool diagnosticUnlit = false;
+layout(constant_id = 1) const bool diagnosticExplicitLod = false;
+layout(constant_id = 3) const bool lightingEnabled = false;
+layout(constant_id = 2) const bool diagnosticDepth = false;
+layout(location = 0) in vec3 worldNormal;
+layout(location = 1) in vec3 vertexColour;
+layout(location = 2) in vec2 textureUV;
+layout(location = 3) in float diagnosticLod;
+layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; } frame;
+layout(set = 1, binding = 0) uniform sampler2D baseColour;
+layout(location = 0) out vec4 outColour;
+
+void main() {
+    vec3 sampleColour = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod).rgb
+                                              : texture(baseColour, textureUV).rgb;
+    float largest = max(max(abs(worldNormal.x), abs(worldNormal.y)), abs(worldNormal.z));
+    vec3 n = vec3(0);
+    if (largest > 1e-20 && !isinf(largest) && !isnan(largest)) {
+        vec3 scaledNormal = worldNormal / largest;
+        n = scaledNormal * inversesqrt(dot(scaledNormal, scaledNormal));
+    }
+    if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
+        outColour = vec4(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0), 0.0, 1.0), 1.0);
+        return;
+    }
+    // Preserve the legacy orientation cue and diagnostic specializations.
+    float facing = dot(n, normalize(vec3(-0.5, 0.85, 0.45)));
+    float orientation = diagnosticUnlit ? 1.0 : (0.58 + 0.40 * facing);
+    outColour = diagnosticDepth ? vec4(gl_FragCoord.z, 0.0, 0.0, 1.0)
+                                : vec4(vertexColour * sampleColour * orientation, 1.0);
+}

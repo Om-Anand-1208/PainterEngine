@@ -1,0 +1,22 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+4 partial staging buffer failures cleaned up; recovery passed
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+12 ownership failures cleaned up; subsequent initialization passed

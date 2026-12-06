@@ -1,0 +1,49 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+      Start  1: lighting_cpu
+ 1/20 Test  #1: lighting_cpu .....................   Passed    0.00 sec
+      Start  2: lighting_gpu
+ 2/20 Test  #2: lighting_gpu .....................   Passed    0.38 sec
+      Start  3: glb_rejections
+ 3/20 Test  #3: glb_rejections ...................   Passed    0.39 sec
+      Start  4: glb_mutation
+ 4/20 Test  #4: glb_mutation .....................   Passed    0.46 sec
+      Start  5: glb_index_cap
+ 5/20 Test  #5: glb_index_cap ....................   Passed    0.11 sec
+      Start  6: glb_vertex_cap
+ 6/20 Test  #6: glb_vertex_cap ...................   Passed    0.16 sec
+      Start  7: glb_work_cap
+ 7/20 Test  #7: glb_work_cap .....................   Passed    0.11 sec
+      Start  8: glb_numerical
+ 8/20 Test  #8: glb_numerical ....................   Passed    0.14 sec
+      Start  9: glb_synthetic
+ 9/20 Test  #9: glb_synthetic ....................   Passed    0.11 sec
+      Start 10: gpu_failures
+10/20 Test #10: gpu_failures .....................   Passed    0.26 sec
+      Start 11: gpu_arch
+11/20 Test #11: gpu_arch .........................   Passed    0.72 sec
+      Start 12: gpu_readback
+12/20 Test #12: gpu_readback .....................   Passed    0.43 sec
+      Start 13: png_policy
+13/20 Test #13: png_policy .......................   Passed    0.10 sec
+      Start 14: material_rejections
+14/20 Test #14: material_rejections ..............   Passed    0.07 sec
+      Start 15: materials
+15/20 Test #15: materials ........................   Passed    0.10 sec
+      Start 16: present_textured
+16/20 Test #16: present_textured .................   Passed    1.25 sec
+      Start 17: glb_fixture
+17/20 Test #17: glb_fixture ......................   Passed    0.00 sec
+      Start 18: present_asset
+18/20 Test #18: present_asset ....................   Passed    1.24 sec
+      Start 19: scene_math
+19/20 Test #19: scene_math .......................   Passed    0.00 sec
+      Start 20: present_scene
+20/20 Test #20: present_scene ....................   Passed    1.12 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Label Time Summary:
+display    =   5.39 sec*proc (7 tests)
+vulkan     =   5.39 sec*proc (7 tests)
+
+Total Test time (real) =   7.16 sec

@@ -1,8 +1,165 @@
 cmake_minimum_required(VERSION 3.24)
 project(PainterEngine LANGUAGES CXX)
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(PNG REQUIRED)
+find_package(glm CONFIG REQUIRED)
 find_package(SDL3 CONFIG REQUIRED)
 find_package(Vulkan REQUIRED)
+find_program(GLSLANG_VALIDATOR NAMES glslangValidator glslang
+    HINTS "$ENV{VULKAN_SDK}/Bin" "$ENV{VULKAN_SDK}/bin" REQUIRED)
+
+add_library(painter_core STATIC
+    src/platform/Window.cpp
+    src/scene/Material.cpp
+    src/scene/Scene.cpp
+    src/scene/Glb.cpp
+    src/scene/MeshRegistry.cpp
+    src/scene/MeshPacking.cpp
+    src/scene/Camera.cpp
+    src/render/Depth.cpp
+    src/render/ShadowMaps.cpp
+    src/render/ShadowPass.cpp
+    src/render/Buffer.cpp
+    src/render/Textures.cpp
+    src/render/MeshBuffers.cpp
+    src/render/Device.cpp
+    src/render/Pipeline.cpp
+    src/render/Swapchain.cpp
+    src/render/Renderer.cpp)
+target_compile_features(painter_core PUBLIC cxx_std_20)
+set_target_properties(painter_core PROPERTIES CXX_EXTENSIONS OFF)
+target_include_directories(painter_core PUBLIC src)
+target_compile_definitions(painter_core PRIVATE $<$<CONFIG:Debug>:PAINTER_VALIDATION>)
+target_link_libraries(painter_core PUBLIC glm::glm SDL3::SDL3 Vulkan::Vulkan PNG::PNG ZLIB::ZLIB)
+
 add_executable(painter_engine src/main.cpp)
-target_link_libraries(painter_engine PRIVATE SDL3::SDL3 Vulkan::Vulkan)
+target_link_libraries(painter_engine PRIVATE painter_core)
+set_target_properties(painter_engine PROPERTIES CXX_EXTENSIONS OFF)
+
+# Match CMake's executable directory for single- and multi-config Ninja.
+get_property(multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+set(shader_dir "${CMAKE_CURRENT_BINARY_DIR}/$<$<BOOL:${multi_config}>:$<CONFIG>/>shaders")
+foreach(stage IN ITEMS scene.vert scene.frag shadow.vert shadow_scene.frag)
+    set(source "${CMAKE_CURRENT_SOURCE_DIR}/shaders/${stage}")
+    set(binary "${shader_dir}/${stage}.spv")
+    add_custom_command(OUTPUT "${binary}"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${shader_dir}"
+        COMMAND "${GLSLANG_VALIDATOR}" -V --target-env vulkan1.1 -o "${binary}" "${source}"
+        DEPENDS "${source}" VERBATIM)
+    list(APPEND compiled_shaders "${binary}")
+endforeach()
+add_custom_target(painter_shaders DEPENDS ${compiled_shaders})
+add_dependencies(painter_engine painter_shaders)
+
+include(CTest)
+if(BUILD_TESTING)
+    target_compile_definitions(painter_core PUBLIC PAINTER_TESTS)
+    add_executable(shadow_projection tests/shadow_projection.cpp)
+    target_link_libraries(shadow_projection PRIVATE painter_core)
+    add_test(NAME shadow_projection COMMAND shadow_projection)
+    add_executable(draw_validation tests/draw_validation.cpp)
+    target_link_libraries(draw_validation PRIVATE painter_core)
+    add_test(NAME draw_validation COMMAND draw_validation)
+    add_executable(renderer_validation tests/renderer_validation.cpp)
+    target_link_libraries(renderer_validation PRIVATE painter_core)
+    add_dependencies(renderer_validation painter_shaders)
+    add_test(NAME renderer_validation COMMAND renderer_validation)
+    set_tests_properties(renderer_validation PROPERTIES LABELS "display;vulkan" TIMEOUT 30)
+    add_executable(lighting_cpu tests/lighting_cpu.cpp)
+    target_link_libraries(lighting_cpu PRIVATE painter_core)
+    add_test(NAME lighting_cpu COMMAND lighting_cpu)
+    add_executable(shadow_failures tests/shadow_failures.cpp)
+    target_link_libraries(shadow_failures PRIVATE painter_core)
+    add_dependencies(shadow_failures painter_shaders)
+    add_test(NAME shadow_failures COMMAND shadow_failures)
+    set_tests_properties(shadow_failures PROPERTIES LABELS "display;vulkan" TIMEOUT 60)
+    add_executable(shadow_gpu tests/shadow_gpu.cpp)
+    target_link_libraries(shadow_gpu PRIVATE painter_core)
+    target_compile_definitions(shadow_gpu PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(shadow_gpu painter_shaders)
+    add_test(NAME shadow_gpu COMMAND shadow_gpu)
+    set_tests_properties(shadow_gpu PROPERTIES LABELS "display;vulkan" TIMEOUT 60)
+    add_executable(lighting_gpu tests/lighting_gpu.cpp)
+    target_link_libraries(lighting_gpu PRIVATE painter_core)
+    target_compile_definitions(lighting_gpu PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(lighting_gpu painter_shaders)
+    add_test(NAME lighting_gpu COMMAND lighting_gpu)
+    set_tests_properties(lighting_gpu PROPERTIES LABELS "display;vulkan" TIMEOUT 30)
+    add_executable(scene_checks tests/scene_checks.cpp)
+    target_link_libraries(scene_checks PRIVATE painter_core)
+    add_executable(desktop_controls tests/desktop_controls.cpp)
+    target_link_libraries(desktop_controls PRIVATE painter_core)
+    add_dependencies(desktop_controls painter_shaders)
+    find_package(Python3 COMPONENTS Interpreter REQUIRED)
+    add_test(NAME glb_rejections COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_rejections.py"
+        $<TARGET_FILE:glb_probe> "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/ruined_arch.glb")
+    add_executable(glb_probe tests/glb_probe.cpp)
+    target_link_libraries(glb_probe PRIVATE painter_core)
+    add_test(NAME glb_mutation COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_mutation.py"
+        $<TARGET_FILE:glb_probe> "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/ruined_arch.glb")
+    add_test(NAME glb_index_cap COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_index_cap.py" $<TARGET_FILE:glb_probe>)
+    set_tests_properties(glb_index_cap PROPERTIES TIMEOUT 30)
+    add_test(NAME glb_vertex_cap COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_vertex_cap.py" $<TARGET_FILE:glb_probe>)
+    set_tests_properties(glb_vertex_cap PROPERTIES TIMEOUT 30)
+    add_test(NAME glb_work_cap COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_work_cap.py" $<TARGET_FILE:glb_probe>
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/ruined_arch.glb")
+    add_test(NAME glb_numerical COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_numerical.py" $<TARGET_FILE:glb_probe>)
+    add_test(NAME glb_synthetic COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/glb_synthetic.py"
+        $<TARGET_FILE:glb_probe> "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/ruined_arch.glb")
+    add_executable(gpu_failures tests/gpu_failures.cpp)
+    target_link_libraries(gpu_failures PRIVATE painter_core)
+    add_test(NAME gpu_failures COMMAND gpu_failures)
+    set_tests_properties(gpu_failures PROPERTIES LABELS "display;vulkan" TIMEOUT 20)
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/stagger-arch.glb"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/generate_stagger.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/stagger-arch.glb"
+        DEPENDS tests/generate_stagger.py assets/demo/m4/arch_uv_test.glb VERBATIM)
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/separated-arch.glb"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/generate_stagger.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/separated-arch.glb" 1.0
+        DEPENDS tests/generate_stagger.py assets/demo/m4/arch_uv_test.glb VERBATIM)
+    add_custom_target(stagger_fixture DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/stagger-arch.glb"
+        "${CMAKE_CURRENT_BINARY_DIR}/separated-arch.glb")
+    add_executable(gpu_arch tests/gpu_arch.cpp)
+    target_link_libraries(gpu_arch PRIVATE painter_core)
+    target_compile_definitions(gpu_arch PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(gpu_arch painter_shaders stagger_fixture)
+    add_test(NAME gpu_arch COMMAND gpu_arch "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb"
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_stipple.glb" "${CMAKE_CURRENT_BINARY_DIR}/stagger-arch.glb"
+        "${CMAKE_CURRENT_BINARY_DIR}/separated-arch.glb" "${CMAKE_CURRENT_BINARY_DIR}/arch-evidence")
+    set_tests_properties(gpu_arch PROPERTIES LABELS "display;vulkan" TIMEOUT 120)
+    add_executable(gpu_readback tests/gpu_readback.cpp)
+    target_link_libraries(gpu_readback PRIVATE painter_core)
+    target_compile_definitions(gpu_readback PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(gpu_readback painter_shaders)
+    add_test(NAME gpu_readback COMMAND gpu_readback)
+    set_tests_properties(gpu_readback PROPERTIES LABELS "display;vulkan" TIMEOUT 20)
+    add_executable(png_probe tests/png_probe.cpp)
+    target_link_libraries(png_probe PRIVATE painter_core)
+    add_test(NAME png_policy COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/png_policy.py" $<TARGET_FILE:png_probe>)
+    add_executable(material_checks tests/material_checks.cpp)
+    target_link_libraries(material_checks PRIVATE painter_core)
+    add_test(NAME material_rejections COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/material_rejections.py" $<TARGET_FILE:glb_probe>
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_test(NAME materials COMMAND material_checks "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb"
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.png")
+    add_test(NAME present_textured COMMAND painter_engine --frames 60 --asset
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_stipple.glb")
+    set_tests_properties(present_textured PROPERTIES LABELS "display;vulkan" TIMEOUT 20)
+    add_executable(glb_checks tests/glb_checks.cpp)
+    target_link_libraries(glb_checks PRIVATE painter_core)
+    add_test(NAME glb_fixture COMMAND glb_checks "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/ruined_arch.glb")
+    add_test(NAME present_asset COMMAND painter_engine --frames 60 --asset "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/ruined_arch.glb")
+    set_tests_properties(present_asset PROPERTIES LABELS "display;vulkan" TIMEOUT 20)
+    add_test(NAME scene_math COMMAND scene_checks)
+    add_test(NAME present_scene COMMAND painter_engine --frames 60)
+    set_tests_properties(present_scene PROPERTIES LABELS "display;vulkan" TIMEOUT 20)
+endif()

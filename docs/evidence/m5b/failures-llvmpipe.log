@@ -1,0 +1,14 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+19 shadow ownership failpoints cleaned up; recovery succeeded

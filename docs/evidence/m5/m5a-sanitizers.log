@@ -1,0 +1,31 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+      Start  1: lighting_cpu
+ 1/13 Test  #1: lighting_cpu .....................   Passed    0.01 sec
+      Start  3: glb_rejections
+ 2/13 Test  #3: glb_rejections ...................   Passed    1.56 sec
+      Start  4: glb_mutation
+ 3/13 Test  #4: glb_mutation .....................   Passed    2.27 sec
+      Start  5: glb_index_cap
+ 4/13 Test  #5: glb_index_cap ....................   Passed    0.12 sec
+      Start  6: glb_vertex_cap
+ 5/13 Test  #6: glb_vertex_cap ...................   Passed    0.20 sec
+      Start  7: glb_work_cap
+ 6/13 Test  #7: glb_work_cap .....................   Passed    0.18 sec
+      Start  8: glb_numerical
+ 7/13 Test  #8: glb_numerical ....................   Passed    0.47 sec
+      Start  9: glb_synthetic
+ 8/13 Test  #9: glb_synthetic ....................   Passed    0.21 sec
+      Start 13: png_policy
+ 9/13 Test #13: png_policy .......................   Passed    0.19 sec
+      Start 14: material_rejections
+10/13 Test #14: material_rejections ..............   Passed    0.13 sec
+      Start 15: materials
+11/13 Test #15: materials ........................   Passed    0.08 sec
+      Start 17: glb_fixture
+12/13 Test #17: glb_fixture ......................   Passed    0.02 sec
+      Start 19: scene_math
+13/13 Test #19: scene_math .......................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   5.48 sec

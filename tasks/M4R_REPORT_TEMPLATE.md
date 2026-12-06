@@ -1,0 +1,14 @@
+# M4-R report template
+- Baseline source revision / dirty changes preserved:
+- Toolchain, device, driver, SDL backend, formats:
+- M3 criteria matrix (criterion / command / actual result / evidence / pending):
+- Original arch normal/reverse counts and difference image:
+- Distinct-depth and coplanar controls (both orders and repeated runs):
+- Root cause evidence / remaining uncertainty:
+- GPU texture assertions (fixture / coordinates / expected RGBA / observed RGBA / tolerance / GPU / pass):
+- Mip dimensions and sampled levels; upload/descriptor counters:
+- CPU rejection and sanitizer results, mutation seed/count/duration:
+- Full regression commands and outcomes; validation warning/error counts:
+- Physical input: user verified / pending (not event injection):
+- Platform limitations and open failures:
+- Gate result: M3 automated PASS/INCOMPLETE; M4-R PASS/INCOMPLETE; no M5 changes.

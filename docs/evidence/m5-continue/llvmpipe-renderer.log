@@ -1,0 +1,12 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+sampled depth support 512: VkFormat 126
+sampled depth support 1024: VkFormat 126
+sampled depth support 2048: VkFormat 126
+two frame-local shadow allocations, bytes 8388608
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+singular draw rejected before acquire; valid frame presented after rejection
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates

@@ -1,0 +1,31 @@
+#pragma once
+
+#include "render/MeshBuffers.hpp"
+#include "render/Textures.hpp"
+#include <filesystem>
+
+struct SceneDraw {
+    const MeshBuffers& meshes;
+    std::span<const DrawItem> items;
+    VkDescriptorSet camera;
+    const Textures& textures;
+    VkDescriptorSet shadow{};
+};
+
+class Pipeline {
+public:
+    explicit Pipeline(VkDevice device) : device_(device) {}
+    ~Pipeline();
+    Pipeline(const Pipeline&) = delete;
+    Pipeline& operator=(const Pipeline&) = delete;
+
+    void initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, VkImageLayout finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, bool diagnosticUnlit = false, bool explicitLod = false, bool diagnosticDepth = false, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE);
+    void record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D extent, const SceneDraw& draw) const;
+    VkRenderPass renderPass() const { return pass_; }
+
+private:
+    VkDevice device_;
+    VkRenderPass pass_{};
+    VkPipelineLayout layout_{};
+    VkPipeline pipeline_{};
+};

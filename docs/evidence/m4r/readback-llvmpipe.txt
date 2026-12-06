@@ -1,0 +1,59 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Materials: 16
+Textures: 7 images, 16 texture combinations, 10 samplers
+Geometry: 9 meshes, 36 vertices, 54 indices, 1800 bytes
+pixel (4,4) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+pixel (12,4) actual 0 224 0 255 expected 0 224 0 255 tolerance 2
+pixel (4,12) actual 0 0 224 255 expected 0 0 224 255 tolerance 2
+pixel (12,12) actual 224 224 224 255 expected 224 224 224 255 tolerance 2
+pixel (8,8) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+pixel (8,8) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+pixel (8,8) actual 0 224 0 255 expected 0 224 0 255 tolerance 2
+Coplanar tie pixels changed: 256
+Distinct-depth order independent; equal-depth control is order dependent
+Texture lifetime totals: 7 image uploads, 16 descriptor allocations, 16 descriptor updates
+Materials: 16
+Textures: 7 images, 16 texture combinations, 10 samplers
+Geometry: 9 meshes, 36 vertices, 54 indices, 1800 bytes
+pixel (4,4) actual 240 50 40 255 expected 240 50 40 255 tolerance 2
+pixel (12,4) actual 45 205 80 255 expected 45 205 80 255 tolerance 2
+pixel (4,12) actual 35 95 235 255 expected 35 95 235 255 tolerance 2
+pixel (12,12) actual 245 210 55 255 expected 245 210 55 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 20 20 20 255 expected 20 20 20 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 137 137 187 255 expected 137 137 188 255 tolerance 2
+pixel (8,8) actual 93 93 93 255 expected 92 92 92 255 tolerance 2
+pixel (8,8) actual 0 255 0 255 expected 0 255 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 0 0 255 255 expected 0 0 255 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 0 255 expected 188 188 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+Texture lifetime totals: 7 image uploads, 16 descriptor allocations, 16 descriptor updates
+Materials: 16
+Textures: 7 images, 16 texture combinations, 10 samplers
+Geometry: 9 meshes, 36 vertices, 54 indices, 1800 bytes
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 240 99 99 255 expected 240 99 99 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 240 99 99 255 expected 240 99 99 255 tolerance 3
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+Texture lifetime totals: 7 image uploads, 16 descriptor allocations, 16 descriptor updates

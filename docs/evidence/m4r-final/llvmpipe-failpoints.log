@@ -1,0 +1,21 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+12 ownership failures cleaned up; subsequent initialization passed

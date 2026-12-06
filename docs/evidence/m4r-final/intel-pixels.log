@@ -1,0 +1,105 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 10 meshes, 40 vertices, 60 indices, 2000 bytes
+pixel (4,4) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+pixel (12,4) actual 0 224 0 255 expected 0 224 0 255 tolerance 2
+pixel (4,12) actual 0 0 224 255 expected 0 0 224 255 tolerance 2
+pixel (12,12) actual 224 224 224 255 expected 224 224 224 255 tolerance 2
+pixel (8,8) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+pixel (8,8) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+pixel (8,8) actual 0 224 0 255 expected 0 224 0 255 tolerance 2
+Coplanar tie pixels changed: 256
+Distinct-depth order independent; equal-depth control is order dependent
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 10 meshes, 40 vertices, 60 indices, 2000 bytes
+pixel (4,4) actual 240 50 40 255 expected 240 50 40 255 tolerance 2
+pixel (12,4) actual 45 205 80 255 expected 45 205 80 255 tolerance 2
+pixel (4,12) actual 35 95 235 255 expected 35 95 235 255 tolerance 2
+pixel (12,12) actual 245 210 55 255 expected 245 210 55 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 20 20 20 255 expected 20 20 20 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 137 137 187 255 expected 137 137 188 255 tolerance 2
+pixel (8,8) actual 92 92 92 255 expected 92 92 92 255 tolerance 2
+pixel (8,8) actual 0 255 0 255 expected 0 255 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 0 0 255 255 expected 0 0 255 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 0 255 0 255 expected 0 255 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 0 0 255 255 expected 0 0 255 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 0 255 expected 188 188 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 10 meshes, 40 vertices, 60 indices, 2000 bytes
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+7x3 mip 1 red: 213 255 213 mip 2 red: 255
+1x7 mip 1 red: 213 255 213 mip 2 red: 255
+pixel (8,8) actual 225 225 225 255 expected 225 225 225 255 tolerance 3
+pixel (8,8) actual 225 225 225 255 expected 225 225 225 255 tolerance 3
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

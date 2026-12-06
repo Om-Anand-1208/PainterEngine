@@ -1,0 +1,35 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+      Start  1: glb_rejections
+ 1/13 Test  #1: glb_rejections ...................   Passed    0.24 sec
+      Start  2: glb_mutation
+ 2/13 Test  #2: glb_mutation .....................   Passed    0.33 sec
+      Start  3: glb_work_cap
+ 3/13 Test  #3: glb_work_cap .....................   Passed    0.05 sec
+      Start  4: glb_numerical
+ 4/13 Test  #4: glb_numerical ....................   Passed    0.09 sec
+      Start  5: glb_synthetic
+ 5/13 Test  #5: glb_synthetic ....................   Passed    0.05 sec
+      Start  6: gpu_readback
+ 6/13 Test  #6: gpu_readback .....................   Passed    0.23 sec
+      Start  7: material_rejections
+ 7/13 Test  #7: material_rejections ..............   Passed    0.05 sec
+      Start  8: materials
+ 8/13 Test  #8: materials ........................   Passed    0.06 sec
+      Start  9: present_textured
+ 9/13 Test  #9: present_textured .................   Passed    1.15 sec
+      Start 10: glb_fixture
+10/13 Test #10: glb_fixture ......................   Passed    0.01 sec
+      Start 11: present_asset
+11/13 Test #11: present_asset ....................   Passed    1.11 sec
+      Start 12: scene_math
+12/13 Test #12: scene_math .......................   Passed    0.01 sec
+      Start 13: present_scene
+13/13 Test #13: present_scene ....................   Passed    1.14 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Label Time Summary:
+display    =   3.63 sec*proc (4 tests)
+vulkan     =   3.63 sec*proc (4 tests)
+
+Total Test time (real) =   4.53 sec

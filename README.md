@@ -1,6 +1,69 @@
-# Painter Engine bootstrap
-This is a source scaffold, not a complete renderer. The window creates a Vulkan instance and surface and lists GPUs; it does not draw yet. Build has not been verified in a Vulkan/SDL3 environment.
+# Painter Engine
 
-Fedora: run `bash scripts/setup-fedora.sh`, then `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug`, `cmake --build build`, `./build/painter_engine`.
+Painter Engine renders an original 3D scene with a ground plane, cubes and a sphere in a resizable SDL3 window. It uses indexed geometry, a depth buffer and a free-flight camera. The Linux builds have run on Intel Iris Xe hardware and the Mesa llvmpipe software driver. [Test results and captured frame](docs/STATUS.md)
 
-Put your original Reference.zip in references/ (not committed). Start Codex in this directory and use docs/CODEX_TASK.txt. Keep reference videos private unless you have permission to distribute them.
+## Build and run on Linux
+
+Use a C++20 compiler, CMake 3.24 or newer, Ninja, SDL3, GLM and libpng development files, a Vulkan loader and development headers with the `VK_EXT_swapchain_maintenance1` declarations, and glslang (`glslangValidator` or `glslang`). Running the application requires a graphical desktop and a Vulkan 1.1 implementation with swapchain support. Debug builds also require the Khronos validation layer and debug utils.
+
+From the directory containing this README, run
+
+```sh
+cmake -S . -B build/debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/debug
+./build/debug/painter_engine
+```
+
+Click inside the window to capture the mouse. Move with W, A, S and D, rise with Space, descend with Ctrl and hold Shift for faster movement. Move the mouse to look around. Escape releases mouse capture, and Escape again or the window close button exits. Resize, minimize and restore are supported. The startup log identifies the SDL video driver, selected Vulkan device, graphics and presentation queue families, and swapchain pixel dimensions.
+
+CMake compiles the two GLSL stages to SPIR-V when their sources change. Keep the generated `shaders/` directory next to the executable when moving a build. Shader loading works from other working directories.
+
+## Test
+
+```sh
+VK_LAYER_VALIDATE_SYNC=1 ctest --test-dir build/debug -V
+```
+
+CTest runs CPU importer checks, an offscreen Vulkan readback diagnostic, and display smoke tests that submit and present 60 frames before teardown. A frame shortfall, initialization failure, or Debug validation error fails the test. GPU tests require a display and Vulkan device. The offscreen diagnostic checks validation warnings and errors through teardown. To choose a different frame count, run `./build/debug/painter_engine --frames 120`.
+
+To load the included original GLB fixture or texture diagnostics, run
+
+```sh
+./build/debug/painter_engine --asset assets/demo/ruined_arch.glb
+./build/debug/painter_engine --asset assets/demo/m4/arch_uv_test.glb
+./build/debug/painter_engine --asset assets/demo/m4/arch_stipple.glb
+```
+
+Explicit asset paths are resolved from the caller's working directory. The importer currently accepts a restricted static GLB subset described in [status](docs/STATUS.md#m4-textures-and-materials-in-progress).
+
+Recovery results and remaining acceptance checks are in [M4R_FINAL_REPORT.md](docs/M4R_FINAL_REPORT.md); the prior [M4R report](docs/M4R_REPORT.md) is preserved. Base-colour PNGs must be untagged or sRGB (compatible sRGB gamma/chromaticity metadata is accepted); embedded ICC and other unsupported colour profiles are rejected, not converted.
+
+For a Release build, use
+
+```sh
+cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/release
+./build/release/painter_engine
+```
+
+## Source map
+
+| Location | Responsibility |
+| --- | --- |
+| `src/platform/Window.*` | SDL video lifetime, window events, drawable pixel size, Vulkan surface creation |
+| `src/render/Device.*` | Instance, validation callback, physical/logical devices and queue selection |
+| `src/render/Swapchain.*` | Surface negotiation, per-image views, framebuffers and presentation synchronization |
+| `src/render/Pipeline.*` | SPIR-V loading, render pass, graphics pipeline and draw recording |
+| `src/render/Renderer.*` | Frame slots, command pool, acquisition, submission and swapchain recreation |
+| `src/scene/` | Mesh generation, scene instances and camera math |
+| `src/render/Buffer.*`, `Depth.*`, `MeshBuffers.*` | GPU memory, depth images and indexed geometry uploads |
+| `src/main.cpp` | Application lifetime, bounded smoke run and exit status |
+| `shaders/` | Original vertex and fragment sources |
+
+The project vision and milestone sequence live in [VISION.md](docs/VISION.md) and [MILESTONES.md](docs/MILESTONES.md). Keep the private reference videos outside the distribution. M2 uses generated geometry and vertex colours. See [M2 results](docs/STATUS.md#m2-native-3d-foundation) for verification and limitations.
+
+## Dependencies and licenses
+
+SDL3, GLM, libpng and the Vulkan loader are system dependencies. libpng uses the libpng license. The test suite also uses Python 3. Vendored cgltf v1.15 is MIT licensed with provenance in `third_party/cgltf/README.md`. GLM is MIT licensed. SDL uses the zlib license for its core, and the Vulkan headers and loader use Apache-2.0. CMake (BSD-3-Clause core), Ninja (Apache-2.0) and glslang (mixed licenses) are build tools. The debug layer and optional SPIRV-Tools verifier use Apache-2.0 for their core. Distribution packages include additional component notices. The Fedora package license identifiers for this machine are recorded in [STATUS.md](docs/STATUS.md#licenses).
+
+M5 provides linear directional and ambient light and hard directional shadows. Legacy remains the default. Run `./build/debug/painter_engine --scene lighting --lighting shadow --shadow-size 1024` or use `--lighting lit`; shadow sizes 512, 1024 and 2048 are supported when the device supports sampled depth. Use `--benchmark --frames 150` to report GPU timestamps after 30 warmup frames. See the [M5 report](docs/M5_REPORT.md) for tests and limitations.

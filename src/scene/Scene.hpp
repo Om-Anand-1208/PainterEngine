@@ -1,0 +1,33 @@
+#pragma once
+
+#include <glm/glm.hpp>
+#include <cstdint>
+#include <cstddef>
+#include <vector>
+
+struct Vertex {
+    glm::vec3 position, normal, colour;
+    glm::vec2 uv{};
+};
+
+struct MeshData {
+    std::vector<Vertex> vertices;
+    std::vector<uint32_t> indices;
+};
+
+enum class Shape { Plane, Cube, Sphere, Count };
+MeshData makeMesh(Shape shape);
+void validateMesh(const MeshData& mesh);
+
+struct ObjectData {
+    glm::mat4 model;
+    glm::vec4 tint;
+};
+static_assert(sizeof(ObjectData) == 80 && offsetof(ObjectData, tint) == 64);
+
+struct DrawItem {
+    uint32_t mesh;
+    ObjectData object;
+    uint32_t material{};
+};
+std::vector<DrawItem> makeScene();

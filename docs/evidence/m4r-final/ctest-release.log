@@ -1,0 +1,360 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: glb_rejections
+
+1: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_rejections.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+1: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+1: Test timeout computed to be: 1500
+1: Malformed asset checks passed
+ 1/18 Test  #1: glb_rejections ...................   Passed    0.40 sec
+test 2
+      Start  2: glb_mutation
+
+2: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_mutation.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+2: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+2: Test timeout computed to be: 1500
+2: Seed 19763, 150 cases, 0.64 seconds
+ 2/18 Test  #2: glb_mutation .....................   Passed    0.73 sec
+test 3
+      Start  3: glb_index_cap
+
+3: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_index_cap.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe"
+3: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+3: Test timeout computed to be: 30
+3: Valid backing data rejected by accessor count cap
+ 3/18 Test  #3: glb_index_cap ....................   Passed    0.13 sec
+test 4
+      Start  4: glb_vertex_cap
+
+4: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_vertex_cap.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe"
+4: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+4: Test timeout computed to be: 30
+4: Valid backing data rejected by vertex cap
+ 4/18 Test  #4: glb_vertex_cap ...................   Passed    0.27 sec
+test 5
+      Start  5: glb_work_cap
+
+5: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_work_cap.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+5: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+5: Test timeout computed to be: 1500
+5: Expanded index work limit passed
+ 5/18 Test  #5: glb_work_cap .....................   Passed    0.11 sec
+test 6
+      Start  6: glb_numerical
+
+6: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_numerical.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe"
+6: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+6: Test timeout computed to be: 1500
+6: Numerical GLB decoding and nested transforms passed
+ 6/18 Test  #6: glb_numerical ....................   Passed    0.19 sec
+test 7
+      Start  7: glb_synthetic
+
+7: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/glb_synthetic.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+7: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+7: Test timeout computed to be: 1500
+7: Synthetic GLB cases passed
+ 7/18 Test  #7: glb_synthetic ....................   Passed    0.12 sec
+test 8
+      Start  8: gpu_failures
+
+8: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/gpu_failures
+8: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+8: Test timeout computed to be: 20
+8: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+8: 4 partial staging buffer failures cleaned up; recovery passed
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+8: Materials: 1
+8: Textures: 1 images, 1 texture combinations, 1 samplers
+8: Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+8: Materials: 1
+8: Textures: 1 images, 1 texture combinations, 1 samplers
+8: Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+8: 12 ownership failures cleaned up; subsequent initialization passed
+ 8/18 Test  #8: gpu_failures .....................   Passed    0.38 sec
+test 9
+      Start  9: gpu_arch
+
+9: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/gpu_arch "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_stipple.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/stagger-arch.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/separated-arch.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/arch-evidence"
+9: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+9: Test timeout computed to be: 120
+9: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb changed=403 ties=403 non_ties=0 same_id=0
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 1 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 1 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 1 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_stipple.glb changed=401 ties=401 non_ties=0 same_id=0
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/stagger-arch.glb changed=1 ties=1 non_ties=0 same_id=0
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: Materials: 2
+9: Textures: 2 images, 2 texture combinations, 2 samplers
+9: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+9: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/separated-arch.glb changed=0 ties=0 non_ties=0 same_id=0
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+9: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+ 9/18 Test  #9: gpu_arch .........................   Passed    1.21 sec
+test 10
+      Start 10: gpu_readback
+
+10: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/gpu_readback
+10: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+10: Test timeout computed to be: 20
+10: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+10: Materials: 23
+10: Textures: 9 images, 23 texture combinations, 16 samplers
+10: Geometry: 10 meshes, 40 vertices, 60 indices, 2000 bytes
+10: pixel (4,4) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+10: pixel (12,4) actual 0 224 0 255 expected 0 224 0 255 tolerance 2
+10: pixel (4,12) actual 0 0 224 255 expected 0 0 224 255 tolerance 2
+10: pixel (12,12) actual 224 224 224 255 expected 224 224 224 255 tolerance 2
+10: pixel (8,8) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+10: pixel (8,8) actual 224 0 0 255 expected 224 0 0 255 tolerance 2
+10: pixel (8,8) actual 0 224 0 255 expected 0 224 0 255 tolerance 2
+10: Coplanar tie pixels changed: 256
+10: Distinct-depth order independent; equal-depth control is order dependent
+10: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+10: Materials: 23
+10: Textures: 9 images, 23 texture combinations, 16 samplers
+10: Geometry: 10 meshes, 40 vertices, 60 indices, 2000 bytes
+10: pixel (4,4) actual 240 50 40 255 expected 240 50 40 255 tolerance 2
+10: pixel (12,4) actual 45 205 80 255 expected 45 205 80 255 tolerance 2
+10: pixel (4,12) actual 35 95 235 255 expected 35 95 235 255 tolerance 2
+10: pixel (12,12) actual 245 210 55 255 expected 245 210 55 255 tolerance 2
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: pixel (8,8) actual 20 20 20 255 expected 20 20 20 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 137 137 187 255 expected 137 137 188 255 tolerance 2
+10: pixel (8,8) actual 92 92 92 255 expected 92 92 92 255 tolerance 2
+10: pixel (8,8) actual 0 255 0 255 expected 0 255 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 0 0 255 255 expected 0 0 255 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 0 255 0 255 expected 0 255 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 0 0 255 255 expected 0 0 255 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 0 255 expected 188 188 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+10: pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+10: pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+10: pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+10: pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+10: pixel (8,8) actual 225 137 0 255 expected 225 137 0 255 tolerance 3
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+10: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+10: Materials: 23
+10: Textures: 9 images, 23 texture combinations, 16 samplers
+10: Geometry: 10 meshes, 40 vertices, 60 indices, 2000 bytes
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 2
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+10: pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 2
+10: pixel (8,8) actual 241 99 99 255 expected 240 99 99 255 tolerance 3
+10: 7x3 mip 1 red: 213 255 213 mip 2 red: 255
+10: 1x7 mip 1 red: 213 255 213 mip 2 red: 255
+10: pixel (8,8) actual 225 225 225 255 expected 225 225 225 255 tolerance 3
+10: pixel (8,8) actual 225 225 225 255 expected 225 225 225 255 tolerance 3
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: pixel (8,8) actual 255 255 255 255 expected 255 255 255 255 tolerance 2
+10: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+10/18 Test #10: gpu_readback .....................   Passed    0.60 sec
+test 11
+      Start 11: png_policy
+
+11: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/png_policy.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/png_probe"
+11: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+11: Test timeout computed to be: 1500
+11: PNG colour metadata, alpha and corruption checks passed
+11/18 Test #11: png_policy .......................   Passed    0.10 sec
+test 12
+      Start 12: material_rejections
+
+12: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/material_rejections.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release/glb_probe" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb"
+12: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+12: Test timeout computed to be: 1500
+12: Unsupported texture and PNG rejections passed
+12/18 Test #12: material_rejections ..............   Passed    0.13 sec
+test 13
+      Start 13: materials
+
+13: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/material_checks "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.png"
+13: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+13: Test timeout computed to be: 1500
+13: PNG, pixels, sampler, material and aggregate budget checks passed
+13/18 Test #13: materials ........................   Passed    0.14 sec
+test 14
+      Start 14: present_textured
+
+14: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/painter_engine "--frames" "60" "--asset" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_stipple.glb"
+14: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+14: Test timeout computed to be: 20
+14: Scene: 19 instances
+14: SDL video driver: wayland
+14: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+14: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+14: Materials: 2
+14: Textures: 2 images, 2 texture combinations, 1 samplers
+14: Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+14: Presented 60 frames
+14: Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+14/18 Test #14: present_textured .................   Passed    1.50 sec
+test 15
+      Start 15: glb_fixture
+
+15: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/glb_checks "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+15: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+15: Test timeout computed to be: 1500
+15: GLB fixture and registry checks passed
+15/18 Test #15: glb_fixture ......................   Passed    0.00 sec
+test 16
+      Start 16: present_asset
+
+16: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/painter_engine "--frames" "60" "--asset" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/ruined_arch.glb"
+16: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+16: Test timeout computed to be: 20
+16: Scene: 19 instances
+16: SDL video driver: wayland
+16: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+16: Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+16: Materials: 2
+16: Textures: 1 images, 1 texture combinations, 1 samplers
+16: Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+16: Presented 60 frames
+16: Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+16/18 Test #16: present_asset ....................   Passed    1.27 sec
+test 17
+      Start 17: scene_math
+
+17: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/scene_checks
+17: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+17: Test timeout computed to be: 1500
+17: Mesh winding, indices, transforms, projection and camera checks passed
+17/18 Test #17: scene_math .......................   Passed    0.00 sec
+test 18
+      Start 18: present_scene
+
+18: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/final-release/painter_engine "--frames" "60"
+18: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-release
+18: Test timeout computed to be: 20
+18: Scene: 5 instances
+18: SDL video driver: wayland
+18: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+18: Geometry: 3 meshes, 1898 vertices, 7812 indices, 114760 bytes
+18: Materials: 1
+18: Textures: 1 images, 1 texture combinations, 1 samplers
+18: Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+18: Presented 60 frames
+18: Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+18/18 Test #18: present_scene ....................   Passed    1.23 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Label Time Summary:
+display    =   6.19 sec*proc (6 tests)
+vulkan     =   6.19 sec*proc (6 tests)
+
+Total Test time (real) =   8.54 sec

@@ -1,0 +1,5 @@
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/compare_arch_masks.py:10: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  screenshot={(i%image.width,i//image.width) for i,value in enumerate(image.getdata()) if value}
+uv gpu 403 screenshot 403 intersection 403 only_gpu 0 only_screenshot 0
+stone gpu 401 screenshot 401 intersection 401 only_gpu 0 only_screenshot 0
+stagger gpu 1 screenshot 1 intersection 1 only_gpu 0 only_screenshot 0
