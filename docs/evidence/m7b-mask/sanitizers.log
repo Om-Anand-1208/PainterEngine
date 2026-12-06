@@ -1,0 +1,43 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+      Start  1: art_cpu
+ 1/19 Test  #1: art_cpu ..........................   Passed    0.01 sec
+      Start  4: shadow_projection
+ 2/19 Test  #4: shadow_projection ................   Passed    0.01 sec
+      Start  5: draw_validation
+ 3/19 Test  #5: draw_validation ..................   Passed    0.01 sec
+      Start  7: lighting_cpu
+ 4/19 Test  #7: lighting_cpu .....................   Passed    0.01 sec
+      Start 11: mask_fixture_checks
+ 5/19 Test #11: mask_fixture_checks ..............   Passed    0.10 sec
+      Start 12: m7b_assets
+ 6/19 Test #12: m7b_assets .......................   Passed    1.89 sec
+      Start 13: m7a_assets
+ 7/19 Test #13: m7a_assets .......................   Passed    0.18 sec
+      Start 14: glb_rejections
+ 8/19 Test #14: glb_rejections ...................   Passed    1.13 sec
+      Start 15: glb_mutation
+ 9/19 Test #15: glb_mutation .....................   Passed    1.84 sec
+      Start 16: glb_index_cap
+10/19 Test #16: glb_index_cap ....................   Passed    0.07 sec
+      Start 17: glb_vertex_cap
+11/19 Test #17: glb_vertex_cap ...................   Passed    0.12 sec
+      Start 18: glb_work_cap
+12/19 Test #18: glb_work_cap .....................   Passed    0.14 sec
+      Start 19: glb_numerical
+13/19 Test #19: glb_numerical ....................   Passed    0.46 sec
+      Start 20: glb_synthetic
+14/19 Test #20: glb_synthetic ....................   Passed    0.21 sec
+      Start 25: png_policy
+15/19 Test #25: png_policy .......................   Passed    0.18 sec
+      Start 26: material_rejections
+16/19 Test #26: material_rejections ..............   Passed    0.19 sec
+      Start 27: materials
+17/19 Test #27: materials ........................   Passed    0.12 sec
+      Start 29: glb_fixture
+18/19 Test #29: glb_fixture ......................   Passed    0.03 sec
+      Start 31: scene_math
+19/19 Test #31: scene_math .......................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 19
+
+Total Test time (real) =   6.72 sec

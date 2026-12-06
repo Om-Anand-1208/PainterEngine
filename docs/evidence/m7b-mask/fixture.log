@@ -1,0 +1,25 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 11
+    Start 11: mask_fixture_checks
+
+11: Test command: /usr/bin/python3.15 "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/mask_fixture_checks.py" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/assets/demo/m4/arch_uv_test.glb" "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/glb_probe"
+11: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+11: Test timeout computed to be: 1500
+11: Fixture SHA-256 3bbdff563dd1aef16982726adb59e4c3d5e670545d54c22d22a2006ede6671cf
+11: Asymmetric alpha controls deterministic; unsupported modes reject; opaque imports
+1/1 Test #11: mask_fixture_checks ..............   Passed    0.06 sec
+
+The following tests passed:
+	mask_fixture_checks
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.06 sec

@@ -67,3 +67,7 @@ SDL_VIDEO_DRIVER=wayland VK_LAYER_VALIDATE_SYNC=1 ctest --test-dir build/debug -
 Review the actual candidates at close, middle, far and grazing views, moving continuously. Record the user's decisions using [M7B_REVIEW_TEMPLATE.md](../tasks/M7B_REVIEW_TEMPLATE.md). Further work must resolve material direction, leaf silhouette/density and temporal stability, then either implement/test restricted alpha and double-sided support or explicitly continue with opaque geometry. Do not promote CC0 derivatives to shipping assets without the separate policy decision. Windows, Android, other GPU families, dense scenes, device loss and general alpha-blended/PBR materials remain untested.
 
 [Source manifest](evidence/m7b/source-final.sha256) SHA-256 `0ff9f0f6eee8b1ea59dd5ea3e68aade15320433cb49252618909aaca2bc439af`; [research asset manifest](evidence/m7b/generated-assets.sha256) SHA-256 `d141858f8eec3845f09c448d34b7c1490fb89e2426cd8ad5f327ac3604974d5b`. Both were verified locally. No M8 or gameplay work was started.
+
+## Cutout continuation
+
+The subsequent cutout work is **incomplete**. An original asymmetric RGBA fixture and fail-closed importer checks were added; MASK rendering, double-sided pipelines and transparent shadow verification are not implemented. See [M7B_MASK_REPORT.md](M7B_MASK_REPORT.md). The foliage lab has not begun.

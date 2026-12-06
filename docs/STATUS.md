@@ -291,3 +291,7 @@ The user confirmed the existing stone direction and reported no motion artifacts
 ## M7B material and vegetation research — incomplete visual review
 
 Research-only CC0 rock/bark controls and an opaque-geometry overgrown scene have been generated locally; the original M7A stone assets are unchanged. All original tests are retained. M7B visual acceptance is pending, as are the restricted alpha-mask/double-sided path, numerical foliage-shadow verification, and a number of visual comparisons; see [M7B_REPORT.md](M7B_REPORT.md). The third-party materials and derivatives are not approved for shipping. No M8 or gameplay work has begun.
+
+## M7B cutout continuation
+
+Checkpoint A remains **incomplete**. An original asymmetric RGBA cutout fixture and importer rejection checks are available, but production MASK and double-sided rendering and matching alpha-tested shadows have not been implemented or GPU-verified. Checkpoint B and M8 have not started. See [M7B_MASK_REPORT.md](M7B_MASK_REPORT.md).
