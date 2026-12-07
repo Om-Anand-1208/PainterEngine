@@ -25,7 +25,7 @@ struct ObjectData {
     glm::vec4 tint;
 };
 static_assert(sizeof(ObjectData) == 80 && offsetof(ObjectData, tint) == 64);
-static_assert(sizeof(ObjectData) + sizeof(ArtProfile) <= 128);
+static_assert(sizeof(ObjectData) + sizeof(ArtProfile) + sizeof(glm::vec4) <= 128);
 
 struct DrawItem {
     uint32_t mesh;

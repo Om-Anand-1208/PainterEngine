@@ -9,7 +9,7 @@ layout(location = 2) in vec2 textureUV;
 layout(location = 3) in float diagnosticLod;
 layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; } frame;
 layout(set = 1, binding = 0) uniform sampler2D baseColour;
-layout(push_constant) uniform Coverage { layout(offset = 80) vec4 mask; } coverage;
+layout(push_constant) uniform Coverage { layout(offset = 112) vec4 mask; } coverage;
 layout(location = 0) out vec4 outColour;
 
 void main() {
@@ -23,6 +23,7 @@ void main() {
         vec3 scaledNormal = worldNormal / largest;
         n = scaledNormal * inversesqrt(dot(scaledNormal, scaledNormal));
     }
+    if (!gl_FrontFacing) n = -n;
     if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
         outColour = vec4(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0), 0.0, 1.0), 1.0);
         return;

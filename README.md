@@ -108,9 +108,9 @@ python3 tools/assets/generate_m7a.py --seed 714
 
 M7B experiments use the CC0 research inputs in `research/m7b/inputs/` and Pillow/NumPy offline. The inputs, derived controls and evidence are included for reproducibility; they are research-only and are not approved as original shipping assets. See [M7B report](docs/M7B_REPORT.md) and [provenance](docs/M7B_PROVENANCE.md) for commands, results, status and limitations. Opaque leaf geometry is supported by the existing renderer; glTF MASK and double-sided materials remain unsupported.
 
-## M7B MASK A1 (experimental)
+## M7B MASK A2/A3 (experimental)
 
-Single-sided glTF `MASK` is supported only with `--lighting lit --art standard`; legacy, shadow and artistic modes reject MASK explicitly. glTF `BLEND`, double-sided materials and non-unit vertex alpha remain unsupported. This experimental path writes depth for retained fragments and discards fragments below `alphaCutoff`; it does not provide cutout shadows. Generate the original diagnostic fixture after configuring tests and run:
+glTF `MASK` and double-sided materials are supported in the legacy, lit, shadow, painterly and hybrid modes; cutout shadow casting uses the same alpha cutoff. glTF `BLEND` and non-unit vertex alpha remain unsupported. The overlapping diagnostic arch contains equal-depth surfaces, so its draw order can change tie pixels; the controlled distinct-depth checks pass. Generate the original diagnostic fixture after configuring tests and run:
 
 ```sh
 cmake --build build/debug

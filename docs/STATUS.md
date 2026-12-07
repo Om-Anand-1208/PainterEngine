@@ -299,3 +299,7 @@ Checkpoint A remains **incomplete**. An original asymmetric RGBA cutout fixture 
 ## M7B MASK A1 — standard lit color and depth
 
 The feature branch implements restricted single-sided glTF MASK with material alpha and cutoff in the standard lit color/depth path. Legacy, shadow, painterly, hybrid, BLEND, double-sided and non-unit vertex alpha remain rejected. Color/depth evidence on Intel and llvmpipe and the tested scope are in [M7B_MASK_REPORT.md](M7B_MASK_REPORT.md). A2 cutout shadows, A3 double-sided and artistic modes, checkpoint B and M8 have not started.
+
+## M7B MASK A2/A3 continuation
+
+Single-sided cutout shadows and double-sided MASK/opaque coverage across existing renderer modes are implemented. Controlled shadow-depth and color readbacks passed on Intel and llvmpipe, and the final compiler suites passed 35/35 with 19/19 CPU sanitizer cases. Controlled A2/A3 technical checks pass for the tested Linux scope. A MASK-aware GPU investigation attributed all eight observed Intel lifecycle differences to exact equal-depth arch overlaps; llvmpipe differences at the sampled points were ties as well. This is not a claim for all devices or scenes. Ordinary alpha mipmaps did not preserve coverage in the exercised minification test. Full visual acceptance and the foliage atlas/lab remain open; M8 has not started. See [M7B_MASK_REPORT.md](M7B_MASK_REPORT.md).

@@ -72,10 +72,32 @@ void ShadowPass::initialize(uint32_t size,const std::filesystem::path& shaders) 
     std::array states{VK_DYNAMIC_STATE_VIEWPORT,VK_DYNAMIC_STATE_SCISSOR}; VkPipelineDynamicStateCreateInfo dy{VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO}; dy.dynamicStateCount=states.size(); dy.pDynamicStates=states.data();
     VkGraphicsPipelineCreateInfo gp{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO}; gp.stageCount=1; gp.pStages=&stage; gp.pVertexInputState=&vi; gp.pInputAssemblyState=&ia; gp.pViewportState=&vp; gp.pRasterizationState=&rs; gp.pMultisampleState=&ms; gp.pDepthStencilState=&ds; gp.pColorBlendState=&blend; gp.pDynamicState=&dy; gp.layout=layout_; gp.renderPass=pass_;
     auto result=vkCreateGraphicsPipelines(device_.logical,VK_NULL_HANDLE,1,&gp,nullptr,&pipeline_);
-    vkDestroyShaderModule(device_.logical,module,nullptr); check(result,"create shadow pipeline");
+    VkResult doubleResult=VK_SUCCESS;
+    if(result==VK_SUCCESS) { rs.cullMode=VK_CULL_MODE_NONE; doubleResult=vkCreateGraphicsPipelines(device_.logical,VK_NULL_HANDLE,1,&gp,nullptr,&doublePipeline_); }
+    vkDestroyShaderModule(device_.logical,module,nullptr); check(result,"create shadow pipeline"); check(doubleResult,"create double-sided shadow pipeline");
+    shadowDiagnosticStep(); shadowDiagnosticStep(); rs.cullMode=VK_CULL_MODE_BACK_BIT;
+    // The sampled-shadow and base-color layouts have the same single fragment sampler binding.
+    VkPushConstantRange ranges[]{{VK_SHADER_STAGE_VERTEX_BIT,0,64},{VK_SHADER_STAGE_FRAGMENT_BIT,64,16}};
+    VkPipelineLayoutCreateInfo ml{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO}; ml.setLayoutCount=1; ml.pSetLayouts=&descriptorLayout_; ml.pushConstantRangeCount=2; ml.pPushConstantRanges=ranges;
+    check(vkCreatePipelineLayout(device_.logical,&ml,nullptr,&maskLayout_),"create masked shadow layout");
     shadowDiagnosticStep();
+    auto load=[&](const char* name) { std::ifstream f(shaders/name,std::ios::binary|std::ios::ate); auto len=f.tellg(); if(len<=0 || len%4) throw std::runtime_error(std::string("Missing masked shadow shader: ")+name); std::vector<uint32_t> code(size_t(len)/4); if(!f.seekg(0).read(reinterpret_cast<char*>(code.data()),len)) throw std::runtime_error("Cannot read masked shadow shader"); VkShaderModuleCreateInfo si{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};si.codeSize=size_t(len);si.pCode=code.data();VkShaderModule m{};check(vkCreateShaderModule(device_.logical,&si,nullptr,&m),"create masked shadow shader");return m; };
+    VkShaderModule mv{},mf{};
+    try {
+        mv=load("shadow_mask.vert.spv"); shadowDiagnosticStep(); mf=load("shadow_mask.frag.spv"); shadowDiagnosticStep();
+        VkPipelineShaderStageCreateInfo maskedStages[2]{}; maskedStages[0]={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO}; maskedStages[0].stage=VK_SHADER_STAGE_VERTEX_BIT;maskedStages[0].module=mv;maskedStages[0].pName="main";
+        maskedStages[1]={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO};maskedStages[1].stage=VK_SHADER_STAGE_FRAGMENT_BIT;maskedStages[1].module=mf;maskedStages[1].pName="main";
+        std::array<VkVertexInputAttributeDescription,2> attrs{{va,{3,0,VK_FORMAT_R32G32_SFLOAT,offsetof(Vertex,uv)}}};vi.vertexAttributeDescriptionCount=attrs.size();vi.pVertexAttributeDescriptions=attrs.data();
+        gp.stageCount=2;gp.pStages=maskedStages;gp.layout=maskLayout_;
+        check(vkCreateGraphicsPipelines(device_.logical,VK_NULL_HANDLE,1,&gp,nullptr,&maskPipeline_),"create masked shadow pipeline");
+        shadowDiagnosticStep();
+        rs.cullMode=VK_CULL_MODE_NONE;
+        check(vkCreateGraphicsPipelines(device_.logical,VK_NULL_HANDLE,1,&gp,nullptr,&maskDoublePipeline_),"create double-sided masked shadow pipeline");
+        shadowDiagnosticStep();
+    } catch(...) { vkDestroyShaderModule(device_.logical,mf,nullptr);vkDestroyShaderModule(device_.logical,mv,nullptr);throw; }
+    vkDestroyShaderModule(device_.logical,mf,nullptr);vkDestroyShaderModule(device_.logical,mv,nullptr);
 }
-void ShadowPass::record(VkCommandBuffer cmd,size_t frame,const glm::mat4& projection,const MeshBuffers& meshes,std::span<const DrawItem> items) const {
+void ShadowPass::record(VkCommandBuffer cmd,size_t frame,const glm::mat4& projection,const MeshBuffers& meshes,std::span<const DrawItem> items,const Textures& textures) const {
     VkClearValue clear{}; clear.depthStencil={1,0};
     VkRenderPassBeginInfo begin{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO}; begin.renderPass=pass_; begin.framebuffer=framebuffers_.at(frame); begin.renderArea.extent={size_,size_}; begin.clearValueCount=1; begin.pClearValues=&clear;
     vkCmdBeginRenderPass(cmd,&begin,VK_SUBPASS_CONTENTS_INLINE);
@@ -83,13 +105,27 @@ void ShadowPass::record(VkCommandBuffer cmd,size_t frame,const glm::mat4& projec
     vkCmdSetViewport(cmd,0,1,&viewport); vkCmdSetScissor(cmd,0,1,&scissor);
     vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,pipeline_); meshes.bind(cmd);
     for(const auto& item:items) {
-        const std::array matrices{projection,item.object.model};
-        vkCmdPushConstants(cmd,layout_,VK_SHADER_STAGE_VERTEX_BIT,0,128,matrices.data());
+        const auto& material=textures.material(item.material);
+        if(material.alphaMode==AlphaMode::Mask) {
+            vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,material.doubleSided ? maskDoublePipeline_ : maskPipeline_);
+            const glm::mat4 mvp=projection*item.object.model;
+            const glm::vec4 coverage(1,material.alphaCutoff,material.factor[3],0);
+            auto set=textures.set(item.material);
+            vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,maskLayout_,0,1,&set,0,nullptr);
+            vkCmdPushConstants(cmd,maskLayout_,VK_SHADER_STAGE_VERTEX_BIT,0,64,&mvp);
+            vkCmdPushConstants(cmd,maskLayout_,VK_SHADER_STAGE_FRAGMENT_BIT,64,16,&coverage);
+        } else {
+            vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,material.doubleSided ? doublePipeline_ : pipeline_);
+            const std::array matrices{projection,item.object.model};
+            vkCmdPushConstants(cmd,layout_,VK_SHADER_STAGE_VERTEX_BIT,0,128,matrices.data());
+        }
         meshes.draw(cmd,item.mesh);
     }
     vkCmdEndRenderPass(cmd);
 }
 ShadowPass::~ShadowPass() {
+    vkDestroyPipeline(device_.logical,maskDoublePipeline_,nullptr); vkDestroyPipeline(device_.logical,doublePipeline_,nullptr);
+    vkDestroyPipeline(device_.logical,maskPipeline_,nullptr); vkDestroyPipelineLayout(device_.logical,maskLayout_,nullptr);
     vkDestroyPipeline(device_.logical,pipeline_,nullptr); vkDestroyPipelineLayout(device_.logical,layout_,nullptr);
     vkDestroyDescriptorPool(device_.logical,pool_,nullptr); vkDestroyDescriptorSetLayout(device_.logical,descriptorLayout_,nullptr);
     for(auto framebuffer:framebuffers_) vkDestroyFramebuffer(device_.logical,framebuffer,nullptr);

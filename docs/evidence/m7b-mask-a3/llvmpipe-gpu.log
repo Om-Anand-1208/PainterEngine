@@ -1,0 +1,146 @@
+UpdateCTestConfiguration  from :/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Parse Config file:/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/DartConfiguration.tcl
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 22
+    Start 22: mask_shadow_gpu
+
+22: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/debug/mask_shadow_gpu "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/mask-a1.glb"
+22: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+22: Test timeout computed to be: 60
+22: Khronos validation enabled
+22: Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+22: Shadow maps: 512x512, format 126, allocation bytes 2097152
+22: Materials: 31
+22: Textures: 10 images, 25 texture combinations, 17 samplers
+22: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+22: size 512 alpha-column 0 shadow depth 0.5 RGB 218,203,187
+22: pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: size 512 alpha-column 1 shadow depth 0.5 RGB 218,203,187
+22: pixel (6,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: size 512 alpha-column 2 shadow depth 0.3 RGB 89,124,149
+22: pixel (10,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: size 512 alpha-column 3 shadow depth 0.3 RGB 89,124,149
+22: pixel (14,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: factor .5: 128 depth 0.5, 255 depth 0.3
+22: pixel (10,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: Shadow maps: 512x512, format 126, allocation bytes 2097152
+22: Materials: 31
+22: Textures: 10 images, 25 texture combinations, 17 samplers
+22: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+22: pixel (4,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: pixel (12,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: Shadow maps: 512x512, format 126, allocation bytes 2097152
+22: Materials: 31
+22: Textures: 10 images, 25 texture combinations, 17 samplers
+22: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+22: pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: pixel (10,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: White fallback, opaque alpha-zero, moved caster/camera/light, shadow-mode color passed
+22: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+22: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+22: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+22: Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+22: Materials: 31
+22: Textures: 10 images, 25 texture combinations, 17 samplers
+22: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+22: size 1024 alpha-column 0 shadow depth 0.5 RGB 218,203,187
+22: pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: size 1024 alpha-column 1 shadow depth 0.5 RGB 218,203,187
+22: pixel (6,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: size 1024 alpha-column 2 shadow depth 0.3 RGB 89,124,149
+22: pixel (10,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: size 1024 alpha-column 3 shadow depth 0.3 RGB 89,124,149
+22: pixel (14,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: factor .5: 128 depth 0.5, 255 depth 0.3
+22: pixel (10,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+22: Materials: 31
+22: Textures: 10 images, 25 texture combinations, 17 samplers
+22: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+22: pixel (4,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: pixel (12,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+22: Materials: 31
+22: Textures: 10 images, 25 texture combinations, 17 samplers
+22: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+22: pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+22: pixel (10,2) actual 89 124 149 255 expected 89 124 149 255 tolerance 3
+22: White fallback, opaque alpha-zero, moved caster/camera/light, shadow-mode color passed
+22: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+22: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+22: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+1/2 Test #22: mask_shadow_gpu ..................   Passed    0.36 sec
+test 23
+    Start 23: mask_a3_gpu
+
+23: Test command: /home/om-anand/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/debug/mask_a3_gpu "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug/mask-a1.glb"
+23: Working Directory: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+23: Test timeout computed to be: 120
+23: Khronos validation enabled
+23: Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+23: Materials: 31
+23: Textures: 10 images, 25 texture combinations, 17 samplers
+23: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+23: mode 0 front/back coverage, normals and order passed
+23: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+23: Materials: 31
+23: Textures: 10 images, 25 texture combinations, 17 samplers
+23: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+23: pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+23: mode 1 front/back coverage, normals and order passed
+23: implicit base/minified retained 127/256 and 256/256 samples; coverage not preserved by policy
+23: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+23: Shadow maps: 512x512, format 126, allocation bytes 2097152
+23: Materials: 31
+23: Textures: 10 images, 25 texture combinations, 17 samplers
+23: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+23: mode 2 front/back coverage, normals and order passed
+23: double-sided shadow depths 0.3 0.5
+23: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+23: Materials: 31
+23: Textures: 10 images, 25 texture combinations, 17 samplers
+23: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+23: non-neutral stone, foliage and wood preserve mask coverage
+23: mode 3 front/back coverage, normals and order passed
+23: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+23: Shadow maps: 512x512, format 126, allocation bytes 2097152
+23: Materials: 31
+23: Textures: 10 images, 25 texture combinations, 17 samplers
+23: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+23: non-neutral stone, foliage and wood preserve mask coverage
+23: mode 4 front/back coverage, normals and order passed
+23: double-sided shadow depths 0.3 0.5
+23: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+23: Materials: 31
+23: Textures: 10 images, 25 texture combinations, 17 samplers
+23: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+23: non-neutral stone, foliage and wood preserve mask coverage
+23: mode 5 front/back coverage, normals and order passed
+23: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+23: Shadow maps: 512x512, format 126, allocation bytes 2097152
+23: Materials: 31
+23: Textures: 10 images, 25 texture combinations, 17 samplers
+23: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+23: non-neutral stone, foliage and wood preserve mask coverage
+23: mode 6 front/back coverage, normals and order passed
+23: double-sided shadow depths 0.3 0.5
+23: Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+2/2 Test #23: mask_a3_gpu ......................   Passed    0.46 sec
+
+The following tests passed:
+	mask_shadow_gpu
+	mask_a3_gpu
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+display    =   0.82 sec*proc (2 tests)
+vulkan     =   0.82 sec*proc (2 tests)
+
+Total Test time (real) =   0.82 sec

@@ -39,7 +39,7 @@ struct Diagnostic {
     DepthAttachment depth;
     std::vector<MaterialId> filterMaterials;
     MaterialId importedMaterial{};
-    MaterialId maskMaterial{}, maskHalf{}, maskWhite{};
+    MaterialId maskMaterial{}, maskHalf{}, maskWhite{}, maskOpaque{}, maskDouble{}, opaqueDouble{}, whiteDouble{}, maskMip{};
     MaterialId linearClamp{}, linearMirror{};
     uint32_t asymmetricImage{};
     uint32_t asymmetricColumn{};
@@ -132,6 +132,12 @@ struct Diagnostic {
             maskMaterial=materials.addMaterial({tex,{1,1,1,1},AlphaMode::Mask,.5f});
             maskHalf=materials.addMaterial({tex,{1,1,1,.5f},AlphaMode::Mask,.5f});
             maskWhite=materials.addMaterial({0,{1,1,1,1},AlphaMode::Mask,.5f});
+            maskOpaque=materials.addMaterial({tex,{1,1,1,1},AlphaMode::Opaque,.5f});
+            maskDouble=materials.addMaterial({tex,{1,1,1,1},AlphaMode::Mask,.5f,true});
+            opaqueDouble=materials.addMaterial({tex,{1,1,1,1},AlphaMode::Opaque,.5f,true});
+            whiteDouble=materials.addMaterial({0,{1,1,1,1},AlphaMode::Opaque,.5f,true});
+            SamplerData ms; ms.magFilter=9729;ms.minFilter=9987;ms.wrapS=ms.wrapT=33071;
+            maskMip=materials.addMaterial({materials.addTexture({image,ms}),{1,1,1,1},AlphaMode::Mask,.5f});
         }
         if (arch) materials = arch->materials;
         textures.initialize(materials,pool);
@@ -276,7 +282,7 @@ struct Diagnostic {
         return bytes;
     }
 
-    std::array<float,2> shadowDepth(uint32_t size) {
+    std::array<float,2> shadowDepth(uint32_t size, int x0=-1, int y0=-1, int x1=-1, int y1=-1) {
         if (!shadows || !shadows->diagnosticReadbackSupported()) throw std::runtime_error("Shadow depth transfer unsupported");
         Buffer target; target.create(device,8,VK_BUFFER_USAGE_TRANSFER_DST_BIT,VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
         VkCommandBufferAllocateInfo ai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO}; ai.commandPool=pool; ai.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY; ai.commandBufferCount=1;
@@ -289,7 +295,7 @@ struct Diagnostic {
         barrier.srcAccessMask=VK_ACCESS_SHADER_READ_BIT; barrier.dstAccessMask=VK_ACCESS_TRANSFER_READ_BIT;
         vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,0,0,nullptr,0,nullptr,1,&barrier);
         VkBufferImageCopy copies[2]{};
-        for(int i=0;i<2;++i) { copies[i].bufferOffset=i*4; copies[i].imageSubresource={VK_IMAGE_ASPECT_DEPTH_BIT,0,0,1}; copies[i].imageOffset={int32_t(i ? size/8 : size/2),int32_t(i ? size/8 : size/2),0}; copies[i].imageExtent={1,1,1}; }
+        for(int i=0;i<2;++i) { copies[i].bufferOffset=i*4; copies[i].imageSubresource={VK_IMAGE_ASPECT_DEPTH_BIT,0,0,1}; copies[i].imageOffset={int32_t(i ? (x1<0 ? int(size/8) : x1) : (x0<0 ? int(size/2) : x0)),int32_t(i ? (y1<0 ? int(size/8) : y1) : (y0<0 ? int(size/2) : y0)),0}; copies[i].imageExtent={1,1,1}; }
         vkCmdCopyImageToBuffer(cmd,barrier.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,target.handle(),2,copies);
         barrier.oldLayout=VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL; barrier.newLayout=VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL;
         barrier.srcAccessMask=VK_ACCESS_TRANSFER_READ_BIT; barrier.dstAccessMask=VK_ACCESS_SHADER_READ_BIT;
@@ -316,7 +322,7 @@ struct Diagnostic {
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         begin.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
         check(vkBeginCommandBuffer(cmd,&begin),"begin diagnostic command");
-        if (shadows) { lastShadowFrame=shadowFrame; shadows->record(cmd,shadowFrame,lightMatrix,meshes,items); }
+        if (shadows) { lastShadowFrame=shadowFrame; shadows->record(cmd,shadowFrame,lightMatrix,meshes,items,textures); }
         pipeline.record(cmd,framebuffer,extent,{meshes,items,camera,textures,shadows ? shadows->descriptor(shadowFrame) : VK_NULL_HANDLE});
         if (shadows) shadowFrame = (shadowFrame+1)%2;
         VkImageMemoryBarrier imageBarrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};

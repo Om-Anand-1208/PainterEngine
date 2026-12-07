@@ -21,7 +21,7 @@ float shadowVisibility(vec3 n) {
     return p.z - bias <= closest ? 1.0 : 0.0;
 }
 layout(location = 5) in vec3 localPosition;
-layout(push_constant) uniform Artistic { layout(offset = 80) vec4 scales; layout(offset = 96) vec4 style; } art;
+layout(push_constant) uniform Artistic { layout(offset = 80) vec4 scales; layout(offset = 96) vec4 style; layout(offset = 112) vec4 coverage; } art;
 uint artHash(uvec3 p, uint seed) {
     uint h = p.x * 0x8da6b343u ^ p.y * 0xd8163841u ^ p.z * 0xcb1ab31fu ^ seed * 0x9e3779b9u;
     h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; return h ^ (h >> 16);
@@ -74,8 +74,9 @@ vec3 artisticAlbedo(vec3 base) {
 layout(location = 0) out vec4 outColour;
 
 void main() {
-    vec3 sampleColour = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod).rgb
-                                              : texture(baseColour, textureUV).rgb;
+    vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod) : texture(baseColour, textureUV);
+    vec3 sampleColour = sampled.rgb;
+    if (art.coverage.x > 0.5 && sampled.a * art.coverage.z < art.coverage.y) discard;
     sampleColour = artisticAlbedo(sampleColour);
     float largest = max(max(abs(worldNormal.x), abs(worldNormal.y)), abs(worldNormal.z));
     vec3 n = vec3(0);
@@ -83,6 +84,7 @@ void main() {
         vec3 scaledNormal = worldNormal / largest;
         n = scaledNormal * inversesqrt(dot(scaledNormal, scaledNormal));
     }
+    if (!gl_FrontFacing) n = -n;
     if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
         outColour = vec4(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0) * shadowVisibility(n), 0.0, 1.0), 1.0);
         return;

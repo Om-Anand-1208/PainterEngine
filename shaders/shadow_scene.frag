@@ -20,17 +20,20 @@ float shadowVisibility(vec3 n) {
     float bias = 0.0015 + 0.004 * (1.0 - clamp(dot(n, frame.lightDirection.xyz), 0.0, 1.0));
     return p.z - bias <= closest ? 1.0 : 0.0;
 }
+layout(push_constant) uniform Coverage { layout(offset = 112) vec4 mask; } coverage;
 layout(location = 0) out vec4 outColour;
 
 void main() {
-    vec3 sampleColour = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod).rgb
-                                              : texture(baseColour, textureUV).rgb;
+    vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod) : texture(baseColour, textureUV);
+    vec3 sampleColour = sampled.rgb;
+    if (coverage.mask.x > 0.5 && sampled.a * coverage.mask.z < coverage.mask.y) discard;
     float largest = max(max(abs(worldNormal.x), abs(worldNormal.y)), abs(worldNormal.z));
     vec3 n = vec3(0);
     if (largest > 1e-20 && !isinf(largest) && !isnan(largest)) {
         vec3 scaledNormal = worldNormal / largest;
         n = scaledNormal * inversesqrt(dot(scaledNormal, scaledNormal));
     }
+    if (!gl_FrontFacing) n = -n;
     if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
         outColour = vec4(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0) * shadowVisibility(n), 0.0, 1.0), 1.0);
         return;

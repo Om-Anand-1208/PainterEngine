@@ -27,17 +27,10 @@ int main(int,char**) {
             if(!badNormal) throw std::runtime_error("Invalid mesh accepted by renderer admission");
             MeshRegistry meshes; meshes.add(makeMesh(Shape::Cube),"cube");
             Materials materials;
-            Materials maskedMaterials;
-            auto image=maskedMaterials.addImage({1,1,{255,255,255,128}});
-            auto texture=maskedMaterials.addTexture({image,{}});
-            maskedMaterials.addMaterial({texture,{1,1,1,1},AlphaMode::Mask,.5f});
-            for (int mode=0;mode<4;++mode) {
-                bool rejectedMask=false;
-                try { Renderer unsupported(device,std::filesystem::path(SDL_GetBasePath())/"shaders");
-                      unsupported.initialize(meshes,maskedMaterials,mode!=0,{},mode==1 ? 512 : 0,false,mode>=2,mode==3); }
-                catch(const std::invalid_argument&) { rejectedMask=true; }
-                if(!rejectedMask) throw std::runtime_error("Unsupported MASK mode accepted");
-            }
+            bool invalidHybrid=false;
+            try { Renderer unsupported(device,std::filesystem::path(SDL_GetBasePath())/"shaders"); unsupported.initialize(meshes,materials,true,{},0,false,false,true); }
+            catch(const std::invalid_argument&) { invalidHybrid=true; }
+            if(!invalidHybrid) throw std::runtime_error("Hybrid without artistic pipeline accepted");
             Renderer renderer(device,std::filesystem::path(SDL_GetBasePath())/"shaders");
             renderer.initialize(meshes,materials,true);
             Camera camera;

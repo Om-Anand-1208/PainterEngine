@@ -20,7 +20,7 @@ check('bad-sampler',lambda d:d['samplers'][0].update(wrapS=1234))
 check('alpha',lambda d:d['materials'][0].update(alphaMode='BLEND'))
 check('mask-missing-uv',lambda d:(d['materials'][0].update(alphaMode='MASK'),d['meshes'][0]['primitives'][0]['attributes'].pop('TEXCOORD_0')))
 check('mask-invalid',lambda d:d['materials'][0].update(alphaMode='MASK',alphaCutoff=1.5))
-check('double-sided',lambda d:d['materials'][0].update(doubleSided=True))
+check('double-sided-blend',lambda d:d['materials'][0].update(doubleSided=True,alphaMode='BLEND'))
 bad=bytearray(rest)
 image_offset=base['bufferViews'][base['images'][0]['bufferView']]['byteOffset']
 bad[8+image_offset]=0

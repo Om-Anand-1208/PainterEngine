@@ -33,6 +33,7 @@ struct MaterialData {
     std::array<float, 4> factor{1, 1, 1, 1};
     AlphaMode alphaMode{AlphaMode::Opaque};
     float alphaCutoff{0.5f};
+    bool doubleSided{};
     bool operator==(const MaterialData&) const = default;
 };
 

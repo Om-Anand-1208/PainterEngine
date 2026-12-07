@@ -38,7 +38,7 @@ private:
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
                           const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid) {
     painterly_ = painterly;
-    maskAllowed_ = lighting && !diagnosticUnlit && !explicitLod && !shadowLayout && !painterly && !hybrid;
+    maskAllowed_ = !diagnosticUnlit && !explicitLod;
     VkAttachmentDescription colour{};
     colour.format = format;
     colour.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -86,7 +86,7 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     VkSpecializationInfo specialization{4, map, sizeof(flags), flags};
     stages[1].pSpecializationInfo = &specialization;
     VkPipelineLayoutCreateInfo layout{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
-    VkPushConstantRange object[]{ {VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(ObjectData)}, {VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(ArtProfile)} };
+    VkPushConstantRange object[]{ {VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(ObjectData)}, {VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(ArtProfile)+16} };
     VkDescriptorSetLayout layouts[]{cameraLayout, textureLayout, shadowLayout};
     layout.setLayoutCount = shadowLayout ? 3 : 2;
     layout.pSetLayouts = layouts;
@@ -144,12 +144,20 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     info.layout = layout_;
     info.renderPass = pass_;
     check(vkCreateGraphicsPipelines(device_, VK_NULL_HANDLE, 1, &info, nullptr, &pipeline_), "create scene pipeline");
+#ifdef PAINTER_TESTS
+    if(failpoint_==1) throw std::runtime_error("Injected double-sided pipeline failure");
+#endif
+    raster.cullMode=VK_CULL_MODE_NONE;
+    check(vkCreateGraphicsPipelines(device_, VK_NULL_HANDLE, 1, &info, nullptr, &doublePipeline_), "create double-sided scene pipeline");
+#ifdef PAINTER_TESTS
+    if(failpoint_==2) throw std::runtime_error("Injected double-sided pipeline failure");
+#endif
 }
 
 void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D extent, const SceneDraw& draw) const {
     for (const auto& item : draw.items) {
         const auto& material=draw.textures.material(item.material);
-        if (material.alphaMode == AlphaMode::Mask && !maskAllowed_) throw std::invalid_argument("MASK requires standard lit pipeline");
+        if (material.alphaMode == AlphaMode::Mask && !maskAllowed_) throw std::invalid_argument("MASK unsupported for unlit or explicit-LOD diagnostics");
     }
     std::array<VkClearValue, 2> clear{};
     clear[0].color = {{0.052f, 0.079f, 0.106f, 1.0f}};
@@ -169,17 +177,21 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
     if (draw.shadow) vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 2, 1, &draw.shadow, 0, nullptr);
     draw.meshes.bind(cmd);
     for (const auto& item : draw.items) {
+        const auto& material=draw.textures.material(item.material);
+        vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,material.doubleSided ? doublePipeline_ : pipeline_);
         auto textureSet = draw.textures.set(item.material);
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 1, 1, &textureSet, 0, nullptr);
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(item.object), &item.object);
         if (painterly_) vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(item.art), &item.art);
-        else { const auto& material=draw.textures.material(item.material); const glm::vec4 mask(material.alphaMode == AlphaMode::Mask ? 1.f : 0.f, material.alphaCutoff, material.factor[3], 0.f); vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(mask), &mask); }
+        const glm::vec4 mask(material.alphaMode == AlphaMode::Mask ? 1.f : 0.f, material.alphaCutoff, material.factor[3], 0.f);
+        vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData)+sizeof(ArtProfile), sizeof(mask), &mask);
         draw.meshes.draw(cmd, static_cast<MeshId>(item.mesh));
     }
     vkCmdEndRenderPass(cmd);
 }
 
 Pipeline::~Pipeline() {
+    vkDestroyPipeline(device_, doublePipeline_, nullptr);
     vkDestroyPipeline(device_, pipeline_, nullptr);
     vkDestroyPipelineLayout(device_, layout_, nullptr);
     vkDestroyRenderPass(device_, pass_, nullptr);

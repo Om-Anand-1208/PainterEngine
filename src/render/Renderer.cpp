@@ -7,20 +7,15 @@
 #include <vector>
 
 void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid) {
-    for (size_t i=0;i<materials.materialCount();++i) {
-        const auto& material=materials.material(static_cast<MaterialId>(i));
-        if (material.alphaMode == AlphaMode::Mask && (!lighting || shadowSize || painterly || hybrid))
-            throw std::invalid_argument("MASK requires standard lit mode without shadows");
-    }
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     painterly_ = painterly;
     hybrid_ = hybrid;
     light_ = validatedLight(light);
-    if (painterly_) {
+    {
         VkPhysicalDeviceProperties properties{};
         vkGetPhysicalDeviceProperties(device_.physical, &properties);
-        if (properties.limits.maxPushConstantsSize < sizeof(ObjectData) + sizeof(ArtProfile))
-            throw std::runtime_error("Painterly mode requires 112 bytes of push constants");
+        if (properties.limits.maxPushConstantsSize < sizeof(ObjectData) + sizeof(ArtProfile) + sizeof(glm::vec4))
+            throw std::runtime_error("Material coverage requires 128 bytes of push constants");
     }
     registry_ = &registry;
     if (benchmark) {
@@ -91,8 +86,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     validateDrawItems(items);
     for (const auto& item : items) {
         const auto& material = textures_.material(item.material);
-        if (material.alphaMode == AlphaMode::Mask && (!lighting_ || shadow_ || painterly_ || hybrid_))
-            throw std::invalid_argument("MASK requires standard lit mode without shadows");
+        (void)material;
     }
     glm::mat4 lightViewProjection(1);
     if (shadow_) lightViewProjection=shadowProjection(*registry_, items, light_.direction);
@@ -133,7 +127,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     auto uniform = makeFrameUniform(Camera::projection(static_cast<float>(extent.width) / extent.height) * camera.view(), light_);
     uniform.lightViewProjection = lightViewProjection;
     frame.cameraBuffer.write(std::as_bytes(std::span(&uniform, 1)));
-    if (shadow_) shadow_->record(frame.cmd, nextFrame_, lightViewProjection, meshes_, items);
+    if (shadow_) shadow_->record(frame.cmd, nextFrame_, lightViewProjection, meshes_, items, textures_);
     swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE});
     if (queryPool_) vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,queryPool_,uint32_t(nextFrame_*2+1));
     check(vkEndCommandBuffer(frame.cmd), "end command buffer");

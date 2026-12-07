@@ -39,7 +39,7 @@ set_target_properties(painter_engine PROPERTIES CXX_EXTENSIONS OFF)
 # Match CMake's executable directory for single- and multi-config Ninja.
 get_property(multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 set(shader_dir "${CMAKE_CURRENT_BINARY_DIR}/$<$<BOOL:${multi_config}>:$<CONFIG>/>shaders")
-foreach(stage IN ITEMS scene.vert scene.frag shadow.vert shadow_scene.frag art_lit.frag art_shadow.frag hybrid_lit.frag hybrid_shadow.frag)
+foreach(stage IN ITEMS scene.vert scene.frag shadow.vert shadow_mask.vert shadow_mask.frag shadow_scene.frag art_lit.frag art_shadow.frag hybrid_lit.frag hybrid_shadow.frag)
     set(source "${CMAKE_CURRENT_SOURCE_DIR}/shaders/${stage}")
     set(binary "${shader_dir}/${stage}.spv")
     add_custom_command(OUTPUT "${binary}"
@@ -145,11 +145,29 @@ if(BUILD_TESTING)
         DEPENDS tests/generate_stagger.py assets/demo/m4/arch_uv_test.glb VERBATIM)
     add_custom_target(stagger_fixture DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/stagger-arch.glb"
         "${CMAKE_CURRENT_BINARY_DIR}/separated-arch.glb")
-    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb"
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a3-double.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a3-opaque.glb"
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mask_fixture.py" "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb"
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mask_fixture.py" "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb" MASK single default
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mask_fixture.py" "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a3-double.glb" MASK double
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/mask_fixture.py" "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a3-opaque.glb" OPAQUE double
         DEPENDS tests/mask_fixture.py assets/demo/m4/arch_uv_test.glb VERBATIM)
-    add_custom_target(mask_a1_fixture DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb")
+    add_custom_target(mask_a1_fixture DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a1-default.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a3-double.glb" "${CMAKE_CURRENT_BINARY_DIR}/mask-a3-opaque.glb")
+    add_executable(mask_shadow_gpu tests/mask_shadow_gpu.cpp)
+    target_link_libraries(mask_shadow_gpu PRIVATE painter_core)
+    target_compile_definitions(mask_shadow_gpu PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(mask_shadow_gpu painter_shaders mask_a1_fixture)
+    add_test(NAME mask_shadow_gpu COMMAND mask_shadow_gpu "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb")
+    set_tests_properties(mask_shadow_gpu PROPERTIES LABELS "display;vulkan" TIMEOUT 60)
+    add_executable(mask_overlap_diagnostic tests/mask_overlap_diagnostic.cpp)
+    target_link_libraries(mask_overlap_diagnostic PRIVATE painter_core)
+    target_compile_definitions(mask_overlap_diagnostic PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(mask_overlap_diagnostic painter_shaders mask_a1_fixture)
+    add_executable(mask_a3_gpu tests/mask_a3_gpu.cpp)
+    target_link_libraries(mask_a3_gpu PRIVATE painter_core)
+    target_compile_definitions(mask_a3_gpu PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")
+    add_dependencies(mask_a3_gpu painter_shaders mask_a1_fixture)
+    add_test(NAME mask_a3_gpu COMMAND mask_a3_gpu "${CMAKE_CURRENT_BINARY_DIR}/mask-a1.glb")
+    set_tests_properties(mask_a3_gpu PROPERTIES LABELS "display;vulkan" TIMEOUT 120)
     add_executable(mask_a1_gpu tests/mask_a1_gpu.cpp)
     target_link_libraries(mask_a1_gpu PRIVATE painter_core)
     target_compile_definitions(mask_a1_gpu PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")

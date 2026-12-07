@@ -1,0 +1,121 @@
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+fusermount3: mount failed: Operation not permitted
+libmutter-Message: 23:40:51.655: Running GNOME Shell (using mutter 51.1) as a Wayland display server
+libmutter-Message: 23:40:51.852: Added device '/dev/dri/renderD128' (i915) using no mode setting.
+libmutter-Message: 23:40:51.856: Created gbm renderer for '/dev/dri/renderD128'
+libmutter-Message: 23:40:51.856: Boot VGA GPU /dev/dri/renderD128 selected as primary
+** Message: 23:40:51.860: Obtained a high priority EGL context
+libmutter-Message: 23:40:51.893: Added virtual monitor Meta-0
+libmutter-Message: 23:40:51.909: Using public X11 display :2, (using unix:/tmp/.X11-unix/X3 for managed services)
+libmutter-Message: 23:40:51.910: Using Wayland display name 'gnome-shell-test-display'
+GNOME Shell-Message: 23:40:53.682: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.4' (uid=1000 pid=1618870 comm="/usr/libexec/gnome-shell-calendar-server" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1000 pid=1618851 comm="/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.S" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+GNOME Shell-Message: 23:40:54.278: Registering session with GDM
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.6' (uid=1000 pid=1618885 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+fusermount3: mount failed: Operation not permitted
+error: fuse init failed: Can't mount path /tmp/tmp.j7xSHsg8p2/doc
+
+(/usr/libexec/xdg-desktop-portal:1618885): xdg-desktop-portal-WARNING **: 23:40:54.364: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.7 was not provided by any .service files
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gnome' requested by ':1.6' (uid=1000 pid=1618885 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+GNOME Shell-Message: 23:40:54.566: Will monitor session 1
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.5' (uid=1000 pid=1618882 comm="/usr/libexec/evolution-source-registry" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.9' (uid=1000 pid=1618905 comm="ibus-daemon --panel disable" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+Not connected to the ibus bus
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activated service 'org.freedesktop.portal.IBus' failed: Process org.freedesktop.portal.IBus exited with status 1
+portal is not running: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.portal.IBus exited with status 1
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Sources5'
+goa-daemon-Message: 23:40:54.745: goa-daemon version 3.58.1 starting
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.13' (uid=1000 pid=1618929 comm="/usr/libexec/goa-daemon" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+
+(process:1618980): libgoaidentity-WARNING **: 23:40:54.837: GoaKerberosIdentityManager: Using polling for change notification for credential cache type 'KCM'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Calendar8' requested by ':1.4' (uid=1000 pid=1618870 comm="/usr/libexec/gnome-shell-calendar-server" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.Shell.CalendarServer'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+GNOME Shell-Message: 23:40:55.039: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Calendar8'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.evolution.dataserver.AddressBook10' requested by ':1.16' (uid=1000 pid=1618995 comm="/usr/libexec/evolution-calendar-factory" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.AddressBook10'
+GNOME Shell-Message: 23:40:55.587: Failed to register AuthenticationAgent
+
+(gnome-shell:1618774): GNOME Shell-CRITICAL **: 23:40:55.746: Failed to load animation: Gio.IOErrorEnum: Error opening file /usr/share/backgrounds/gnome/adwaita-morning.jpg: No such file or directory
+
+Stack trace:
+  _promisify/proto[asyncFunc]/</<@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:492:45
+  @resource:///org/gnome/shell/ui/init.js:20:20
+  ### Promise created here: ###
+  _loadGlycinFrame@resource:///org/gnome/shell/ui/background.js:258:35
+  load@resource:///org/gnome/shell/ui/background.js:247:52
+  _updateAnimation/entries<@resource:///org/gnome/shell/ui/background.js:558:34
+  _updateAnimation@resource:///org/gnome/shell/ui/background.js:556:23
+  onLoaded@resource:///org/gnome/shell/ui/background.js:627:22
+  getAnimation/</id<@resource:///org/gnome/shell/ui/background.js:193:28
+  _init/this.idle_add_once/id<@resource:///org/gnome/gjs/modules/core/overrides/GLib.js:431:13
+  @resource:///org/gnome/shell/ui/init.js:20:20
+  
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.0' (uid=1000 pid=1618774 comm="/usr/bin/gnome-shell --automation-script /tmp/pain" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+** Message: 23:40:57.651: Failed to start camera monitor
+GNOME Shell-Message: 23:40:59.023: GNOME Shell started at Sun Dec 06 2026 23:40:54 GMT+0530 (India Standard Time)
+GNOME Shell-Message: 23:40:59.025: Registering display with GDM
+
+(gnome-shell:1618774): GnomeDesktop-WARNING **: 23:40:59.071: Could not create transient scope for PID 1619687: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.8' (uid=1000 pid=1618907 comm="/usr/libexec/xdg-desktop-portal-gnome" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+Scene: 19 instances
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.6' (uid=1000 pid=1618885 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+
+(/usr/libexec/xdg-desktop-portal:1618885): xdg-desktop-portal-WARNING **: 23:41:00.037: Failed to connect to PipeWire: Couldn't connect to PipeWire
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.oo7' requested by ':1.6' (uid=1000 pid=1618885 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.oo7' failed: Process org.freedesktop.impl.portal.desktop.oo7 exited with status 1
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+
+(/usr/libexec/xdg-desktop-portal:1618885): xdg-desktop-portal-WARNING **: 23:41:00.115: Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.oo7: Process org.freedesktop.impl.portal.desktop.oo7 exited with status 1
+dbus-daemon[1618772]: [session uid=1000 pid=1618772 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+SDL video driver: wayland
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+
+(gnome-shell:1618774): libmutter-WARNING **: 23:41:01.578: Failed to inhibit: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ScreenSaver was not provided by any .service files
+Swapchain: 1280x651, 4 images, format 50, depth 126, FIFO
+
+(gnome-shell:1618774): libmutter-WARNING **: 23:41:03.408: Tried to ping window W0 (Painter Engine) with a bad serial! Not allowed.
+Presented 63 frames
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+GNOME Shell-Message: 23:41:03.505: Wayland compositor resize/minimize/restore/close sequence passed
+** Message: 23:41:03.531: Shutting down GNOME Shell
+Gdk-Message: 23:41:03.827: Lost connection to Wayland compositor.
+Gdk-Message: 23:41:03.827: Lost connection to Wayland compositor.
+Gdk-Message: 23:41:03.828: Error reading events from display: Broken pipe
+libmutter-Message: 23:41:03.905: Removed virtual monitor Meta-0
+args: ['/usr/bin/gnome-shell', '--automation-script', '/tmp/painter-a3-wayland.js', '--force-animations', '--headless', '--virtual-monitor', '1280x720', '--wayland-display', 'gnome-shell-test-display']
+------------------------------------------------------------
+------------------------------------------------------------
+A connection to the bus can't be made
+exit status: 0

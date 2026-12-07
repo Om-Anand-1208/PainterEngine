@@ -10,7 +10,7 @@ layout(location = 3) in float diagnosticLod;
 layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; } frame;
 layout(set = 1, binding = 0) uniform sampler2D baseColour;
 layout(location = 5) in vec3 localPosition;
-layout(push_constant) uniform Artistic { layout(offset = 80) vec4 scales; layout(offset = 96) vec4 style; } art;
+layout(push_constant) uniform Artistic { layout(offset = 80) vec4 scales; layout(offset = 96) vec4 style; layout(offset = 112) vec4 coverage; } art;
 uint hybridHash(uvec3 p, uint seed) {
     uint h=p.x*0x8da6b343u ^ p.y*0xd8163841u ^ p.z*0xcb1ab31fu ^ seed*0x9e3779b9u;
     h ^= h>>16; h *= 0x7feb352du; h ^= h>>15; h *= 0x846ca68bu; return h^(h>>16);
@@ -49,8 +49,9 @@ vec3 hybridAlbedo(vec3 base) {
 layout(location = 0) out vec4 outColour;
 
 void main() {
-    vec3 sampleColour = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod).rgb
-                                              : texture(baseColour, textureUV).rgb;
+    vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod) : texture(baseColour, textureUV);
+    vec3 sampleColour = sampled.rgb;
+    if (art.coverage.x > 0.5 && sampled.a * art.coverage.z < art.coverage.y) discard;
     sampleColour = hybridAlbedo(sampleColour);
     float largest = max(max(abs(worldNormal.x), abs(worldNormal.y)), abs(worldNormal.z));
     vec3 n = vec3(0);
@@ -58,6 +59,7 @@ void main() {
         vec3 scaledNormal = worldNormal / largest;
         n = scaledNormal * inversesqrt(dot(scaledNormal, scaledNormal));
     }
+    if (!gl_FrontFacing) n = -n;
     if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
         outColour = vec4(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0), 0.0, 1.0), 1.0);
         return;

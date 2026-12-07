@@ -42,6 +42,7 @@ int main(int argc, char** argv) {
         auto maskId=scene.materials.addMaterial(mask);
         require(scene.materials.addMaterial(mask)==maskId && maskId!=scene.items[0].material, "MASK material identity");
         auto half=mask;half.factor[3]=.5f;require(scene.materials.addMaterial(half)!=maskId,"MASK factor identity");
+        auto doubleMask=mask;doubleMask.doubleSided=true;require(scene.materials.addMaterial(doubleMask)!=maskId,"Double-sided material identity");
         auto cutoff=mask;cutoff.alphaCutoff=.7f;require(scene.materials.addMaterial(cutoff)!=maskId,"MASK cutoff identity");
         for (float bad : {-1.f,1.1f,std::numeric_limits<float>::quiet_NaN()}) {
             auto invalid=mask;invalid.alphaCutoff=bad;bool rejected=false;

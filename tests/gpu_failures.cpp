@@ -1,5 +1,7 @@
 #include "platform/Window.hpp"
 #include "render/Textures.hpp"
+#include "render/Pipeline.hpp"
+#include <filesystem>
 #include <SDL3/SDL_main.h>
 #include <iostream>
 
@@ -48,7 +50,18 @@ int main(int,char**) {
             info.queueFamilyIndex=device.graphicsFamily;
             VkCommandPool pool{};
             check(vkCreateCommandPool(device.logical,&info,nullptr,&pool),"recovery pool");
-            { Textures recovered(device); recovered.initialize(materials,pool); }
+            {
+                Textures recovered(device); recovered.initialize(materials,pool);
+                VkDescriptorSetLayoutBinding binding{0,VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,1,VK_SHADER_STAGE_VERTEX_BIT|VK_SHADER_STAGE_FRAGMENT_BIT,nullptr};
+                VkDescriptorSetLayoutCreateInfo ci{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};ci.bindingCount=1;ci.pBindings=&binding;VkDescriptorSetLayout camera{};
+                check(vkCreateDescriptorSetLayout(device.logical,&ci,nullptr,&camera),"create pipeline failure layout");
+                try {
+                    for(int point=1;point<=2;++point) { bool rejected=false; try { Pipeline failed(device.logical);failed.setDiagnosticFailpoint(point);failed.initialize(VK_FORMAT_R8G8B8A8_SRGB,device.depthFormat,camera,recovered.layout(),std::filesystem::path(SDL_GetBasePath())/"shaders"); } catch(const std::runtime_error& e) { rejected=std::string(e.what()).find("Injected double-sided")!=std::string::npos; } if(!rejected)throw std::runtime_error("Pipeline failure not reached"); }
+                    { Pipeline valid(device.logical);valid.initialize(VK_FORMAT_R8G8B8A8_SRGB,device.depthFormat,camera,recovered.layout(),std::filesystem::path(SDL_GetBasePath())/"shaders"); }
+                } catch(...) {vkDestroyDescriptorSetLayout(device.logical,camera,nullptr);throw;}
+                vkDestroyDescriptorSetLayout(device.logical,camera,nullptr);
+                std::cout << "2 double-sided pipeline failures cleaned up; recovery passed\n";
+            }
             vkDestroyCommandPool(device.logical,pool,nullptr);
             std::cout << "12 ownership failures cleaned up; subsequent initialization passed\n";
         }

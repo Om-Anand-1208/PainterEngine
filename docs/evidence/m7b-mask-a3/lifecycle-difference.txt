@@ -1,0 +1,2 @@
+Changed pixels: 8 matching historical positions: 7 new positions: 1
+Unexplained pixel (475, 173) forward (87, 123, 149) reverse (0, 123, 0)

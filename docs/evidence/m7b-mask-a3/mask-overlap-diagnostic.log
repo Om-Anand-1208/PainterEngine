@@ -1,0 +1,18 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+point 475,173 forward RGB 159,163,166 reverse RGB 0,163,0 depth 0.973139465 0.973139465 item=14 item=15 tied=2
+point 448,177 forward RGB 0,163,0 reverse RGB 159,163,166 depth 0.970503926 0.970503926 item=14 item=15 tied=2
+point 484,181 forward RGB 0,163,0 reverse RGB 159,163,166 depth 0.969482124 0.969482124 item=13 item=14 tied=2
+point 379,205 forward RGB 40,15,4 reverse RGB 156,160,163 depth 0.973021924 0.973021924 item=16 item=17 tied=2
+point 394,215 forward RGB 0,163,0 reverse RGB 159,163,166 depth 0.972726882 0.972726882 item=16 item=17 tied=2
+point 393,216 forward RGB 0,163,0 reverse RGB 159,163,166 depth 0.972772717 0.972772717 item=16 item=17 tied=2
+point 560,277 forward RGB 0,163,0 reverse RGB 159,163,166 depth 0.96869874 0.96869874 item=10 item=11 tied=2
+point 560,280 forward RGB 0,163,0 reverse RGB 159,163,166 depth 0.968745828 0.968745828 item=10 item=11 tied=2
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates

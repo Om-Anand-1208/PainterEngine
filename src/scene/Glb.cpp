@@ -174,13 +174,15 @@ ImportedScene loadGlb(const std::filesystem::path& path) {
                 TextureId textureId = 0;
                 AlphaMode alphaMode = AlphaMode::Opaque;
                 float alphaCutoff = .5f;
+                bool doubleSided = false;
                 if (primitive.material) {
                     require(!primitive.material->normal_texture.texture && !primitive.material->occlusion_texture.texture
                         && !primitive.material->emissive_texture.texture
                         && !primitive.material->pbr_metallic_roughness.metallic_roughness_texture.texture
                         && !primitive.material->extensions_count, "Unsupported material texture or extension");
                     require((primitive.material->alpha_mode == cgltf_alpha_mode_opaque || primitive.material->alpha_mode == cgltf_alpha_mode_mask)
-                        && !primitive.material->double_sided, "Unsupported material alpha or double-sided mode");
+                        , "Unsupported material alpha or double-sided mode");
+                    doubleSided=primitive.material->double_sided;
                     if (primitive.material->alpha_mode == cgltf_alpha_mode_mask) { alphaMode = AlphaMode::Mask; alphaCutoff = primitive.material->alpha_cutoff; }
                     require(std::isfinite(alphaCutoff) && alphaCutoff >= 0 && alphaCutoff <= 1, "Invalid alpha cutoff");
                     if (primitive.material->has_pbr_metallic_roughness)
@@ -229,7 +231,7 @@ ImportedScene loadGlb(const std::filesystem::path& path) {
                 checkedTotal(out.items.size(), 1, maxInstances, "Expanded scene work limit exceeded");
                 expandedIndices = checkedTotal(expandedIndices, indexCount, maxExpandedIndices,
                     "Expanded scene work limit exceeded");
-                MaterialId material = out.materials.addMaterial({textureId, {tint.x, tint.y, tint.z, tint.w}, alphaMode, alphaCutoff});
+                MaterialId material = out.materials.addMaterial({textureId, {tint.x, tint.y, tint.z, tint.w}, alphaMode, alphaCutoff, doubleSided});
                 out.items.push_back({id, {world, glm::vec4(tint.x,tint.y,tint.z,1)}, material});
             }
             for (size_t i = 0; i < node->children_count; ++i) visit(node->children[i], world, depth + 1);

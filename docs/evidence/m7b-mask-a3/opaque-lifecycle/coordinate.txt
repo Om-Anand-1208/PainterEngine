@@ -1,0 +1,1 @@
+Opaque-double lifecycle at (475,173): forward (156,162,0), reverse (156,162,0).
