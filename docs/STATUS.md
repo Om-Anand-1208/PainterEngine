@@ -1,6 +1,10 @@
+# Current checkpoint: mobile jump control (experimental)
+
+A JUMP button and grounded jump/landing are available in the Android exploration build. The Galaxy M05 passed automated third- and first-person jump checks; see [MOBILE_JUMP_REPORT.md](MOBILE_JUMP_REPORT.md). No M8B work has begun. Earlier checkpoints follow.
+
 # Current checkpoint: M8 mobile exploration (experimental)
 
-Android exploration and same-process surface recovery have been tested on the Galaxy M05. The user confirmed the controls worked. The 15-minute thermal run, broader lifecycle and collision checks, and artistic approval remain open; see [M8_MOBILE_CONTINUE_REPORT.md](M8_MOBILE_CONTINUE_REPORT.md). No M8B work has begun. Earlier checkpoints below are historical.
+Android exploration and same-process surface recovery have been tested on the Galaxy M05. The user confirmed the controls worked. A subsequent user-run 900.1-second thermal test completed on the earlier build. The jump build has not had a 15-minute run; broader lifecycle and collision checks, and artistic approval remain open; see [M8_MOBILE_CONTINUE_REPORT.md](M8_MOBILE_CONTINUE_REPORT.md). No M8B work has begun. Earlier checkpoints below are historical.
 
 # Current checkpoint: M8 mobile (experimental)
 

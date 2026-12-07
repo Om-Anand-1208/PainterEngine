@@ -385,12 +385,21 @@ void run(Options options, std::atomic_uint& validationErrors) {
         std::span<const painter::explore::HudVertex> hudVertices;
         if (options.explore) {
             auto before=player.feet(); auto controls=window.explorationTouch().consume();
-            player.update(controls, seconds, before.y);
+            bool wasGrounded=player.grounded(); float previousVerticalVelocity=player.verticalVelocity();
+            player.update(controls, seconds, player.groundHeight());
             auto candidate=player.feet();
-            auto floor=floorAt(candidate,walkable,before.y);
+            auto floor=floorAt(candidate,walkable,player.groundHeight());
             if (controls.reset) { /* reset returns directly to the validated spawn */ }
-            else if (!floor || walkBlocked(before,candidate,obstacles)) player.resolveFeet(before,true);
-            else { candidate.y=*floor; player.resolveFeet(candidate); }
+            else if (!floor || walkBlocked(before,candidate,obstacles)) {
+                candidate.x=before.x; candidate.z=before.z;
+                player.resolveFeet(candidate,true);
+            } else { player.setGroundHeight(*floor); }
+            if (!controls.reset && wasGrounded && !player.grounded())
+                __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=takeoff feet_y=%.4f",player.feet().y);
+            else if (!controls.reset && !wasGrounded && player.grounded())
+                __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=land feet_y=%.4f",player.feet().y);
+            else if (previousVerticalVelocity>0 && player.verticalVelocity()<=0 && !player.grounded())
+                __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=apex height=%.4f feet_y=%.4f",player.jumpHeight(),player.feet().y);
             auto pose=player.pose(obstacles);
             if (controls.toggle || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=%s view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f", controls.reset ? "reset" : "toggle", player.view()==View::first ? "first" : "third",pose.feet.x,pose.feet.y,pose.feet.z,pose.eye.x,pose.eye.y,pose.eye.z,pose.yaw);
             camera.setView({pose.eye.x,pose.eye.y,pose.eye.z},{pose.target.x,pose.target.y,pose.target.z});

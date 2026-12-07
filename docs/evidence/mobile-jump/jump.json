@@ -1,0 +1,29 @@
+{
+  "third_observed": [
+    "event=takeoff feet_y=0.0766",
+    "event=apex height=0.9586 feet_y=0.9586",
+    "event=land feet_y=0.0000"
+  ],
+  "third": {
+    "events": [
+      "event=takeoff feet_y=0.0766",
+      "event=apex height=0.9586 feet_y=0.9586",
+      "event=land feet_y=0.0000"
+    ],
+    "apex_height_m": 0.9586
+  },
+  "first_observed": [
+    "event=takeoff feet_y=0.0821",
+    "event=apex height=0.9600 feet_y=0.9600",
+    "event=land feet_y=0.0000"
+  ],
+  "first": {
+    "events": [
+      "event=takeoff feet_y=0.0821",
+      "event=apex height=0.9600 feet_y=0.9600",
+      "event=land feet_y=0.0000"
+    ],
+    "apex_height_m": 0.96
+  },
+  "passed": true
+}

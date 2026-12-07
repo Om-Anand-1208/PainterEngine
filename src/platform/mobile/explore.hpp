@@ -22,14 +22,14 @@ inline std::optional<float> hit(V3 a,V3 b,Box box,float pad=.12f){
         float t=(mn[i]-av[i])/dv[i],u=(mx[i]-av[i])/dv[i];if(t>u)std::swap(t,u);lo=std::max(lo,t);hi=std::min(hi,u);if(lo>hi)return {};}
     return lo;
 }
-struct Controls {float right{},forward{},yaw{},pitch{};bool toggle{},run{},reset{};};
-struct Layout {float aspect=2.222222f; V2 stick{.13f,.76f};float radius=.15f; V2 view{.89f,.23f},reset{.72f,.23f},run{.88f,.76f};float button=.073f;
+struct Controls {float right{},forward{},yaw{},pitch{};bool toggle{},run{},reset{},jump{};};
+struct Layout {float aspect=2.222222f; V2 stick{.13f,.76f};float radius=.15f; V2 view{.89f,.23f},reset{.72f,.23f},run{.88f,.76f},jump{.75f,.76f};float button=.073f;
     float distance(V2 a,V2 b) const{return std::hypot((a.x-b.x)*aspect,a.y-b.y);}
 };
 class Touch {
-    struct Finger{int64_t id;V2 last;}; std::optional<Finger> move_,look_,run_,view_,reset_;
-    V2 axes_{},lookDelta_{};bool toggle_{},resetPending_{};Layout layout_{};
-    bool owns(int64_t id)const{for(auto* f:{&move_,&look_,&run_,&view_,&reset_})if(*f&&(*f)->id==id)return true;return false;}
+    struct Finger{int64_t id;V2 last;}; std::optional<Finger> move_,look_,run_,view_,reset_,jump_;
+    V2 axes_{},lookDelta_{};bool toggle_{},resetPending_{},jumpPending_{};Layout layout_{};
+    bool owns(int64_t id)const{for(auto* f:{&move_,&look_,&run_,&view_,&reset_,&jump_})if(*f&&(*f)->id==id)return true;return false;}
     void stick(V2 p){float x=(p.x-layout_.stick.x)*layout_.aspect/layout_.radius,y=(layout_.stick.y-p.y)/layout_.radius;float l=std::hypot(x,y);if(l<=.10f){axes_={};return;}float m=std::clamp((l-.10f)/.90f,0.f,1.f);axes_={x/l*m,y/l*m};}
     static bool valid(V2 p){return finite(p)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;}
 public:
@@ -38,30 +38,44 @@ public:
     void down(int64_t id,V2 p){if(!valid(p)||owns(id))return;auto f=Finger{id,p};
         if(layout_.distance(p,layout_.view)<=layout_.button){if(!view_){view_=f;toggle_=true;}return;}
         if(layout_.distance(p,layout_.reset)<=layout_.button){if(!reset_){reset_=f;resetPending_=true;}return;}
+        if(layout_.distance(p,layout_.jump)<=layout_.button){if(!jump_){jump_=f;jumpPending_=true;}return;}
         if(layout_.distance(p,layout_.run)<=layout_.button){if(!run_)run_=f;return;}
         if(layout_.distance(p,layout_.stick)<=layout_.radius*1.25f){if(!move_){move_=f;stick(p);}return;}
         if(p.x>.42f&&!look_)look_=f;
     }
     void motion(int64_t id,V2 p){if(!valid(p))return;if(move_&&move_->id==id)stick(p);if(look_&&look_->id==id){lookDelta_.x=std::clamp(lookDelta_.x+(p.x-look_->last.x)*layout_.aspect,-.5f,.5f);lookDelta_.y=std::clamp(lookDelta_.y+p.y-look_->last.y,-.5f,.5f);look_->last=p;}}
-    void up(int64_t id){if(move_&&move_->id==id){move_.reset();axes_={};}for(auto* f:{&look_,&run_,&view_,&reset_})if(*f&&(*f)->id==id)f->reset();}
-    void cancel(){move_.reset();look_.reset();run_.reset();view_.reset();reset_.reset();axes_={};lookDelta_={};toggle_=resetPending_=false;}
-    Controls consume(){Controls c{axes_.x,axes_.y,lookDelta_.x*2.2f,-lookDelta_.y*2.2f,toggle_,bool(run_),resetPending_};lookDelta_={};toggle_=resetPending_=false;return c;}
+    void up(int64_t id){if(move_&&move_->id==id){move_.reset();axes_={};}for(auto* f:{&look_,&run_,&view_,&reset_,&jump_})if(*f&&(*f)->id==id)f->reset();}
+    void cancel(){move_.reset();look_.reset();run_.reset();view_.reset();reset_.reset();jump_.reset();axes_={};lookDelta_={};toggle_=resetPending_=jumpPending_=false;}
+    Controls consume(){Controls c{axes_.x,axes_.y,lookDelta_.x*2.2f,-lookDelta_.y*2.2f,toggle_,bool(run_),resetPending_,jumpPending_};lookDelta_={};toggle_=resetPending_=jumpPending_=false;return c;}
 };
 enum class View {third,first};
 struct Pose {V3 feet{},eye{},target{};float yaw{},walkPhase{},speed{};bool bodyVisible=true;};
 class Player {
-    V3 spawn_,feet_;float yaw_=0,pitch_=0,phase_=0,speed_=0;View view_=View::third;
+    V3 spawn_,feet_;float yaw_=0,pitch_=0,phase_=0,speed_=0;
+    float groundY_{},jumpHeight_{},verticalVelocity_{}; bool grounded_{true};
+    View view_=View::third;
 public:
-    explicit Player(V3 spawn={0,0,0}):spawn_(spawn),feet_(spawn){}
+    explicit Player(V3 spawn={0,0,0}):spawn_(spawn),feet_(spawn),groundY_(spawn.y){}
     View view()const{return view_;} V3 feet()const{return feet_;}
+    float groundHeight()const{return groundY_;} float jumpHeight()const{return jumpHeight_;}
+    float verticalVelocity()const{return verticalVelocity_;} bool grounded()const{return grounded_;}
+    void setGroundHeight(float y){if(std::isfinite(y)){groundY_=y;feet_.y=y+jumpHeight_;}}
     void resolveFeet(V3 resolved,bool blocked=false){if(finite(resolved))feet_=resolved;if(blocked)speed_=0;}
     void update(Controls c,float dt,float floorY){
         if(c.toggle)view_=view_==View::third?View::first:View::third;
-        if(c.reset){feet_=spawn_;yaw_=pitch_=phase_=speed_=0;return;}
+        if(c.reset){feet_=spawn_;yaw_=pitch_=phase_=speed_=jumpHeight_=verticalVelocity_=0;groundY_=spawn_.y;grounded_=true;return;}
         if(!std::isfinite(dt)||!std::isfinite(floorY)||!std::isfinite(c.yaw)||!std::isfinite(c.pitch)||!std::isfinite(c.right)||!std::isfinite(c.forward))return;
-        dt=std::clamp(dt,0.f,.05f);yaw_=std::remainder(yaw_+c.yaw,2*pi);pitch_=std::clamp(pitch_+c.pitch,-1.15f,1.15f);
+        dt=std::clamp(dt,0.f,.05f);
+        groundY_=floorY;
+        if(c.jump && grounded_){verticalVelocity_=4.8f;grounded_=false;}
+        if(!grounded_){
+            jumpHeight_+=verticalVelocity_*dt - 6.f*dt*dt;
+            verticalVelocity_-=12.f*dt;
+            if(jumpHeight_<=0 && verticalVelocity_<=0){jumpHeight_=0;verticalVelocity_=0;grounded_=true;}
+        }
+        yaw_=std::remainder(yaw_+c.yaw,2*pi);pitch_=std::clamp(pitch_+c.pitch,-1.15f,1.15f);
         V3 f{std::sin(yaw_),0,-std::cos(yaw_)},r{std::cos(yaw_),0,std::sin(yaw_)};V3 move=f*c.forward+r*c.right;float m=length(move);if(m>1)move=move*(1/m);
-        speed_=std::min(m,1.f)*(c.run?4.5f:2.4f);feet_=feet_+move*((c.run?4.5f:2.4f)*dt);feet_.y=floorY;phase_=std::remainder(phase_+speed_*dt*3.6f,2*pi);
+        speed_=std::min(m,1.f)*(c.run?4.5f:2.4f);feet_=feet_+move*((c.run?4.5f:2.4f)*dt);feet_.y=groundY_+jumpHeight_;phase_=std::remainder(phase_+speed_*dt*3.6f,2*pi);
     }
     Pose pose(std::span<const Box> walls={})const{
         V3 f{std::sin(yaw_)*std::cos(pitch_),std::sin(pitch_),-std::cos(yaw_)*std::cos(pitch_)};
