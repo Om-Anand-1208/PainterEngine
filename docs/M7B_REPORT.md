@@ -1,3 +1,5 @@
+> Historical initial M7B research report: statements below about MASK, double-sided rejection and the foliage lab describe that earlier checkpoint. They are superseded by [M7B MASK report](M7B_MASK_REPORT.md) and [foliage report](M7B_FOLIAGE_REPORT.md).
+
 # M7B material and vegetation research
 
 **Status: incomplete; visual review pending.** Research-only stone, bark and opaque vegetation controls run in the existing renderer. The old stone assets and M7A generator/GLBs are preserved. MASK and double-sided materials remain unsupported, foliage-shadow holes have not been verified numerically, and the foliage atlas and continuous-motion review are incomplete. None of the new appearance is user-approved. M8 and gameplay have not started.

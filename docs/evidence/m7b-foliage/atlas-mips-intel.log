@@ -1,0 +1,17 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Materials: 3
+Textures: 3 images, 3 texture combinations, 1 samplers
+Geometry: 2 meshes, 5376 vertices, 8748 indices, 271536 bytes
+0,1024,1024,218339,1048576
+1,512,512,55223,262144
+2,256,256,13741,65536
+3,128,128,3402,16384
+4,64,64,835,4096
+5,32,32,223,1024
+6,16,16,48,256
+7,8,8,0,64
+8,4,4,0,16
+9,2,2,0,4
+10,1,1,0,1
+Texture lifetime totals: 3 image uploads, 3 descriptor allocations, 3 descriptor updates

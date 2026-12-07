@@ -28,6 +28,7 @@ struct Options {
     int artOverride{-1};
     std::string_view artView{"mid"};
     std::string_view courtyardView{};
+    std::string_view foliageView{};
     uint32_t shadowSize{1024};
 };
 
@@ -43,6 +44,11 @@ Options parse(int argc, char** argv) {
         if (flag == "--asset" && i + 1 < argc) {
             options.asset = argv[++i];
             if (options.asset.empty()) throw std::runtime_error("Asset path is empty");
+            continue;
+        }
+        if (flag == "--foliage-view" && i + 1 < argc) {
+            options.foliageView=argv[++i];
+            if(options.foliageView!="close" && options.foliageView!="mid" && options.foliageView!="far" && options.foliageView!="grazing") throw std::runtime_error("Unknown foliage view");
             continue;
         }
         if (flag == "--courtyard-view" && i + 1 < argc) {
@@ -96,7 +102,7 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--foliage-view close|mid|far|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -104,8 +110,9 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--foliage-view close|mid|far|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
+    if (!options.foliageView.empty() && (options.asset.empty() || !options.courtyardView.empty())) throw std::runtime_error("Foliage view requires --asset and no courtyard view");
     if (!options.courtyardView.empty() && options.asset.empty()) throw std::runtime_error("Courtyard view requires --asset");
     if ((options.artViewSpecified || options.artSweep) && !options.artScene) throw std::runtime_error("Art view and sweep require --scene art");
     if (options.artSweep && !options.frames) throw std::runtime_error("Art sweep requires --frames");
@@ -158,6 +165,10 @@ void run(Options options, std::atomic_uint& validationErrors) {
             }
         }
         camera.fit(minimum, maximum);
+        if(options.foliageView=="close") camera.setView({3.2f,3.5f,5.f},{0.f,3.2f,0.f});
+        else if(options.foliageView=="mid") camera.setView({6.f,5.f,9.f},{0.f,3.f,0.f});
+        else if(options.foliageView=="far") camera.setView({13.f,7.f,20.f},{0.f,3.f,0.f});
+        else if(options.foliageView=="grazing") camera.setView({6.f,1.4f,7.f},{0.f,3.f,0.f});
         if(options.courtyardView=="overview") camera.setView({11.f,11.f,18.f},{0.f,1.f,-1.f});
         else if(options.courtyardView=="close") camera.setView({0.f,2.5f,2.f},{0.f,1.8f,-6.75f});
         else if(options.courtyardView=="grazing") camera.setView({6.f,1.3f,5.f},{0.f,1.5f,-6.f});

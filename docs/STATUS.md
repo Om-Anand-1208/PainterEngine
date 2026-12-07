@@ -1,3 +1,7 @@
+# Current checkpoint: M7B foliage experiment (incomplete)
+
+Original experimental tree, atlas, wall vine and courtyard are available. Human visual acceptance and foliage-specific coverage-preserving mipmaps remain open; ordinary GPU mipmaps lose all retained atlas texels at 8×8 and below on both tested drivers. See [M7B foliage report](M7B_FOLIAGE_REPORT.md) for current evidence, test status and limitations. M8 has not started. Historical sections below record earlier milestones.
+
 # M0 and M1 verification
 
 Tested on 6 December 2026 on Fedora Linux 45 Budgie, kernel 7.3.6, in a Wayland session with XWayland available. The hardware run selected **Intel Iris Xe Graphics (ADL GT2)**, PCI ID `8086:46a8`, using Mesa 26.2.8. A separate run selected llvmpipe (LLVM 23.1.5). Both advertised Vulkan 1.4.354. The application requests Vulkan 1.1.

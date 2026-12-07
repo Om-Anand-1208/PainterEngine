@@ -1,0 +1,31 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Materials: 3
+Textures: 3 images, 3 texture combinations, 1 samplers
+Geometry: 2 meshes, 5376 vertices, 8748 indices, 271536 bytes
+0,1024,1024,218339,1048576
+1,512,512,55223,262144
+2,256,256,13741,65536
+3,128,128,3402,16384
+4,64,64,836,4096
+5,32,32,223,1024
+6,16,16,48,256
+7,8,8,0,64
+8,4,4,0,16
+9,2,2,0,4
+10,1,1,0,1
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Materials: 31
+Textures: 10 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+atlas color samples shadow-size=512 normal=48/256 minified=0/256
+atlas shadow projected samples size=512 retained=16/64
+Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+Materials: 31
+Textures: 10 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+atlas color samples shadow-size=1024 normal=48/256 minified=0/256
+atlas shadow projected samples size=1024 retained=16/64
+Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+Texture lifetime totals: 3 image uploads, 3 descriptor allocations, 3 descriptor updates

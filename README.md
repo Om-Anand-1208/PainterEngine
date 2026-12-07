@@ -106,7 +106,7 @@ python3 tools/assets/generate_m7a.py --seed 714
 
 ## M7B research controls
 
-M7B experiments use the CC0 research inputs in `research/m7b/inputs/` and Pillow/NumPy offline. The inputs, derived controls and evidence are included for reproducibility; they are research-only and are not approved as original shipping assets. See [M7B report](docs/M7B_REPORT.md) and [provenance](docs/M7B_PROVENANCE.md) for commands, results, status and limitations. Opaque leaf geometry is supported by the existing renderer; glTF MASK and double-sided materials remain unsupported.
+M7B experiments use the CC0 research inputs in `research/m7b/inputs/` and Pillow/NumPy offline. The inputs, derived controls and evidence are included for reproducibility; they are research-only and are not approved as original shipping assets. See [M7B report](docs/M7B_REPORT.md) and [provenance](docs/M7B_PROVENANCE.md) for commands, results, status and limitations. The later MASK checkpoint adds restricted glTF MASK and double-sided support; see the next section for its tested scope.
 
 ## M7B MASK A2/A3 (experimental)
 
@@ -118,3 +118,15 @@ cmake --build build/debug
 ```
 
 See [MASK report](docs/M7B_MASK_REPORT.md) for numerical evidence and scope. Alpha-coverage-preserving mipmaps and artistic review remain unverified.
+
+## M7B foliage experiment
+
+Original experimental tree, vine and courtyard assets can be regenerated without network inputs using Python and Pillow:
+
+```sh
+python3 tools/assets/generate_m7b_foliage.py
+./build/debug/painter_engine --asset assets/demo/m7b-foliage-v3/tree.glb --lighting shadow --art standard --foliage-view mid
+./build/debug/painter_engine --asset assets/demo/m7b-foliage-v3/courtyard.glb --lighting shadow --art standard --courtyard-view close
+```
+
+The generator refuses to overwrite differing files. Views `close`, `mid`, `far`, and `grazing` are fixed starting positions; ordinary movement remains available. Assets are experimental and human visual approval is pending. The atlas uses ordinary GPU mip generation; coverage-preserving mipmaps are not integrated. See [foliage report](docs/M7B_FOLIAGE_REPORT.md) for evidence and open work.

@@ -1,0 +1,11 @@
+Scene: 2 instances
+SDL video driver: wayland
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Geometry: 2 meshes, 5376 vertices, 8748 indices, 271536 bytes
+Materials: 3
+Textures: 3 images, 3 texture combinations, 1 samplers
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+GPU timing: warmup 30, samples 120, median ms 0.29599, p95 ms 0.342552, valid bits 36, period ns 52.0833
+Presented 150 frames
+Texture lifetime totals: 3 image uploads, 3 descriptor allocations, 3 descriptor updates

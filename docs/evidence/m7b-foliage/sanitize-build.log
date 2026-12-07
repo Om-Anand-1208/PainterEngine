@@ -1,0 +1,8 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+[1/5] Building CXX object CMakeFiles/foliage_mips_gpu.dir/tests/foliage_mips_gpu.cpp.o
+[2/5] Building CXX object CMakeFiles/painter_engine.dir/src/main.cpp.o
+[3/5] Linking CXX executable foliage_mips_gpu
+[4/5] Linking CXX executable painter_engine
