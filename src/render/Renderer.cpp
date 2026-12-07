@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <vector>
 
-void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid) {
+void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips) {
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     painterly_ = painterly;
     hybrid_ = hybrid;
@@ -41,7 +41,7 @@ void Renderer::initialize(const MeshRegistry& registry, const Materials& materia
     pool.queueFamilyIndex = device_.graphicsFamily;
     check(vkCreateCommandPool(device_.logical, &pool, nullptr, &pool_), "create graphics command pool");
     meshes_.upload(device_, pool_, registry);
-    textures_.initialize(materials, pool_);
+    textures_.initialize(materials, pool_, coverageMips);
     VkDescriptorSetLayoutBinding binding{0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
     VkDescriptorSetLayoutCreateInfo layout{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
     layout.bindingCount = 1;

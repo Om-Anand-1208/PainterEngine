@@ -1,0 +1,24 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Coverage mips: image 6, logical bytes 349524
+Texture image allocation bytes: 4741136
+Materials: 8
+Textures: 7 images, 7 texture combinations, 1 samplers
+Geometry: 25 meshes, 23852 vertices, 40176 indices, 1210192 bytes
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Coverage mips: image 6, logical bytes 349524
+Texture image allocation bytes: 4741136
+Materials: 8
+Textures: 7 images, 7 texture combinations, 1 samplers
+Geometry: 25 meshes, 23852 vertices, 40176 indices, 1210192 bytes
+point 484,245 forward RGB 39,71,44 reverse RGB 39,67,46 depth 0.992057323 0.992057323 item=25 item=28 tied=2
+point 551,350 forward RGB 86,104,48 reverse RGB 74,95,63 depth 0.990034461 0.990034461 item=42 item=43 tied=2
+point 495,353 forward RGB 39,69,41 reverse RGB 36,66,51 depth 0.989844382 0.989844382 item=40 item=43 tied=2
+point 528,358 forward RGB 53,79,47 reverse RGB 84,100,43 depth 0.988336682 0.988336682 item=40 item=42 tied=2
+Texture lifetime totals: 7 image uploads, 7 descriptor allocations, 7 descriptor updates
+Texture lifetime totals: 7 image uploads, 7 descriptor allocations, 7 descriptor updates

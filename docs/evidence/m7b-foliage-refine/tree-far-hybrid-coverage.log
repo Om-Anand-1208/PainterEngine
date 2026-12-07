@@ -1,0 +1,16 @@
+Scene: 5 instances
+SDL video driver: x11
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Geometry: 5 meshes, 5946 vertices, 9948 indices, 301416 bytes
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Presented 35 frames
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates

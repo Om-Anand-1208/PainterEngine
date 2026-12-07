@@ -1,4 +1,5 @@
 #include "render/Textures.hpp"
+#include "render/CoverageMips.hpp"
 #include <algorithm>
 #include <iostream>
 
@@ -11,7 +12,34 @@ VkSamplerAddressMode wrap(int mode) {
 VkFilter filter(bool linear) { return linear ? VK_FILTER_LINEAR : VK_FILTER_NEAREST; }
 }
 
-void Textures::initialize(const Materials& materials, VkCommandPool pool) {
+void Textures::initialize(const Materials& materials, VkCommandPool pool, bool coverageMips) {
+    // Shared images remain ordinary when any material has an incompatible policy.
+    std::vector<bool> eligible(materials.imageCount(), false), incompatible(materials.imageCount(), false);
+    if (coverageMips) for (size_t i=0; i<materials.materialCount(); ++i) {
+        const auto& m=materials.material(static_cast<MaterialId>(i));
+        const auto id=materials.texture(m.texture).image;
+        if (m.alphaMode==AlphaMode::Mask && m.alphaCutoff==0.5f && m.factor[3]==1.0f) eligible[id]=true;
+        else incompatible[id]=true;
+    }
+    if (coverageMips) for (size_t i=0;i<eligible.size();++i) {
+        const auto& src=materials.image(static_cast<uint32_t>(i));
+        if (eligible[i] && (incompatible[i] || !foliage_mips::power2(src.width) || !foliage_mips::power2(src.height))) {
+            std::cout << "Coverage mips: image " << i << " uses ordinary mips (shared policy or dimensions)\n";
+            eligible[i]=false;
+        }
+    }
+    VkPhysicalDeviceProperties limits{};
+    vkGetPhysicalDeviceProperties(device_.physical,&limits);
+    for (size_t i=0;i<materials.imageCount();++i) {
+        const auto& src=materials.image(static_cast<uint32_t>(i));
+        if (src.width>limits.limits.maxImageDimension2D || src.height>limits.limits.maxImageDimension2D)
+            throw std::runtime_error("Texture exceeds device dimension limit");
+        if (eligible[i]) {
+            size_t bytes=0;uint32_t w=src.width,h=src.height;
+            for (;;) { bytes+=size_t(w)*h*4; if (w==1 && h==1) break; w=std::max(1u,w/2);h=std::max(1u,h/2); }
+            if (bytes>64u*1024u*1024u) throw std::runtime_error("Coverage mip chain exceeds 64 MiB transient budget");
+        }
+    }
     VkFormatProperties properties;
     vkGetPhysicalDeviceFormatProperties(device_.physical, VK_FORMAT_R8G8B8A8_SRGB, &properties);
     const VkFormatFeatureFlags required = VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT
@@ -31,6 +59,7 @@ void Textures::initialize(const Materials& materials, VkCommandPool pool) {
     descriptors.pPoolSizes = &count;
     check(vkCreateDescriptorPool(device_.logical, &descriptors, nullptr, &descriptorPool_), "create texture descriptors");
     diagnosticStep();
+    VkDeviceSize imageAllocationBytes=0;
     images_.resize(materials.imageCount());
     for (size_t i = 0; i < images_.size(); ++i) {
         const auto& source = materials.image(i);
@@ -54,6 +83,7 @@ void Textures::initialize(const Materials& materials, VkCommandPool pool) {
         vkGetImageMemoryRequirements(device_.logical, image.image, &req);
         VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
         alloc.allocationSize = req.size;
+        imageAllocationBytes += req.size;
         alloc.memoryTypeIndex = memoryType(device_, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
         check(vkAllocateMemory(device_.logical, &alloc, nullptr, &image.memory), "allocate texture image");
         diagnosticStep();
@@ -66,10 +96,28 @@ void Textures::initialize(const Materials& materials, VkCommandPool pool) {
         view.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, image.levels, 0, 1};
         check(vkCreateImageView(device_.logical, &view, nullptr, &image.view), "create texture view");
         diagnosticStep();
+        foliage_mips::Chain chain;
+        if (eligible[i]) {
+            diagnosticStep();
+            // Bound the entire corrected chain; raw scratch and staging remain additional transient memory.
+            chain=foliage_mips::build({source.width,source.height,source.rgba},64u*1024u*1024u);
+            diagnosticStep();
+            std::cout << "Coverage mips: image " << i << ", logical bytes " << chain.logicalBytes << "\n";
+        }
         Buffer staging;
-        staging.create(device_, source.rgba.size(), VK_BUFFER_USAGE_TRANSFER_SRC_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
+        staging.create(device_, eligible[i] ? chain.logicalBytes : source.rgba.size(), VK_BUFFER_USAGE_TRANSFER_SRC_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
         diagnosticStep();
-        staging.write(std::as_bytes(std::span(source.rgba)));
+        std::vector<VkBufferImageCopy> regions;
+        if (eligible[i]) {
+            VkDeviceSize offset=0;
+            for (uint32_t level=0;level<chain.levels.size();++level) {
+                const auto& mip=chain.levels[level];
+                staging.write(std::as_bytes(std::span(mip.rgba)),offset);
+                VkBufferImageCopy copy{};copy.bufferOffset=offset;
+                copy.imageSubresource={VK_IMAGE_ASPECT_COLOR_BIT,level,0,1};copy.imageExtent={mip.width,mip.height,1};
+                regions.push_back(copy);offset+=mip.rgba.size();
+            }
+        } else staging.write(std::as_bytes(std::span(source.rgba)));
         VkCommandBufferAllocateInfo commands{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
         commands.commandPool = pool;
         commands.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
@@ -88,6 +136,12 @@ void Textures::initialize(const Materials& materials, VkCommandPool pool) {
         barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
         barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
         vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0,nullptr,0,nullptr,1,&barrier);
+        if (eligible[i]) {
+            vkCmdCopyBufferToImage(cmd,staging.handle(),image.image,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,static_cast<uint32_t>(regions.size()),regions.data());
+            barrier.oldLayout=VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;barrier.newLayout=VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+            barrier.srcAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT;barrier.dstAccessMask=VK_ACCESS_SHADER_READ_BIT;
+            vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,0,0,nullptr,0,nullptr,1,&barrier);
+        } else {
         VkBufferImageCopy copy{};
         copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
         copy.imageExtent = info.extent;
@@ -121,6 +175,7 @@ void Textures::initialize(const Materials& materials, VkCommandPool pool) {
         barrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
         barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
         vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,0,0,nullptr,0,nullptr,1,&barrier);
+        }
         check(vkEndCommandBuffer(cmd), "end texture upload");
         diagnosticStep();
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
@@ -170,6 +225,7 @@ void Textures::initialize(const Materials& materials, VkCommandPool pool) {
         materials_.push_back(materials.material(static_cast<MaterialId>(i)));
         materialTextures_.push_back(materials_.back().texture);
     }
+    std::cout << "Texture image allocation bytes: " << imageAllocationBytes << "\n";
     std::cout << "Materials: " << materialTextures_.size() << "\n";
     std::cout << "Textures: " << images_.size() << " images, " << textures_.size() << " texture combinations, " << samplers_.size() << " samplers\n";
 }

@@ -9,7 +9,7 @@ public:
     ~Textures();
     Textures(const Textures&) = delete;
     Textures& operator=(const Textures&) = delete;
-    void initialize(const Materials& materials, VkCommandPool pool);
+    void initialize(const Materials& materials, VkCommandPool pool, bool coverageMips = false);
 #ifdef PAINTER_TESTS
     void setDiagnosticFailpoint(int step) { failpoint_ = step; }
     std::array<size_t,3> diagnosticCounts() const { return {imageUploads_,descriptorAllocations_,descriptorUpdates_}; }

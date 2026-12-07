@@ -1,0 +1,27 @@
+sprig-0.png 9026d9cfb1c8d142cbd7a26ce286f1516dec3fd896079c4d1b0f24d33656350e
+coverage 0 10910 65536
+sprig-1.png b57a025d447fb8538117c04dff87a016c86c9818d7e418bcf4cc9be9a9f6e512
+coverage 1 10267 65536
+sprig-2.png 7900b14a8c65b7c798a29dddd0d05b2b95decb2c32de6ef2b756dc7dfbe1e9c3
+coverage 2 10521 65536
+sprig-3.png 8f88dc655f1197e1092dae13d7e65c886a1067c56c931040d18199e77440aef7
+coverage 3 9795 65536
+sprig-preview.png ec39b440d747c793af7a6d68fe82182423ba93b143b19aeef4807bc50adaaf50
+PASS: anchor UV reconstruction, vertical/downward/side axes and triangle winding
+0,0.25,0.25,128
+1,0,0,128
+2,0,0,128
+3,0,0,128
+4,0,0,128
+PASS: deterministic CPU prototype, alpha cutoff, color, bounds, budget, quantization limitations
+level,width,height,ordinary_kept,corrected_kept,total,threshold
+0,256,256,10910,10910,65536,128
+1,128,128,2731,2731,16384,128
+2,64,64,694,681,4096,138
+3,32,32,173,171,1024,132
+4,16,16,48,43,256,140
+5,8,8,11,11,64,128
+6,4,4,2,3,16,117
+7,2,2,0,1,4,59
+8,1,1,0,0,1,128
+logical_bytes,349524

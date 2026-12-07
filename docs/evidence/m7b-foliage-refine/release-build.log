@@ -1,0 +1,55 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/release
+[1/52] Building CXX object CMakeFiles/painter_core.dir/src/render/Swapchain.cpp.o
+[2/52] Building CXX object CMakeFiles/painter_core.dir/src/render/Pipeline.cpp.o
+[3/52] Building CXX object CMakeFiles/painter_core.dir/src/render/ShadowPass.cpp.o
+[4/52] Building CXX object CMakeFiles/painter_core.dir/src/render/Textures.cpp.o
+[5/52] Building CXX object CMakeFiles/painter_engine.dir/src/main.cpp.o
+[6/52] Building CXX object CMakeFiles/painter_core.dir/src/render/Renderer.cpp.o
+[7/52] Linking CXX static library libpainter_core.a
+[8/52] Building CXX object CMakeFiles/shadow_failures.dir/tests/shadow_failures.cpp.o
+[9/52] Building CXX object CMakeFiles/renderer_validation.dir/tests/renderer_validation.cpp.o
+[10/52] Building CXX object CMakeFiles/art_gpu.dir/tests/art_gpu.cpp.o
+[11/52] Building CXX object CMakeFiles/hybrid_gpu.dir/tests/hybrid_gpu.cpp.o
+[12/52] Building CXX object CMakeFiles/desktop_controls.dir/tests/desktop_controls.cpp.o
+[13/52] Building CXX object CMakeFiles/gpu_failures.dir/tests/gpu_failures.cpp.o
+[14/52] Building CXX object CMakeFiles/shadow_gpu.dir/tests/shadow_gpu.cpp.o
+[15/52] Building CXX object CMakeFiles/lighting_gpu.dir/tests/lighting_gpu.cpp.o
+[16/52] Building CXX object CMakeFiles/mask_a3_gpu.dir/tests/mask_a3_gpu.cpp.o
+[17/52] Building CXX object CMakeFiles/mask_overlap_diagnostic.dir/tests/mask_overlap_diagnostic.cpp.o
+[18/52] Building CXX object CMakeFiles/mask_a1_gpu.dir/tests/mask_a1_gpu.cpp.o
+[19/52] Building CXX object CMakeFiles/mask_shadow_gpu.dir/tests/mask_shadow_gpu.cpp.o
+[20/52] Building CXX object CMakeFiles/gpu_arch.dir/tests/gpu_arch.cpp.o
+[21/52] Building CXX object CMakeFiles/foliage_mips_gpu.dir/tests/foliage_mips_gpu.cpp.o
+[22/52] Linking CXX executable painter_engine
+[23/52] Linking CXX executable art_cpu
+[24/52] Linking CXX executable hybrid_gpu
+[25/52] Linking CXX executable art_gpu
+[26/52] Linking CXX executable shadow_projection
+[27/52] Linking CXX executable draw_validation
+[28/52] Building CXX object CMakeFiles/m7a_gpu_order.dir/tests/m7a_gpu_order.cpp.o
+[29/52] Linking CXX executable renderer_validation
+[30/52] Linking CXX executable shadow_failures
+[31/52] Linking CXX executable lighting_cpu
+[32/52] Linking CXX executable shadow_gpu
+[33/52] Linking CXX executable lighting_gpu
+[34/52] Linking CXX executable scene_checks
+[35/52] Linking CXX executable desktop_controls
+[36/52] Linking CXX executable glb_probe
+[37/52] Linking CXX executable gpu_failures
+[38/52] Linking CXX executable mask_shadow_gpu
+[39/52] Linking CXX executable mask_overlap_diagnostic
+[40/52] Linking CXX executable mask_a3_gpu
+[41/52] Linking CXX executable mask_a1_gpu
+[42/52] Linking CXX executable m7a_gpu_order
+[43/52] Linking CXX executable gpu_arch
+[44/52] Linking CXX executable foliage_mips_gpu
+[45/52] Linking CXX executable png_probe
+[46/52] Linking CXX executable material_checks
+[47/52] Linking CXX executable glb_checks
+[48/52] Building CXX object CMakeFiles/coverage_mips_gpu.dir/tests/coverage_mips_gpu.cpp.o
+[49/52] Linking CXX executable coverage_mips_gpu
+[50/52] Building CXX object CMakeFiles/gpu_readback.dir/tests/gpu_readback.cpp.o
+[51/52] Linking CXX executable gpu_readback

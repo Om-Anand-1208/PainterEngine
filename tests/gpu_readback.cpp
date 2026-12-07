@@ -60,7 +60,7 @@ struct Diagnostic {
     }
 
     void init(bool unlit = false, bool explicitLod = false, const ImportedScene* arch = nullptr,
-              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1), bool painterly = false, bool hybrid = false, const ImportedScene* maskScene = nullptr) {
+              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1), bool painterly = false, bool hybrid = false, const ImportedScene* maskScene = nullptr, bool coverageMips = false) {
         lightMatrix = lightProjection;
         if (shadowSize) { shadows=std::make_unique<ShadowPass>(device); shadows->initialize(shadowSize,std::filesystem::path(SDL_GetBasePath())/"shaders"); }
         VkFormatProperties fp;
@@ -140,7 +140,7 @@ struct Diagnostic {
             maskMip=materials.addMaterial({materials.addTexture({image,ms}),{1,1,1,1},AlphaMode::Mask,.5f});
         }
         if (arch) materials = arch->materials;
-        textures.initialize(materials,pool);
+        textures.initialize(materials,pool,coverageMips);
         initialTextureCounts = textures.diagnosticCounts();
         if (!arch && (textures.mipLevels(oddId) != 3 || textures.mipLevels(columnId) != 3
             || textures.mipLevels(0) != 1))

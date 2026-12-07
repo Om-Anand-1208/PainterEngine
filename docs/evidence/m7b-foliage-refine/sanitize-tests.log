@@ -1,0 +1,49 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+      Start  1: art_cpu
+ 1/22 Test  #1: art_cpu ..........................   Passed    0.01 sec
+      Start  4: shadow_projection
+ 2/22 Test  #4: shadow_projection ................   Passed    0.01 sec
+      Start  5: draw_validation
+ 3/22 Test  #5: draw_validation ..................   Passed    0.01 sec
+      Start  7: lighting_cpu
+ 4/22 Test  #7: lighting_cpu .....................   Passed    0.01 sec
+      Start 11: mask_fixture_checks
+ 5/22 Test #11: mask_fixture_checks ..............   Passed    0.13 sec
+      Start 12: m7b_refined_assets
+ 6/22 Test #12: m7b_refined_assets ...............   Passed    1.52 sec
+      Start 13: m7b_foliage_assets
+ 7/22 Test #13: m7b_foliage_assets ...............   Passed    0.67 sec
+      Start 14: m7b_assets
+ 8/22 Test #14: m7b_assets .......................   Passed    2.01 sec
+      Start 15: m7a_assets
+ 9/22 Test #15: m7a_assets .......................   Passed    0.15 sec
+      Start 16: glb_rejections
+10/22 Test #16: glb_rejections ...................   Passed    0.96 sec
+      Start 17: glb_mutation
+11/22 Test #17: glb_mutation .....................   Passed    0.95 sec
+      Start 18: glb_index_cap
+12/22 Test #18: glb_index_cap ....................   Passed    0.06 sec
+      Start 19: glb_vertex_cap
+13/22 Test #19: glb_vertex_cap ...................   Passed    0.13 sec
+      Start 20: glb_work_cap
+14/22 Test #20: glb_work_cap .....................   Passed    0.16 sec
+      Start 21: glb_numerical
+15/22 Test #21: glb_numerical ....................   Passed    0.29 sec
+      Start 22: glb_synthetic
+16/22 Test #22: glb_synthetic ....................   Passed    0.17 sec
+      Start 29: coverage_mips_cpu
+17/22 Test #29: coverage_mips_cpu ................   Passed    0.01 sec
+      Start 33: png_policy
+18/22 Test #33: png_policy .......................   Passed    0.14 sec
+      Start 34: material_rejections
+19/22 Test #34: material_rejections ..............   Passed    0.15 sec
+      Start 35: materials
+20/22 Test #35: materials ........................   Passed    0.12 sec
+      Start 37: glb_fixture
+21/22 Test #37: glb_fixture ......................   Passed    0.02 sec
+      Start 39: scene_math
+22/22 Test #39: scene_math .......................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 22
+
+Total Test time (real) =   7.69 sec

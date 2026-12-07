@@ -1,0 +1,6 @@
+0,0.25,0.25,128
+1,0,0,128
+2,0,0,128
+3,0,0,128
+4,0,0,128
+PASS: deterministic CPU prototype, alpha cutoff, color, bounds, budget, quantization limitations

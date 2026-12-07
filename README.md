@@ -129,4 +129,15 @@ python3 tools/assets/generate_m7b_foliage.py
 ./build/debug/painter_engine --asset assets/demo/m7b-foliage-v3/courtyard.glb --lighting shadow --art standard --courtyard-view close
 ```
 
-The generator refuses to overwrite differing files. Views `close`, `mid`, `far`, and `grazing` are fixed starting positions; ordinary movement remains available. Assets are experimental and human visual approval is pending. The atlas uses ordinary GPU mip generation; coverage-preserving mipmaps are not integrated. See [foliage report](docs/M7B_FOLIAGE_REPORT.md) for evidence and open work.
+The generator refuses to overwrite differing files. Views `close`, `mid`, `far`, and `grazing` are fixed starting positions; ordinary movement remains available. Assets are experimental and human visual approval is pending. The v3 atlas uses ordinary GPU mips. A later restricted opt-in candidate is described below. See [foliage report](docs/M7B_FOLIAGE_REPORT.md) for evidence and open work.
+
+## M7B foliage refinement (experimental)
+
+Generate the separate v4 plant and original stone experiments using Python, Pillow and NumPy. CC0 stone remains a labeled research comparison only.
+
+```sh
+python3 tools/assets/generate_m7b_refined.py
+./build/debug/painter_engine --asset assets/demo/m7b-foliage-v4/tree.glb --lighting shadow --art standard --foliage-view mid --foliage-mips coverage
+```
+
+`--foliage-mips ordinary` is the default. The opt-in candidate handles compatible MASK images; shared incompatible uses and non-power-of-two dimensions fall back to ordinary mipmaps. See the [refinement report](docs/M7B_FOLIAGE_REFINE_REPORT.md) for restrictions, measurements and pending visual review.

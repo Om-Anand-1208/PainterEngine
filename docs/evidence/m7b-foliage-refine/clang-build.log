@@ -1,0 +1,104 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/clang
+[1/56] Building CXX object CMakeFiles/painter_core.dir/Debug/src/render/Pipeline.cpp.o
+[2/56] Building CXX object CMakeFiles/painter_core.dir/Debug/src/render/Textures.cpp.o
+[3/56] Building CXX object CMakeFiles/painter_core.dir/Debug/src/render/Swapchain.cpp.o
+[4/56] Building CXX object CMakeFiles/painter_core.dir/Debug/src/render/ShadowPass.cpp.o
+[5/56] Building CXX object CMakeFiles/painter_core.dir/Debug/src/render/Renderer.cpp.o
+[6/56] Linking CXX static library Debug/libpainter_core.a
+[7/56] Building CXX object CMakeFiles/painter_engine.dir/Debug/src/main.cpp.o
+[8/56] Building CXX object CMakeFiles/renderer_validation.dir/Debug/tests/renderer_validation.cpp.o
+[9/56] Building CXX object CMakeFiles/art_gpu.dir/Debug/tests/art_gpu.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/art_gpu.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[10/56] Building CXX object CMakeFiles/shadow_failures.dir/Debug/tests/shadow_failures.cpp.o
+[11/56] Building CXX object CMakeFiles/hybrid_gpu.dir/Debug/tests/hybrid_gpu.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/hybrid_gpu.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[12/56] Building CXX object CMakeFiles/shadow_gpu.dir/Debug/tests/shadow_gpu.cpp.o
+[13/56] Building CXX object CMakeFiles/desktop_controls.dir/Debug/tests/desktop_controls.cpp.o
+[14/56] Building CXX object CMakeFiles/gpu_failures.dir/Debug/tests/gpu_failures.cpp.o
+[15/56] Building CXX object CMakeFiles/lighting_gpu.dir/Debug/tests/lighting_gpu.cpp.o
+[16/56] Building CXX object CMakeFiles/mask_shadow_gpu.dir/Debug/tests/mask_shadow_gpu.cpp.o
+[17/56] Building CXX object CMakeFiles/m7b_refine_depth_diagnostic.dir/Debug/tests/m7b_refine_depth_diagnostic.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m7b_refine_depth_diagnostic.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[18/56] Building CXX object CMakeFiles/mask_overlap_diagnostic.dir/Debug/tests/mask_overlap_diagnostic.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/mask_overlap_diagnostic.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[19/56] Building CXX object CMakeFiles/mask_a3_gpu.dir/Debug/tests/mask_a3_gpu.cpp.o
+[20/56] Building CXX object CMakeFiles/mask_a1_gpu.dir/Debug/tests/mask_a1_gpu.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/mask_a1_gpu.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[21/56] Building CXX object CMakeFiles/coverage_mips_cpu.dir/Debug/tests/coverage_mips_cpu.cpp.o
+[22/56] Building CXX object CMakeFiles/m7a_gpu_order.dir/Debug/tests/m7a_gpu_order.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m7a_gpu_order.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[23/56] Building CXX object CMakeFiles/gpu_arch.dir/Debug/tests/gpu_arch.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_arch.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[24/56] Building CXX object CMakeFiles/coverage_mips_gpu.dir/Debug/tests/coverage_mips_gpu.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/coverage_mips_gpu.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[25/56] Linking CXX executable Debug/art_cpu
+[26/56] Linking CXX executable Debug/painter_engine
+[27/56] Linking CXX executable Debug/hybrid_gpu
+[28/56] Linking CXX executable Debug/art_gpu
+[29/56] Building CXX object CMakeFiles/foliage_mips_gpu.dir/Debug/tests/foliage_mips_gpu.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/foliage_mips_gpu.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:364:6: warning: unused function 'expect' [-Wunused-function]
+  364 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[30/56] Linking CXX executable Debug/draw_validation
+[31/56] Linking CXX executable Debug/shadow_projection
+[32/56] Linking CXX executable Debug/renderer_validation
+[33/56] Linking CXX executable Debug/lighting_cpu
+[34/56] Linking CXX executable Debug/shadow_gpu
+[35/56] Linking CXX executable Debug/shadow_failures
+[36/56] Linking CXX executable Debug/lighting_gpu
+[37/56] Linking CXX executable Debug/scene_checks
+[38/56] Linking CXX executable Debug/glb_probe
+[39/56] Linking CXX executable Debug/gpu_failures
+[40/56] Linking CXX executable Debug/desktop_controls
+[41/56] Linking CXX executable Debug/m7b_refine_depth_diagnostic
+[42/56] Building CXX object CMakeFiles/gpu_readback.dir/Debug/tests/gpu_readback.cpp.o
+[43/56] Linking CXX executable Debug/mask_overlap_diagnostic
+[44/56] Linking CXX executable Debug/mask_shadow_gpu
+[45/56] Linking CXX executable Debug/mask_a3_gpu
+[46/56] Linking CXX executable Debug/mask_a1_gpu
+[47/56] Linking CXX executable Debug/coverage_mips_cpu
+[48/56] Linking CXX executable Debug/m7a_gpu_order
+[49/56] Linking CXX executable Debug/gpu_arch
+[50/56] Linking CXX executable Debug/coverage_mips_gpu
+[51/56] Linking CXX executable Debug/gpu_readback
+[52/56] Linking CXX executable Debug/png_probe
+[53/56] Linking CXX executable Debug/material_checks
+[54/56] Linking CXX executable Debug/foliage_mips_gpu
+[55/56] Linking CXX executable Debug/glb_checks

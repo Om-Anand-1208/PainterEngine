@@ -1,3 +1,7 @@
+# Current checkpoint: M7B foliage refinement (partial)
+
+V4 original foliage and pale stone experiments and a restricted opt-in coverage mip upload are available. GPU checks and stress measurements are recorded in [the refinement report](M7B_FOLIAGE_REFINE_REPORT.md). The artwork, moving-view behavior and human visual review remain incomplete. M8 has not started. Earlier sections below are historical.
+
 # Current checkpoint: M7B foliage experiment (incomplete)
 
 Original experimental tree, atlas, wall vine and courtyard are available. Human visual acceptance and foliage-specific coverage-preserving mipmaps remain open; ordinary GPU mipmaps lose all retained atlas texels at 8×8 and below on both tested drivers. See [M7B foliage report](M7B_FOLIAGE_REPORT.md) for current evidence, test status and limitations. M8 has not started. Historical sections below record earlier milestones.

@@ -1,3 +1,5 @@
+> Historical checkpoint B report: the subsequent [foliage refinement](M7B_FOLIAGE_REFINE_REPORT.md) adds an opt-in experimental GPU upload path and v4 assets; its acceptance remains open.
+
 # M7B checkpoint B — foliage experiment
 
 **Status: INCOMPLETE; visual acceptance pending.** These are experimental original assets. The tree and wall vine render, but the courtyard is sparse, the foliage is visibly angular and dark, and the historic stone has not been replaced. No person has approved this foliage, vine, bark, moss or scene. No M8 work was started.

@@ -1,0 +1,10 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/release
+[1/7] Building CXX object CMakeFiles/coverage_mips_cpu.dir/tests/coverage_mips_cpu.cpp.o
+[2/7] Linking CXX executable coverage_mips_cpu
+[3/7] Building CXX object CMakeFiles/m7b_refine_depth_diagnostic.dir/tests/m7b_refine_depth_diagnostic.cpp.o
+[4/7] Linking CXX executable m7b_refine_depth_diagnostic
+[5/7] Building CXX object CMakeFiles/coverage_mips_gpu.dir/tests/coverage_mips_gpu.cpp.o
+[6/7] Linking CXX executable coverage_mips_gpu

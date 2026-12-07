@@ -20,6 +20,7 @@ struct Options {
     bool lightingScene{};
     bool shadows{};
     bool benchmark{};
+    bool coverageMips{};
     bool painterly{};
     bool hybrid{};
     bool artScene{};
@@ -36,6 +37,13 @@ Options parse(int argc, char** argv) {
     Options options;
     for (int i = 1; i < argc; ++i) {
         std::string_view flag(argv[i]);
+        if (flag == "--foliage-mips" && i + 1 < argc) {
+            std::string_view value(argv[++i]);
+            if (value == "coverage") options.coverageMips = true;
+            else if (value == "ordinary") options.coverageMips = false;
+            else throw std::runtime_error("Foliage mips must be ordinary or coverage");
+            continue;
+        }
         if (flag == "--benchmark") { options.benchmark = true; continue; }
         if (flag == "--reverse-draw-order") {
             options.reverseDrawOrder = true;
@@ -102,7 +110,7 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--foliage-view close|mid|far|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--foliage-view close|mid|far|grazing] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -110,7 +118,7 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--foliage-view close|mid|far|grazing] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing] [--foliage-view close|mid|far|grazing] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
     if (!options.foliageView.empty() && (options.asset.empty() || !options.courtyardView.empty())) throw std::runtime_error("Foliage view requires --asset and no courtyard view");
     if (!options.courtyardView.empty() && options.asset.empty()) throw std::runtime_error("Courtyard view requires --asset");
@@ -196,7 +204,10 @@ void run(Options options, std::atomic_uint& validationErrors) {
     const char* base = SDL_GetBasePath();
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
-    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid);
+    const auto initializationStart=std::chrono::steady_clock::now();
+    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips);
+    if(options.benchmark) std::cout << "Renderer initialization CPU ms " << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-initializationStart).count() << "\n";
+    std::vector<double> cpuFrames;
 
     uint64_t presented = 0;
     bool suspended = false;
@@ -219,11 +230,16 @@ void run(Options options, std::atomic_uint& validationErrors) {
             const float t=std::min(float(presented)/float(std::max<uint64_t>(1,limit-1)),1.0f);
             camera.setView(glm::mix(glm::vec3(3.f,2.4f,5.3f),glm::vec3(10.4f,6.5f,18.f),t),{0,1,0});
         }
-        if (renderer.draw(pixels, resized, camera, scene)) ++presented;
+        const auto frameStart=std::chrono::steady_clock::now();
+        if (renderer.draw(pixels, resized, camera, scene)) {
+            ++presented;
+            if(options.benchmark && presented>30) cpuFrames.push_back(std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-frameStart).count());
+        }
         else SDL_Delay(8);
     }
     renderer.waitIdle();
     renderer.reportTimings();
+    if(!cpuFrames.empty()) {std::sort(cpuFrames.begin(),cpuFrames.end());std::cout << "CPU draw-call wall ms: samples " << cpuFrames.size() << ", median " << cpuFrames[cpuFrames.size()/2] << ", p95 " << cpuFrames[std::min(cpuFrames.size()-1,cpuFrames.size()*95/100)] << "\n";}
     std::cout << "Presented " << presented << " frames\n";
     if (limit && presented < limit) throw std::runtime_error("Window closed before frame limit");
 }

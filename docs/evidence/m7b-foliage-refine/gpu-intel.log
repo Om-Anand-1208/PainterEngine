@@ -1,0 +1,155 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 5946 vertices, 9948 indices, 301416 bytes
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 5946 vertices, 9948 indices, 301416 bytes
+image=2 level=0 ordinary=10910 candidate=10910 total=65536 target=0.166473
+image=2 level=1 ordinary=2731 candidate=2731 total=16384 target=0.166473
+image=2 level=2 ordinary=694 candidate=681 total=4096 target=0.166473
+image=2 level=3 ordinary=173 candidate=171 total=1024 target=0.166473
+image=2 level=4 ordinary=48 candidate=43 total=256 target=0.166473
+image=2 level=5 ordinary=11 candidate=11 total=64 target=0.166473
+image=2 level=6 ordinary=2 candidate=3 total=16 target=0.166473
+image=2 level=7 ordinary=0 candidate=1 total=4 target=0.166473
+image=2 level=8 ordinary=0 candidate=0 total=1 target=0.166473
+image=3 level=0 ordinary=10267 candidate=10267 total=65536 target=0.156662
+image=3 level=1 ordinary=2571 candidate=2564 total=16384 target=0.156662
+image=3 level=2 ordinary=642 candidate=642 total=4096 target=0.156662
+image=3 level=3 ordinary=164 candidate=160 total=1024 target=0.156662
+image=3 level=4 ordinary=42 candidate=40 total=256 target=0.156662
+image=3 level=5 ordinary=11 candidate=10 total=64 target=0.156662
+image=3 level=6 ordinary=2 candidate=3 total=16 target=0.156662
+image=3 level=7 ordinary=0 candidate=1 total=4 target=0.156662
+image=3 level=8 ordinary=0 candidate=0 total=1 target=0.156662
+image=4 level=0 ordinary=10521 candidate=10521 total=65536 target=0.160538
+image=4 level=1 ordinary=2636 candidate=2631 total=16384 target=0.160538
+image=4 level=2 ordinary=674 candidate=658 total=4096 target=0.160538
+image=4 level=3 ordinary=170 candidate=164 total=1024 target=0.160538
+image=4 level=4 ordinary=44 candidate=41 total=256 target=0.160538
+image=4 level=5 ordinary=12 candidate=10 total=64 target=0.160538
+image=4 level=6 ordinary=2 candidate=3 total=16 target=0.160538
+image=4 level=7 ordinary=0 candidate=1 total=4 target=0.160538
+image=4 level=8 ordinary=0 candidate=0 total=1 target=0.160538
+image=5 level=0 ordinary=9795 candidate=9795 total=65536 target=0.14946
+image=5 level=1 ordinary=2456 candidate=2456 total=16384 target=0.14946
+image=5 level=2 ordinary=613 candidate=613 total=4096 target=0.14946
+image=5 level=3 ordinary=152 candidate=153 total=1024 target=0.14946
+image=5 level=4 ordinary=40 candidate=38 total=256 target=0.14946
+image=5 level=5 ordinary=10 candidate=10 total=64 target=0.14946
+image=5 level=6 ordinary=1 candidate=2 total=16 target=0.14946
+image=5 level=7 ordinary=0 candidate=1 total=4 target=0.14946
+image=5 level=8 ordinary=0 candidate=0 total=1 target=0.14946
+Coverage mips: image 2 uses ordinary mips (shared policy or dimensions)
+Coverage mips: image 3 uses ordinary mips (shared policy or dimensions)
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 8
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 5946 vertices, 9948 indices, 301416 bytes
+Shared opaque/mask and incompatible cutoff/factor images fall back to ordinary bytes; other images retained candidate policy
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Geometry: 2 meshes, 8 vertices, 12 indices, 400 bytes
+sprite projected policy=ordinary shadow=512 color=48/256 far=2/256 shadow-depth=12/64
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Geometry: 2 meshes, 8 vertices, 12 indices, 400 bytes
+sprite projected policy=coverage shadow=512 color=43/256 far=3/256 shadow-depth=12/64
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Geometry: 2 meshes, 8 vertices, 12 indices, 400 bytes
+sprite projected policy=ordinary shadow=1024 color=48/256 far=2/256 shadow-depth=13/64
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Geometry: 2 meshes, 8 vertices, 12 indices, 400 bytes
+sprite projected policy=coverage shadow=1024 color=43/256 far=3/256 shadow-depth=13/64
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 0 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 1 image uploads, 0 descriptor allocations, 0 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 2 image uploads, 0 descriptor allocations, 0 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 2 image uploads, 0 descriptor allocations, 0 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 2 image uploads, 1 descriptor allocations, 1 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture lifetime totals: 2 image uploads, 1 descriptor allocations, 1 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Coverage mips: image 1, logical bytes 349524
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+coverage upload injected failures cleaned: 24
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
