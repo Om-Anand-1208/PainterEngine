@@ -1,5 +1,7 @@
 # Painter Engine
 
+Android is now the primary product target; the Linux desktop remains a supported development and regression platform. The first Android Vulkan build is experimental and uses the same renderer as Linux. See [M8 mobile report](docs/M8_MOBILE_REPORT.md) for the tested device, measurements and outstanding lifecycle and visual checks.
+
 Painter Engine renders an original 3D scene with a ground plane, cubes and a sphere in a resizable SDL3 window. It uses indexed geometry, a depth buffer and a free-flight camera. The Linux builds have run on Intel Iris Xe hardware and the Mesa llvmpipe software driver. [Test results and captured frame](docs/STATUS.md)
 
 ## Build and run on Linux
@@ -176,3 +178,16 @@ python3 tools/assets/generate_m8a_terrain.py --courtyard assets/demo/m7b-foliage
 ```
 
 `--environment off|daylight` defaults to off; daylight requires lit or shadow lighting. `--fog-density` accepts a finite number from 0 to 1 for daylight; zero retains the sky without fog. `--shadow-fit full|local` defaults to full. The experimental local fit requires shadow mode and the M8A `valley-courtyard.glb`: it fits the static courtyard items while still drawing the terrain in the shadow pass. It may clip outlying casters and receivers and is not suitable for dynamic scene edits. `--courtyard-view overview` offers a diagnostic aerial view. Interactive keyboard and mouse controls remain available when running without `--frames`. See [M8A_REPORT.md](docs/M8A_REPORT.md) for evidence, exact limitations and acceptance status.
+
+## Experimental Android build
+
+The arm64 Android package uses the installed SDK/NDK, host shader compiler and original SDL3 Android Java sources. Provision approved SDL 3.4.22 and libpng 1.6.59 sources in `build/android-deps/`, alongside the system GLM headers, then run:
+
+```sh
+export ANDROID_HOME=/path/to/Android/Sdk
+export JAVA_HOME=/path/to/jdk
+bash scripts/configure-android.sh
+bash scripts/package-android.sh
+```
+
+The local debug-signed APK is `build/android-package/PainterEngine-mobile-debug.apk`; the native library uses Release settings. The package script uses installed `aapt2`, `d8`, `zipalign` and `apksigner` without downloading dependencies, and creates a local debug key under the ignored build directory. SDL and libpng source URLs and checksums are recorded in the report. Install only on an authorized device. Android uses a left-side movement stick and right-side look gestures. A test launch can select `painter_scene` (`arch`, `tree`, `temple`, `valley`), `painter_lighting` (`lit`, `shadow`), `painter_shadow_size` (`512`, `1024`), `painter_art` (`standard`, `hybrid`, `painterly`) and `painter_atmosphere` (`off`, `daylight`) as string intent extras. `painter_run=short` renders 360 frames for bounded tests. Android surface loss currently exits with an explicit restart message; it is not automatic recovery.

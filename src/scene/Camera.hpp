@@ -7,6 +7,7 @@ struct CameraInput {
     // Right, world up, forward.
     glm::vec3 movement{};
     bool fast{};
+    bool analog{};
 };
 
 class Camera {

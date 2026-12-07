@@ -1,0 +1,1 @@
+Timed out waiting for complete bounded run: {'scene': 'arch', 'lighting': 'lit', 'shadow': '512', 'atmosphere': 'off', 'art': 'standard', 'repeat': 1}

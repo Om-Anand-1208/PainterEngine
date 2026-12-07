@@ -32,7 +32,7 @@ target_include_directories(painter_core PUBLIC src)
 target_compile_definitions(painter_core PRIVATE $<$<CONFIG:Debug>:PAINTER_VALIDATION>)
 target_link_libraries(painter_core PUBLIC glm::glm SDL3::SDL3 Vulkan::Vulkan PNG::PNG ZLIB::ZLIB)
 
-add_executable(painter_engine src/main.cpp)
+include(cmake/AndroidTarget.cmake)
 target_link_libraries(painter_engine PRIVATE painter_core)
 set_target_properties(painter_engine PROPERTIES CXX_EXTENSIONS OFF)
 
@@ -53,6 +53,9 @@ add_dependencies(painter_engine painter_shaders)
 
 include(CTest)
 if(BUILD_TESTING)
+    add_executable(mobile_cpu tests/mobile_cpu.cpp)
+    target_link_libraries(mobile_cpu PRIVATE painter_core)
+    add_test(NAME mobile_cpu COMMAND mobile_cpu)
     add_executable(m8a_motion_gpu tests/m8a_motion_gpu.cpp)
     target_link_libraries(m8a_motion_gpu PRIVATE painter_core)
     target_compile_definitions(m8a_motion_gpu PRIVATE PAINTER_UV_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m4/arch_uv_test.glb")

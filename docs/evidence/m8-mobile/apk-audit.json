@@ -1,0 +1,37 @@
+{
+  "missing": [],
+  "native": [
+    {
+      "path": "lib/arm64-v8a/libSDL3.so",
+      "machine": 183,
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "pass": true
+    },
+    {
+      "path": "lib/arm64-v8a/libc++_shared.so",
+      "machine": 183,
+      "load_alignments": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "pass": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "machine": 183,
+      "load_alignments": [
+        16384,
+        16384,
+        16384
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,84 @@
+"""Bounded active valley traversal; records allowlisted summaries and thermal samples.
+
+Stops on severe Android thermal status, battery >=43 C, loss of foreground,
+or device errors. It backgrounds the app normally; it never force-stops it.
+"""
+import argparse, io, json, re, subprocess, time
+from pathlib import Path
+from PIL import Image
+
+p=argparse.ArgumentParser()
+p.add_argument('--adb',default='adb');p.add_argument('--output',required=True,type=Path)
+p.add_argument('--seconds',type=int,default=900)
+a=p.parse_args()
+if not 10<=a.seconds<=900:raise SystemExit('seconds must be in [10,900]')
+a.output.mkdir(parents=True,exist_ok=True)
+def adb(*command,binary=False):
+    p=subprocess.run([a.adb,*command],capture_output=True,timeout=30,check=True)
+    return p.stdout if binary else p.stdout.decode(errors='replace')
+def status():
+    battery=adb('shell','dumpsys','battery'); thermal=adb('shell','dumpsys','thermalservice')
+    temp=re.search(r'^\s*temperature:\s*(\d+)',battery,re.M); severity=re.search(r'Thermal Status:\s*(\d+)',thermal)
+    if not temp or not severity:raise RuntimeError('Missing thermal readings')
+    t=int(temp.group(1))/10; s=int(severity.group(1))
+    if s>=3 or t>=43:raise RuntimeError(f'Thermal safety stop: status={s}, battery={t} C')
+    return {'battery_c':t,'thermal_status':s}
+def foreground():
+    return any('org.painterengine.mobile/' in line and ('mResumedActivity' in line or 'topResumedActivity' in line or 'ResumedActivity' in line) for line in adb('shell','dumpsys','activity','activities').splitlines())
+def screenshot(name):
+    if not foreground():return False
+    image=Image.open(io.BytesIO(adb('exec-out','screencap','-p',binary=True))).convert('RGB')
+    if image.size!=(1600,720):return False
+    image.crop((0,75,1600,675)).save(a.output/name)
+    return True
+def loglines():return adb('logcat','-d','-v','epoch','-s','PainterEngine:I','*:S').splitlines()
+samples=[]; windows=[]; seen=set()
+result={'requested_seconds':a.seconds,'samples':samples,'windows':windows,'completed':False};start=None
+try:
+    status(); old=[line for line in loglines() if 'PAINTER_BOOT ' in line];before=old[-1] if old else None
+    adb('shell','am','start','-n','org.painterengine.mobile/.PainterActivity','--es','painter_scene','valley','--es','painter_lighting','shadow','--es','painter_shadow_size','512','--es','painter_atmosphere','daylight','--es','painter_art','standard','--es','painter_run','interactive')
+    deadline=time.monotonic()+45
+    while time.monotonic()<deadline:
+        lines=loglines(); boots=[i for i,x in enumerate(lines) if 'PAINTER_BOOT ' in x]
+        if boots and any('PAINTER_SURFACE ' in x for x in lines[boots[-1]:]) and (lines[boots[-1]]!=before or ('scene=valley' in lines[boots[-1]] and 'run=interactive' in lines[boots[-1]] and foreground())):break
+        time.sleep(.5)
+    else:raise RuntimeError('Valley app did not start')
+    if 'scene=valley' not in lines[boots[-1]]:raise RuntimeError('Unexpected app preset')
+    # Exclude any summaries accumulated before this soak when reusing an interactive app.
+    existing=lines[boots[-1]:]
+    seen.update(x for x in existing if 'PAINTER_SUMMARY ' in x)
+    boot_epoch=float(lines[boots[-1]].split()[0])
+    start=time.monotonic(); next_sample=0; next_swipe=0; swipe_index=0; first=False
+    while time.monotonic()-start<a.seconds:
+        elapsed=time.monotonic()-start
+        if not foreground():raise RuntimeError('PainterEngine lost foreground')
+        if not first and elapsed>=2:first=screenshot('first.png')
+        if elapsed>=next_sample:
+            sample={'elapsed_s':round(elapsed,2),**status()}
+            mem=adb('shell','dumpsys','meminfo','org.painterengine.mobile');m=re.search(r'TOTAL PSS:\s*([\d,]+)',mem)
+            sample['pss_kib']=int(m.group(1).replace(',','')) if m else None
+            for line in loglines():
+                if 'PAINTER_SUMMARY ' not in line or line in seen:continue
+                if float(line.split()[0])<boot_epoch:continue
+                f=dict(x.split('=',1) for x in line.split('PAINTER_SUMMARY ',1)[1].split() if '=' in x)
+                if f.get('kind') in ('wall','gpu'):
+                    windows.append({'elapsed_s':round(elapsed,2),'kind':f['kind'],'n':int(f['n']),**{k:float(f[k]) for k in ('median','p95','p99','max','miss','mean')}})
+                    seen.add(line)
+            samples.append(sample)
+            (a.output/'soak.json').write_text(json.dumps(result,indent=2)+'\n')
+            print('soak',round(elapsed),'seconds; battery',sample['battery_c'],'C; thermal',sample['thermal_status'],flush=True)
+            next_sample=elapsed+15
+        if elapsed>=next_swipe:
+            # Small alternating forward/backward walks keep this bounded near the arch.
+            y2='300' if swipe_index%2==0 else '500'
+            adb('shell','input','swipe','350','400','350',y2,'700')
+            swipe_index+=1;next_swipe=elapsed+5
+        time.sleep(.4)
+    screenshot('last.png'); result['completed']=True;result['elapsed_s']=round(time.monotonic()-start,2)
+except Exception as error:
+    result['failure']=str(error); print('SOAK STOPPED:',error,flush=True)
+finally:
+    try:adb('shell','input','keyevent','KEYCODE_HOME')
+    except Exception:pass
+    (a.output/'soak.json').write_text(json.dumps(result,indent=2)+'\n')
+if not result['completed']:raise SystemExit(1)

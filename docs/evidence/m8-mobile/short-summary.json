@@ -1,0 +1,614 @@
+[
+  {
+    "scene": "arch",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6343,
+      "p95_window_range_ms": [
+        17.7662,
+        17.9212
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 1.2102,
+      "p95_window_range_ms": [
+        1.6756,
+        1.789
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      92626,
+      104774
+    ]
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6552,
+      "p95_window_range_ms": [
+        17.7329,
+        18.1752
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 2.128,
+      "p95_window_range_ms": [
+        2.6079,
+        2.6437
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      89733,
+      114609
+    ]
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6406,
+      "p95_window_range_ms": [
+        18.1209,
+        18.3378
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 6.1577,
+      "p95_window_range_ms": [
+        6.5507,
+        6.6436
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      80352,
+      109413
+    ]
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6384,
+      "p95_window_range_ms": [
+        17.9185,
+        18.1824
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 1.7153,
+      "p95_window_range_ms": [
+        2.1175,
+        2.2021
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      82586,
+      105317
+    ]
+  },
+  {
+    "scene": "temple",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6583,
+      "p95_window_range_ms": [
+        17.6322,
+        18.0052
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 2.3766,
+      "p95_window_range_ms": [
+        2.8896,
+        2.9804
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      90408,
+      105876
+    ]
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6603,
+      "p95_window_range_ms": [
+        18.0592,
+        18.2225
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 3.9289,
+      "p95_window_range_ms": [
+        4.4001,
+        4.5433
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      88820,
+      116134
+    ]
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6497,
+      "p95_window_range_ms": [
+        17.4559,
+        17.7612
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 8.4537,
+      "p95_window_range_ms": [
+        8.9352,
+        9.1809
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      80014,
+      89294
+    ]
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6619,
+      "p95_window_range_ms": [
+        17.9978,
+        18.1325
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 3.6686,
+      "p95_window_range_ms": [
+        4.1167,
+        4.2252
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      80777,
+      108414
+    ]
+  },
+  {
+    "scene": "tree",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.648,
+      "p95_window_range_ms": [
+        17.8923,
+        18.0314
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 3.3555,
+      "p95_window_range_ms": [
+        3.7813,
+        3.8975
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      96061,
+      111855
+    ]
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6513,
+      "p95_window_range_ms": [
+        18.2606,
+        18.6838
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 6.7301,
+      "p95_window_range_ms": [
+        7.2483,
+        7.3295
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      68451,
+      122419
+    ]
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6421,
+      "p95_window_range_ms": [
+        17.3456,
+        17.5567
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 10.0902,
+      "p95_window_range_ms": [
+        10.5972,
+        10.7487
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      86714,
+      117727
+    ]
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.716,
+      "p95_window_range_ms": [
+        18.4489,
+        18.6042
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 5.1738,
+      "p95_window_range_ms": [
+        5.7009,
+        5.7952
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      87940,
+      102307
+    ]
+  },
+  {
+    "scene": "valley",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6636,
+      "p95_window_range_ms": [
+        17.5154,
+        17.7022
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 14.8491,
+      "p95_window_range_ms": [
+        15.0588,
+        15.1073
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      92932,
+      124030
+    ]
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6689,
+      "p95_window_range_ms": [
+        17.7037,
+        17.8044
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 14.8887,
+      "p95_window_range_ms": [
+        15.2378,
+        15.2997
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      104487,
+      129392
+    ]
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "hybrid",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.613,
+      "p95_window_range_ms": [
+        17.5788,
+        17.7686
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 16.0702,
+      "p95_window_range_ms": [
+        17.1984,
+        17.3775
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      97457,
+      102626
+    ]
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "painterly",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 39.0052,
+      "p95_window_range_ms": [
+        39.6358,
+        39.751
+      ],
+      "miss_fraction_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 38.9414,
+      "p95_window_range_ms": [
+        39.1917,
+        39.4261
+      ],
+      "miss_fraction_range": [
+        1.0,
+        1.0
+      ]
+    },
+    "pss_kib_range": [
+      98657,
+      102074
+    ]
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6668,
+      "p95_window_range_ms": [
+        17.6956,
+        17.9076
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 14.9778,
+      "p95_window_range_ms": [
+        15.3449,
+        15.38
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      51588,
+      103132
+    ]
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "runs": 3,
+    "wall": {
+      "median_of_medians_ms": 16.6823,
+      "p95_window_range_ms": [
+        17.4492,
+        17.5593
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "gpu": {
+      "median_of_medians_ms": 14.8472,
+      "p95_window_range_ms": [
+        15.128,
+        15.1962
+      ],
+      "miss_fraction_range": [
+        0.0,
+        0.0
+      ]
+    },
+    "pss_kib_range": [
+      76536,
+      106207
+    ]
+  }
+]

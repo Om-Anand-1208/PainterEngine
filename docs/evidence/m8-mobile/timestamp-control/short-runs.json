@@ -1,0 +1,62 @@
+[
+  {
+    "scene": "arch",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 101186,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6617,
+        "p95": 17.8659,
+        "p99": 18.3997,
+        "max": 19.2542,
+        "miss": 0.0,
+        "mean": 16.6457
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 1.1929,
+        "p95": 1.5391,
+        "p99": 1.9317,
+        "max": 3.1572,
+        "miss": 0.0,
+        "mean": 1.2422
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7995,
+        "p95": 18.2647,
+        "p99": 18.5564,
+        "max": 18.5564,
+        "miss": 0.0,
+        "mean": 16.6905
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 1.4675,
+        "p95": 1.8876,
+        "p99": 1.9372,
+        "max": 1.9372,
+        "miss": 0.0,
+        "mean": 1.5064
+      }
+    ],
+    "screenshot_captured": true
+  }
+]

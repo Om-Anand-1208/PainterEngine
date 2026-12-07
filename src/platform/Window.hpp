@@ -6,6 +6,11 @@
 #include <vector>
 #include <array>
 #include "scene/Camera.hpp"
+#ifdef __ANDROID__
+#include "platform/mobile/mobile_input.hpp"
+#include <atomic>
+#include <optional>
+#endif
 
 class Window {
 public:
@@ -25,4 +30,10 @@ private:
     SDL_Window* window_{};
     bool interactive_;
     std::array<bool, SDL_SCANCODE_COUNT> held_{};
+#ifdef __ANDROID__
+    static bool SDLCALL watchLifecycle(void* userdata, SDL_Event* event);
+    std::atomic_bool appSuspended_{false};
+    painter::mobile::Touch touch_;
+    std::optional<SDL_TouchID> touchDevice_;
+#endif
 };

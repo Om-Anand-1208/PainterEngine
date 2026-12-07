@@ -7,6 +7,10 @@
 #include <vector>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/gtc/matrix_inverse.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#ifdef __ANDROID__
+#include "platform/mobile/android_log.hpp"
+#endif
 
 void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems) {
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
@@ -112,7 +116,15 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     }
 
     const auto extent = swapchain_->extent();
-    auto uniform = makeFrameUniform(Camera::projection(static_cast<float>(extent.width) / extent.height) * camera.view(), light_);
+    float aspect=static_cast<float>(extent.width) / extent.height;
+#ifdef __ANDROID__
+    auto transform=swapchain_->transform();
+    float angle=transform==VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ? 90.f : transform==VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR ? 180.f : transform==VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR ? 270.f : 0.f;
+    auto preRotation=glm::rotate(glm::mat4(1),glm::radians(angle),glm::vec3(0,0,1));
+    auto uniform = makeFrameUniform(preRotation * Camera::projection(aspect) * camera.view(), light_);
+#else
+    auto uniform = makeFrameUniform(Camera::projection(aspect) * camera.view(), light_);
+#endif
     uniform.lightViewProjection = lightViewProjection;
     if (environment_.enabled) {
         const auto inverse = glm::inverse(uniform.viewProjection);
@@ -133,6 +145,9 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
         recreate_ = true;
         return false;
     }
+#ifdef __ANDROID__
+    if (acquired == VK_ERROR_SURFACE_LOST_KHR) throw std::runtime_error("Android Vulkan surface lost during acquire; restart the application");
+#endif
     if (acquired != VK_SUBOPTIMAL_KHR) check(acquired, "acquire swapchain image");
 
     check(vkResetCommandBuffer(frame.cmd, 0), "reset command buffer");
@@ -149,6 +164,11 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     auto finished = swapchain_->renderFinished(image);
     VkPipelineStageFlags waitStage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT
         | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
+#ifdef __ANDROID__
+    // In timestamp mode, wait for acquisition before the first timestamp.
+    // Otherwise the elapsed span can include presentation-image wait time.
+    if (queryPool_) waitStage = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
+#endif
     VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
     submit.waitSemaphoreCount = 1;
     submit.pWaitSemaphores = &frame.acquired;
@@ -162,6 +182,9 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     check(vkQueueSubmit(device_.graphics, 1, &submit, frame.submitted), "submit scene");
     if (queryPool_) frame.timestampPending=true;
     auto presented = swapchain_->present(image);
+#ifdef __ANDROID__
+    if (presented == VK_ERROR_SURFACE_LOST_KHR) throw std::runtime_error("Android Vulkan surface lost during present; restart the application");
+#endif
     if (presented != VK_SUBOPTIMAL_KHR && presented != VK_ERROR_OUT_OF_DATE_KHR)
         check(presented, "present image");
     recreate_ = acquired == VK_SUBOPTIMAL_KHR || presented != VK_SUCCESS;
@@ -177,11 +200,20 @@ void Renderer::collectTiming(size_t slot) {
     uint64_t mask=timestampBits_>=64 ? UINT64_MAX : ((uint64_t(1)<<timestampBits_)-1);
     auto ticks=(values[1]-values[0])&mask;
     if (timingCount_++ >= 30 && timings_.size()<timings_.capacity()) timings_.push_back(double(ticks)*timestampPeriod_/1e6);
+#ifdef __ANDROID__
+    if (timings_.size() >= 300) {
+        painter::mobile::logFrameSummary("gpu",painter::mobile::summarize(timings_,1000.0/30.0));
+        timings_.clear();
+    }
+#endif
     frame.timestampPending=false;
 }
 void Renderer::reportTimings() {
     if (!queryPool_) return;
     for(size_t i=0;i<frames_.size();++i) collectTiming(i);
+#ifdef __ANDROID__
+    if (!timings_.empty()) painter::mobile::logFrameSummary("gpu",painter::mobile::summarize(timings_,1000.0/30.0));
+#endif
     if (timings_.empty()) { std::cout << "GPU timing: insufficient samples after 30-frame warmup\n"; return; }
     std::sort(timings_.begin(),timings_.end());
     std::cout << "GPU timing: warmup 30, samples " << timings_.size() << ", median ms " << timings_[timings_.size()/2]

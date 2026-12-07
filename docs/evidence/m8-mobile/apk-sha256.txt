@@ -1,0 +1,1 @@
+d979ddbc9c006a2e2bb254a81922e829dabdddc357f774f0ae6ba428c28d0e49  build/android-package/PainterEngine-mobile-debug.apk

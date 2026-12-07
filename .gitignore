@@ -1,6 +1,8 @@
 build/
 references/
 *.spv
+/android/.gradle/
+/android/local.properties
 
 # Python bytecode caches
 __pycache__/

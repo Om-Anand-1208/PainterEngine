@@ -35,6 +35,7 @@ void Camera::update(const CameraInput& input, float seconds) {
     float length = glm::length(motion);
     if (length > 0.00001f) {
         float distance = (input.fast ? 12.0f : 4.0f) * std::clamp(seconds, 0.0f, 0.05f);
+        if (input.analog) distance *= std::min(length, 1.0f);
         position_ += motion * (distance / length);
     }
 }

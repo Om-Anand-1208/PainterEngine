@@ -1,0 +1,10 @@
+{
+  "still_changed_pixels": 0,
+  "moved_changed_pixels": 837165,
+  "touch_injection_pass": true,
+  "no_new_wall_summaries_while_home": true,
+  "same_process_after_home": false,
+  "same_native_boot_after_home": false,
+  "foreground_after_resume": true,
+  "new_wall_summary_after_resume": true
+}

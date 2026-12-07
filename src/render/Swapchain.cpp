@@ -2,6 +2,9 @@
 
 #include <algorithm>
 #include <iostream>
+#ifdef __ANDROID__
+#include <android/log.h>
+#endif
 
 namespace {
 VkSurfaceFormatKHR chooseFormat(const std::vector<VkSurfaceFormatKHR>& formats) {
@@ -30,6 +33,10 @@ VkCompositeAlphaFlagBitsKHR chooseAlpha(VkCompositeAlphaFlagsKHR supported) {
 bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment) {
     VkSurfaceCapabilitiesKHR caps;
     check(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device_.physical, device_.surface, &caps), "query surface capabilities");
+    transform_ = caps.currentTransform;
+#ifdef __ANDROID__
+    if (transform_ != VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR && transform_ != VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR && transform_ != VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR && transform_ != VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR) throw std::runtime_error("Unsupported Android surface transform");
+#endif
     extent_ = caps.currentExtent;
     if (extent_.width == UINT32_MAX) {
         extent_.width = std::clamp(pixels.width, caps.minImageExtent.width, caps.maxImageExtent.width);
@@ -40,6 +47,9 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
         return vkGetPhysicalDeviceSurfaceFormatsKHR(device_.physical, device_.surface, n, out);
     });
     auto format = chooseFormat(formats);
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SURFACE width=%u height=%u transform=%u format=%u colorspace=%u usages=%u",extent_.width,extent_.height,unsigned(transform_),unsigned(format.format),unsigned(format.colorSpace),unsigned(caps.supportedUsageFlags));
+#endif
     VkSwapchainCreateInfoKHR info{VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR};
     info.surface = device_.surface;
     info.minImageCount = caps.minImageCount + 1;

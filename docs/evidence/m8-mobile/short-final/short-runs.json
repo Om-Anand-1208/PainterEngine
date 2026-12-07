@@ -1,0 +1,3242 @@
+[
+  {
+    "scene": "arch",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 104774,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6727,
+        "p95": 17.9212,
+        "p99": 18.5068,
+        "max": 19.7615,
+        "miss": 0.0,
+        "mean": 16.6519
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 1.261,
+        "p95": 1.789,
+        "p99": 2.3838,
+        "max": 2.7007,
+        "miss": 0.0,
+        "mean": 1.3372
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5935,
+        "p95": 17.7079,
+        "p99": 17.9141,
+        "max": 17.9141,
+        "miss": 0.0,
+        "mean": 16.5779
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 1.374,
+        "p95": 2.6122,
+        "p99": 2.6593,
+        "max": 2.6593,
+        "miss": 0.0,
+        "mean": 1.4709
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 105317,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6457,
+        "p95": 18.1824,
+        "p99": 18.8052,
+        "max": 19.3593,
+        "miss": 0.0,
+        "mean": 16.6505
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 1.7468,
+        "p95": 2.199,
+        "p99": 2.5088,
+        "max": 3.768,
+        "miss": 0.0,
+        "mean": 1.8008
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6267,
+        "p95": 17.1392,
+        "p99": 17.3351,
+        "max": 17.3351,
+        "miss": 0.0,
+        "mean": 16.616
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 1.7273,
+        "p95": 1.9988,
+        "p99": 2.1121,
+        "max": 2.1121,
+        "miss": 0.0,
+        "mean": 1.7533
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 114609,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6423,
+        "p95": 18.1752,
+        "p99": 18.5552,
+        "max": 22.8575,
+        "miss": 0.0,
+        "mean": 16.6492
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 2.1703,
+        "p95": 2.6437,
+        "p99": 2.925,
+        "max": 4.5388,
+        "miss": 0.0,
+        "mean": 2.2381
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5923,
+        "p95": 17.4148,
+        "p99": 18.0742,
+        "max": 18.0742,
+        "miss": 0.0,
+        "mean": 16.5923
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 2.1112,
+        "p95": 2.5791,
+        "p99": 3.2776,
+        "max": 3.2776,
+        "miss": 0.0,
+        "mean": 2.1947
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 109413,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6285,
+        "p95": 18.1209,
+        "p99": 19.4397,
+        "max": 21.7502,
+        "miss": 0.0,
+        "mean": 16.6459
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 6.2137,
+        "p95": 6.6436,
+        "p99": 6.8335,
+        "max": 7.1105,
+        "miss": 0.0,
+        "mean": 6.1566
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.1782,
+        "p95": 18.4935,
+        "p99": 20.2043,
+        "max": 20.2043,
+        "miss": 0.0,
+        "mean": 16.6336
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 6.1486,
+        "p95": 6.5164,
+        "p99": 6.5757,
+        "max": 6.5757,
+        "miss": 0.0,
+        "mean": 6.1563
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "tree",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 111855,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6436,
+        "p95": 18.0314,
+        "p99": 19.1985,
+        "max": 23.0055,
+        "miss": 0.0,
+        "mean": 16.6522
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.3742,
+        "p95": 3.8975,
+        "p99": 4.2268,
+        "max": 4.6027,
+        "miss": 0.0,
+        "mean": 3.4088
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7022,
+        "p95": 17.9358,
+        "p99": 18.1082,
+        "max": 18.1082,
+        "miss": 0.0,
+        "mean": 16.59
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 3.3768,
+        "p95": 3.7253,
+        "p99": 5.3643,
+        "max": 5.3643,
+        "miss": 0.0,
+        "mean": 3.4834
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 98145,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6838,
+        "p95": 18.6042,
+        "p99": 19.8409,
+        "max": 21.3173,
+        "miss": 0.0,
+        "mean": 16.6515
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 5.2447,
+        "p95": 5.7952,
+        "p99": 6.0277,
+        "max": 11.1722,
+        "miss": 0.0,
+        "mean": 5.2435
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7403,
+        "p95": 17.8372,
+        "p99": 17.8858,
+        "max": 17.8858,
+        "miss": 0.0,
+        "mean": 16.5801
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 5.2038,
+        "p95": 6.1652,
+        "p99": 6.2665,
+        "max": 6.2665,
+        "miss": 0.0,
+        "mean": 5.3093
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 122419,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6429,
+        "p95": 18.2606,
+        "p99": 20.1775,
+        "max": 20.2726,
+        "miss": 0.0,
+        "mean": 16.6474
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 6.7717,
+        "p95": 7.3295,
+        "p99": 7.8932,
+        "max": 10.9622,
+        "miss": 0.0,
+        "mean": 6.7665
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5565,
+        "p95": 18.344,
+        "p99": 19.0236,
+        "max": 19.0236,
+        "miss": 0.0,
+        "mean": 16.6275
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 6.6812,
+        "p95": 6.8893,
+        "p99": 6.9969,
+        "max": 6.9969,
+        "miss": 0.0,
+        "mean": 6.6898
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 117727,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6782,
+        "p95": 17.3456,
+        "p99": 18.388,
+        "max": 20.593,
+        "miss": 0.0,
+        "mean": 16.6544
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 10.1494,
+        "p95": 10.7487,
+        "p99": 11.0962,
+        "max": 11.7572,
+        "miss": 0.0,
+        "mean": 10.1237
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6316,
+        "p95": 17.1348,
+        "p99": 17.1732,
+        "max": 17.1732,
+        "miss": 0.0,
+        "mean": 16.6191
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 10.0895,
+        "p95": 10.253,
+        "p99": 10.2551,
+        "max": 10.2551,
+        "miss": 0.0,
+        "mean": 10.0818
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "temple",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 105876,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6583,
+        "p95": 18.0052,
+        "p99": 18.6912,
+        "max": 22.0572,
+        "miss": 0.0,
+        "mean": 16.6533
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 2.3997,
+        "p95": 2.9169,
+        "p99": 3.216,
+        "max": 3.7087,
+        "miss": 0.0,
+        "mean": 2.4412
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5403,
+        "p95": 17.6582,
+        "p99": 17.7403,
+        "max": 17.7403,
+        "miss": 0.0,
+        "mean": 16.5806
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 2.5188,
+        "p95": 3.2305,
+        "p99": 3.4447,
+        "max": 3.4447,
+        "miss": 0.0,
+        "mean": 2.5971
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 108414,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6412,
+        "p95": 18.1325,
+        "p99": 18.6105,
+        "max": 19.7446,
+        "miss": 0.0,
+        "mean": 16.6531
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.6947,
+        "p95": 4.2252,
+        "p99": 4.6627,
+        "max": 4.9302,
+        "miss": 0.0,
+        "mean": 3.7218
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6489,
+        "p95": 17.1446,
+        "p99": 18.6526,
+        "max": 18.6526,
+        "miss": 0.0,
+        "mean": 16.6023
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 3.6463,
+        "p95": 3.8607,
+        "p99": 3.8898,
+        "max": 3.8898,
+        "miss": 0.0,
+        "mean": 3.662
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 116134,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6809,
+        "p95": 18.2225,
+        "p99": 19.22,
+        "max": 19.8956,
+        "miss": 0.0,
+        "mean": 16.6515
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.9436,
+        "p95": 4.5433,
+        "p99": 4.8554,
+        "max": 5.3818,
+        "miss": 0.0,
+        "mean": 3.992
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6505,
+        "p95": 17.8406,
+        "p99": 18.1637,
+        "max": 18.1637,
+        "miss": 0.0,
+        "mean": 16.6318
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 3.9817,
+        "p95": 4.4831,
+        "p99": 4.5788,
+        "max": 4.5788,
+        "miss": 0.0,
+        "mean": 4.0775
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 89294,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6497,
+        "p95": 17.7612,
+        "p99": 18.5874,
+        "max": 19.7769,
+        "miss": 0.0,
+        "mean": 16.6517
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 8.5643,
+        "p95": 9.1809,
+        "p99": 9.9496,
+        "max": 11.5837,
+        "miss": 0.0,
+        "mean": 8.4848
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6635,
+        "p95": 17.3728,
+        "p99": 17.5079,
+        "max": 17.5079,
+        "miss": 0.0,
+        "mean": 16.6442
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 8.4566,
+        "p95": 8.7508,
+        "p99": 8.8764,
+        "max": 8.8764,
+        "miss": 0.0,
+        "mean": 8.4884
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "valley",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 124030,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6636,
+        "p95": 17.7022,
+        "p99": 18.8545,
+        "max": 21.507,
+        "miss": 0.0,
+        "mean": 16.6567
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.7949,
+        "p95": 15.1065,
+        "p99": 15.6006,
+        "max": 19.4187,
+        "miss": 0.0,
+        "mean": 14.5388
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.8858,
+        "p95": 18.064,
+        "p99": 18.5062,
+        "max": 18.5062,
+        "miss": 0.0,
+        "mean": 16.6335
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.5501,
+        "p95": 15.5818,
+        "p99": 16.0022,
+        "max": 16.0022,
+        "miss": 0.0,
+        "mean": 14.51
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 106207,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6823,
+        "p95": 17.5593,
+        "p99": 18.1742,
+        "max": 19.6892,
+        "miss": 0.0,
+        "mean": 16.6555
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8005,
+        "p95": 15.128,
+        "p99": 15.5181,
+        "max": 16.5622,
+        "miss": 0.0,
+        "mean": 14.7057
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6647,
+        "p95": 17.9312,
+        "p99": 18.1274,
+        "max": 18.1274,
+        "miss": 0.0,
+        "mean": 16.6915
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.7186,
+        "p95": 15.3018,
+        "p99": 15.3742,
+        "max": 15.3742,
+        "miss": 0.0,
+        "mean": 14.6728
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 111415,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6837,
+        "p95": 17.8044,
+        "p99": 18.5767,
+        "max": 19.3378,
+        "miss": 0.0,
+        "mean": 16.6572
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8224,
+        "p95": 15.2378,
+        "p99": 15.4338,
+        "max": 16.5425,
+        "miss": 0.0,
+        "mean": 14.7738
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.9372,
+        "p95": 17.9686,
+        "p99": 18.3215,
+        "max": 18.3215,
+        "miss": 0.0,
+        "mean": 16.6417
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.6247,
+        "p95": 15.4825,
+        "p99": 15.5225,
+        "max": 15.5225,
+        "miss": 0.0,
+        "mean": 14.6128
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 103132,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6668,
+        "p95": 17.8521,
+        "p99": 18.5348,
+        "max": 19.6082,
+        "miss": 0.0,
+        "mean": 16.6484
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.9684,
+        "p95": 15.38,
+        "p99": 15.5243,
+        "max": 16.9136,
+        "miss": 0.0,
+        "mean": 14.8632
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.8764,
+        "p95": 18.5314,
+        "p99": 20.0415,
+        "max": 20.0415,
+        "miss": 0.0,
+        "mean": 16.6552
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.594,
+        "p95": 15.2314,
+        "p99": 16.8951,
+        "max": 16.8951,
+        "miss": 0.0,
+        "mean": 14.642
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "hybrid",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 29.0
+    },
+    "pss_kib": 102626,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.613,
+        "p95": 17.5788,
+        "p99": 19.0281,
+        "max": 22.5676,
+        "miss": 0.0,
+        "mean": 16.6451
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 16.1459,
+        "p95": 17.3775,
+        "p99": 18.2268,
+        "max": 21.5686,
+        "miss": 0.0,
+        "mean": 16.3352
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.8242,
+        "p95": 17.4578,
+        "p99": 17.6993,
+        "max": 17.6993,
+        "miss": 0.0,
+        "mean": 16.6718
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 16.7511,
+        "p95": 17.404,
+        "p99": 17.4831,
+        "max": 17.4831,
+        "miss": 0.0,
+        "mean": 16.6651
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "painterly",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 102074,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 39.0052,
+        "p95": 39.751,
+        "p99": 40.3092,
+        "max": 41.2096,
+        "miss": 1.0,
+        "mean": 39.023
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 38.9454,
+        "p95": 39.4261,
+        "p99": 40.4738,
+        "max": 41.3877,
+        "miss": 1.0,
+        "mean": 38.9942
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 38.8375,
+        "p95": 39.6462,
+        "p99": 39.7228,
+        "max": 39.7228,
+        "miss": 1.0,
+        "mean": 38.9531
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 38.892,
+        "p95": 39.1478,
+        "p99": 39.1615,
+        "max": 39.1615,
+        "miss": 1.0,
+        "mean": 38.9219
+      }
+    ],
+    "screenshot_captured": true
+  },
+  {
+    "scene": "arch",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 103021,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6343,
+        "p95": 17.8738,
+        "p99": 19.0763,
+        "max": 22.1136,
+        "miss": 0.0,
+        "mean": 16.6414
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 1.2009,
+        "p95": 1.6818,
+        "p99": 2.0166,
+        "max": 2.7588,
+        "miss": 0.0,
+        "mean": 1.2804
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7717,
+        "p95": 18.2185,
+        "p99": 18.7123,
+        "max": 18.7123,
+        "miss": 0.0,
+        "mean": 16.7067
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 1.4773,
+        "p95": 2.2363,
+        "p99": 2.3495,
+        "max": 2.3495,
+        "miss": 0.0,
+        "mean": 1.5204
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 82586,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6377,
+        "p95": 17.9255,
+        "p99": 19.1385,
+        "max": 22.0504,
+        "miss": 0.0,
+        "mean": 16.6447
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 1.6961,
+        "p95": 2.1175,
+        "p99": 2.696,
+        "max": 4.0488,
+        "miss": 0.0,
+        "mean": 1.7423
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5954,
+        "p95": 17.6821,
+        "p99": 18.4262,
+        "max": 18.4262,
+        "miss": 0.0,
+        "mean": 16.6079
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 1.809,
+        "p95": 2.2745,
+        "p99": 2.2858,
+        "max": 2.2858,
+        "miss": 0.0,
+        "mean": 1.8522
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 89733,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6552,
+        "p95": 17.7329,
+        "p99": 18.6962,
+        "max": 19.5879,
+        "miss": 0.0,
+        "mean": 16.6443
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 2.128,
+        "p95": 2.6175,
+        "p99": 2.8248,
+        "max": 3.7412,
+        "miss": 0.0,
+        "mean": 2.1756
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5653,
+        "p95": 18.2609,
+        "p99": 19.7505,
+        "max": 19.7505,
+        "miss": 0.0,
+        "mean": 16.6717
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 2.301,
+        "p95": 2.7151,
+        "p99": 3.5252,
+        "max": 3.5252,
+        "miss": 0.0,
+        "mean": 2.3609
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 80352,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6565,
+        "p95": 18.1439,
+        "p99": 19.8963,
+        "max": 20.7324,
+        "miss": 0.0,
+        "mean": 16.6505
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 6.1538,
+        "p95": 6.5507,
+        "p99": 6.6868,
+        "max": 7.6059,
+        "miss": 0.0,
+        "mean": 6.0788
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6523,
+        "p95": 19.5604,
+        "p99": 20.5705,
+        "max": 20.5705,
+        "miss": 0.0,
+        "mean": 16.6679
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 6.4858,
+        "p95": 6.932,
+        "p99": 11.4995,
+        "max": 11.4995,
+        "miss": 0.0,
+        "mean": 6.6434
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 102478,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.648,
+        "p95": 17.8923,
+        "p99": 18.7053,
+        "max": 22.2555,
+        "miss": 0.0,
+        "mean": 16.6437
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.3498,
+        "p95": 3.7905,
+        "p99": 4.0068,
+        "max": 4.3612,
+        "miss": 0.0,
+        "mean": 3.3433
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.8961,
+        "p95": 18.3913,
+        "p99": 18.7202,
+        "max": 18.7202,
+        "miss": 0.0,
+        "mean": 16.6677
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 3.6148,
+        "p95": 4.0526,
+        "p99": 4.2458,
+        "max": 4.2458,
+        "miss": 0.0,
+        "mean": 3.6697
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 102307,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.716,
+        "p95": 18.5193,
+        "p99": 19.1825,
+        "max": 19.6827,
+        "miss": 0.0,
+        "mean": 16.6464
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 5.1733,
+        "p95": 5.7087,
+        "p99": 5.9012,
+        "max": 6.9843,
+        "miss": 0.0,
+        "mean": 5.1683
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.8652,
+        "p95": 18.2634,
+        "p99": 18.5551,
+        "max": 18.5551,
+        "miss": 0.0,
+        "mean": 16.6883
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 5.2932,
+        "p95": 5.8352,
+        "p99": 5.8526,
+        "max": 5.8526,
+        "miss": 0.0,
+        "mean": 5.3879
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 68451,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6513,
+        "p95": 18.6838,
+        "p99": 20.1224,
+        "max": 20.9265,
+        "miss": 0.0,
+        "mean": 16.6463
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 6.7301,
+        "p95": 7.2628,
+        "p99": 8.1345,
+        "max": 11.3815,
+        "miss": 0.0,
+        "mean": 6.7301
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6973,
+        "p95": 17.5517,
+        "p99": 18.28,
+        "max": 18.28,
+        "miss": 0.0,
+        "mean": 16.7081
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 7.1504,
+        "p95": 7.5795,
+        "p99": 9.0176,
+        "max": 9.0176,
+        "miss": 0.0,
+        "mean": 7.2242
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 88740,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6214,
+        "p95": 17.5567,
+        "p99": 18.6921,
+        "max": 19.456,
+        "miss": 0.0,
+        "mean": 16.6516
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 10.0577,
+        "p95": 10.5972,
+        "p99": 11.4185,
+        "max": 13.3901,
+        "miss": 0.0,
+        "mean": 9.9796
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7326,
+        "p95": 18.3563,
+        "p99": 18.4845,
+        "max": 18.4845,
+        "miss": 0.0,
+        "mean": 16.6975
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 10.4926,
+        "p95": 10.7108,
+        "p99": 10.7859,
+        "max": 10.7859,
+        "miss": 0.0,
+        "mean": 10.4615
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 95077,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6614,
+        "p95": 17.8464,
+        "p99": 18.5058,
+        "max": 21.6253,
+        "miss": 0.0,
+        "mean": 16.651
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 2.376,
+        "p95": 2.9804,
+        "p99": 3.3185,
+        "max": 7.1461,
+        "miss": 0.0,
+        "mean": 2.4164
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6951,
+        "p95": 17.7865,
+        "p99": 18.6486,
+        "max": 18.6486,
+        "miss": 0.0,
+        "mean": 16.6574
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 2.6111,
+        "p95": 3.0622,
+        "p99": 3.4268,
+        "max": 3.4268,
+        "miss": 0.0,
+        "mean": 2.631
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 81664,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6883,
+        "p95": 17.9978,
+        "p99": 18.9578,
+        "max": 20.8055,
+        "miss": 0.0,
+        "mean": 16.6489
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.6686,
+        "p95": 4.1704,
+        "p99": 4.437,
+        "max": 9.0325,
+        "miss": 0.0,
+        "mean": 3.6962
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7021,
+        "p95": 18.0341,
+        "p99": 18.5533,
+        "max": 18.5533,
+        "miss": 0.0,
+        "mean": 16.6547
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 3.7641,
+        "p95": 4.3615,
+        "p99": 4.5412,
+        "max": 4.5412,
+        "miss": 0.0,
+        "mean": 3.8324
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 88820,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6603,
+        "p95": 18.1755,
+        "p99": 18.7601,
+        "max": 19.9573,
+        "miss": 0.0,
+        "mean": 16.6445
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.9289,
+        "p95": 4.4001,
+        "p99": 5.0086,
+        "max": 6.505,
+        "miss": 0.0,
+        "mean": 3.9379
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.8338,
+        "p95": 18.8185,
+        "p99": 19.3359,
+        "max": 19.3359,
+        "miss": 0.0,
+        "mean": 16.6651
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 4.2392,
+        "p95": 4.5975,
+        "p99": 5.3652,
+        "max": 5.3652,
+        "miss": 0.0,
+        "mean": 4.2703
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 81338,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6421,
+        "p95": 17.4559,
+        "p99": 18.9312,
+        "max": 21.2938,
+        "miss": 0.0,
+        "mean": 16.6475
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 8.4458,
+        "p95": 8.9353,
+        "p99": 9.0628,
+        "max": 9.333,
+        "miss": 0.0,
+        "mean": 8.3973
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6302,
+        "p95": 17.4645,
+        "p99": 17.6948,
+        "max": 17.6948,
+        "miss": 0.0,
+        "mean": 16.6839
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 8.8066,
+        "p95": 9.3301,
+        "p99": 9.4418,
+        "max": 9.4418,
+        "miss": 0.0,
+        "mean": 8.8269
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 113564,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6697,
+        "p95": 17.5154,
+        "p99": 18.6222,
+        "max": 18.8915,
+        "miss": 0.0,
+        "mean": 16.661
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8585,
+        "p95": 15.1073,
+        "p99": 15.3809,
+        "max": 16.5298,
+        "miss": 0.0,
+        "mean": 14.5972
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7322,
+        "p95": 17.6592,
+        "p99": 18.3748,
+        "max": 18.3748,
+        "miss": 0.0,
+        "mean": 16.6521
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.8127,
+        "p95": 15.1082,
+        "p99": 15.1781,
+        "max": 15.1781,
+        "miss": 0.0,
+        "mean": 14.7116
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 76536,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.682,
+        "p95": 17.4492,
+        "p99": 18.8964,
+        "max": 21.3003,
+        "miss": 0.0,
+        "mean": 16.6448
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8585,
+        "p95": 15.1587,
+        "p99": 15.7864,
+        "max": 16.4871,
+        "miss": 0.0,
+        "mean": 14.7122
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6647,
+        "p95": 17.5375,
+        "p99": 18.8529,
+        "max": 18.8529,
+        "miss": 0.0,
+        "mean": 16.6346
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.7457,
+        "p95": 15.2107,
+        "p99": 15.3059,
+        "max": 15.3059,
+        "miss": 0.0,
+        "mean": 14.743
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 129392,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6689,
+        "p95": 17.7037,
+        "p99": 19.1086,
+        "max": 19.8628,
+        "miss": 0.0,
+        "mean": 16.6433
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.901,
+        "p95": 15.2997,
+        "p99": 15.6324,
+        "max": 15.7059,
+        "miss": 0.0,
+        "mean": 14.6737
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7375,
+        "p95": 17.601,
+        "p99": 17.6733,
+        "max": 17.6733,
+        "miss": 0.0,
+        "mean": 16.6715
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.9252,
+        "p95": 15.6132,
+        "p99": 15.6862,
+        "max": 15.6862,
+        "miss": 0.0,
+        "mean": 14.8163
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 60803,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6648,
+        "p95": 17.6956,
+        "p99": 18.3078,
+        "max": 18.8188,
+        "miss": 0.0,
+        "mean": 16.648
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 15.0197,
+        "p95": 15.3603,
+        "p99": 15.5483,
+        "max": 16.2276,
+        "miss": 0.0,
+        "mean": 14.8073
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.712,
+        "p95": 17.5887,
+        "p99": 18.0815,
+        "max": 18.0815,
+        "miss": 0.0,
+        "mean": 16.656
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.768,
+        "p95": 15.3745,
+        "p99": 15.4068,
+        "max": 15.4068,
+        "miss": 0.0,
+        "mean": 14.8334
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "hybrid",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "pss_kib": 97457,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6594,
+        "p95": 17.6801,
+        "p99": 18.4215,
+        "max": 18.9508,
+        "miss": 0.0,
+        "mean": 16.6476
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 16.07,
+        "p95": 17.2126,
+        "p99": 17.8929,
+        "max": 18.4958,
+        "miss": 0.0,
+        "mean": 16.1978
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6808,
+        "p95": 17.9404,
+        "p99": 18.2413,
+        "max": 18.2413,
+        "miss": 0.0,
+        "mean": 16.6827
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 16.8347,
+        "p95": 17.8065,
+        "p99": 17.8544,
+        "max": 17.8544,
+        "miss": 0.0,
+        "mean": 16.6575
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "painterly",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 30.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 99584,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 39.0075,
+        "p95": 39.6646,
+        "p99": 40.3338,
+        "max": 42.0332,
+        "miss": 1.0,
+        "mean": 39.014
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 38.9414,
+        "p95": 39.3156,
+        "p99": 40.1065,
+        "max": 40.8719,
+        "miss": 1.0,
+        "mean": 38.9894
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 38.976,
+        "p95": 39.6832,
+        "p99": 40.1953,
+        "max": 40.1953,
+        "miss": 1.0,
+        "mean": 39.0203
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 38.9528,
+        "p95": 39.2671,
+        "p99": 39.7255,
+        "max": 39.7255,
+        "miss": 1.0,
+        "mean": 38.9834
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "arch",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 92626,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6302,
+        "p95": 17.7662,
+        "p99": 18.5632,
+        "max": 19.0961,
+        "miss": 0.0,
+        "mean": 16.6423
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 1.2102,
+        "p95": 1.6756,
+        "p99": 2.1396,
+        "max": 2.5585,
+        "miss": 0.0,
+        "mean": 1.2839
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.648,
+        "p95": 17.8465,
+        "p99": 18.6548,
+        "max": 18.6548,
+        "miss": 0.0,
+        "mean": 16.7094
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 1.4168,
+        "p95": 1.7397,
+        "p99": 1.8307,
+        "max": 1.8307,
+        "miss": 0.0,
+        "mean": 1.4346
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 97170,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6384,
+        "p95": 17.9185,
+        "p99": 18.8603,
+        "max": 19.6012,
+        "miss": 0.0,
+        "mean": 16.6462
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 1.7153,
+        "p95": 2.2021,
+        "p99": 2.6252,
+        "max": 3.1281,
+        "miss": 0.0,
+        "mean": 1.7632
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7012,
+        "p95": 18.3445,
+        "p99": 18.8181,
+        "max": 18.8181,
+        "miss": 0.0,
+        "mean": 16.6604
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 1.9016,
+        "p95": 2.3198,
+        "p99": 3.2015,
+        "max": 3.2015,
+        "miss": 0.0,
+        "mean": 1.9828
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 89984,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6685,
+        "p95": 17.8329,
+        "p99": 19.1356,
+        "max": 20.5068,
+        "miss": 0.0,
+        "mean": 16.6461
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 2.1197,
+        "p95": 2.6079,
+        "p99": 2.9448,
+        "max": 4.0915,
+        "miss": 0.0,
+        "mean": 2.1592
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5315,
+        "p95": 19.9721,
+        "p99": 21.3539,
+        "max": 21.3539,
+        "miss": 0.0,
+        "mean": 16.678
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 2.4513,
+        "p95": 2.7687,
+        "p99": 2.8585,
+        "max": 2.8585,
+        "miss": 0.0,
+        "mean": 2.4737
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "arch",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 80979,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6406,
+        "p95": 18.3378,
+        "p99": 19.1353,
+        "max": 19.8594,
+        "miss": 0.0,
+        "mean": 16.649
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 6.1577,
+        "p95": 6.5667,
+        "p99": 6.9194,
+        "max": 9.3833,
+        "miss": 0.0,
+        "mean": 6.1104
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7158,
+        "p95": 17.707,
+        "p99": 18.5912,
+        "max": 18.5912,
+        "miss": 0.0,
+        "mean": 16.6487
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 6.404,
+        "p95": 6.6662,
+        "p99": 6.8801,
+        "max": 6.8801,
+        "miss": 0.0,
+        "mean": 6.4113
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 96061,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6606,
+        "p95": 17.9228,
+        "p99": 19.1652,
+        "max": 19.4114,
+        "miss": 0.0,
+        "mean": 16.6469
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.3555,
+        "p95": 3.7813,
+        "p99": 4.0618,
+        "max": 4.3185,
+        "miss": 0.0,
+        "mean": 3.3627
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6842,
+        "p95": 18.0621,
+        "p99": 18.1528,
+        "max": 18.1528,
+        "miss": 0.0,
+        "mean": 16.6952
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 3.6648,
+        "p95": 3.9025,
+        "p99": 4.0102,
+        "max": 4.0102,
+        "miss": 0.0,
+        "mean": 3.6484
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 87940,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.7185,
+        "p95": 18.4489,
+        "p99": 19.6957,
+        "max": 20.6474,
+        "miss": 0.0,
+        "mean": 16.6484
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 5.1738,
+        "p95": 5.7009,
+        "p99": 5.9939,
+        "max": 10.5095,
+        "miss": 0.0,
+        "mean": 5.1669
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.4283,
+        "p95": 18.7867,
+        "p99": 22.0772,
+        "max": 22.0772,
+        "miss": 0.0,
+        "mean": 16.6233
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 5.5369,
+        "p95": 6.001,
+        "p99": 8.6858,
+        "max": 8.6858,
+        "miss": 0.0,
+        "mean": 5.6289
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 94190,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.654,
+        "p95": 18.4468,
+        "p99": 19.1833,
+        "max": 19.7693,
+        "miss": 0.0,
+        "mean": 16.6527
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 6.7098,
+        "p95": 7.2483,
+        "p99": 7.5378,
+        "max": 8.1421,
+        "miss": 0.0,
+        "mean": 6.6578
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.5797,
+        "p95": 19.0482,
+        "p99": 19.7422,
+        "max": 19.7422,
+        "miss": 0.0,
+        "mean": 16.606
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 7.0238,
+        "p95": 7.3647,
+        "p99": 8.2412,
+        "max": 8.2412,
+        "miss": 0.0,
+        "mean": 7.0357
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "tree",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 86714,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6421,
+        "p95": 17.4274,
+        "p99": 18.4338,
+        "max": 19.6179,
+        "miss": 0.0,
+        "mean": 16.6542
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 10.0902,
+        "p95": 10.6512,
+        "p99": 11.0861,
+        "max": 11.4399,
+        "miss": 0.0,
+        "mean": 9.9894
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6059,
+        "p95": 17.6115,
+        "p99": 17.8572,
+        "max": 17.8572,
+        "miss": 0.0,
+        "mean": 16.6493
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 10.5969,
+        "p95": 11.0025,
+        "p99": 11.3001,
+        "max": 11.3001,
+        "miss": 0.0,
+        "mean": 10.6013
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 90408,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6514,
+        "p95": 17.6322,
+        "p99": 18.8415,
+        "max": 20.6193,
+        "miss": 0.0,
+        "mean": 16.6432
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 2.3766,
+        "p95": 2.8896,
+        "p99": 3.3576,
+        "max": 3.6123,
+        "miss": 0.0,
+        "mean": 2.4062
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7335,
+        "p95": 18.004,
+        "p99": 18.0741,
+        "max": 18.0741,
+        "miss": 0.0,
+        "mean": 16.6945
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 2.6698,
+        "p95": 3.0713,
+        "p99": 3.2935,
+        "max": 3.2935,
+        "miss": 0.0,
+        "mean": 2.6947
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 80777,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6619,
+        "p95": 18.0003,
+        "p99": 18.6695,
+        "max": 19.0396,
+        "miss": 0.0,
+        "mean": 16.648
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.6593,
+        "p95": 4.1167,
+        "p99": 4.4729,
+        "max": 5.2012,
+        "miss": 0.0,
+        "mean": 3.6559
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7142,
+        "p95": 19.6864,
+        "p99": 23.5332,
+        "max": 23.5332,
+        "miss": 0.0,
+        "mean": 16.6777
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 4.0177,
+        "p95": 5.4815,
+        "p99": 9.8852,
+        "max": 9.8852,
+        "miss": 0.0,
+        "mean": 4.2903
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 89008,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.654,
+        "p95": 18.0592,
+        "p99": 19.189,
+        "max": 23.2812,
+        "miss": 0.0,
+        "mean": 16.6477
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 3.9257,
+        "p95": 4.5326,
+        "p99": 5.7152,
+        "max": 9.656,
+        "miss": 0.0,
+        "mean": 3.9922
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6528,
+        "p95": 18.6235,
+        "p99": 18.7367,
+        "max": 18.7367,
+        "miss": 0.0,
+        "mean": 16.6853
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 4.2552,
+        "p95": 4.4286,
+        "p99": 5.0996,
+        "max": 5.0996,
+        "miss": 0.0,
+        "mean": 4.2851
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "temple",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 80014,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6717,
+        "p95": 17.5498,
+        "p99": 18.4917,
+        "max": 19.3434,
+        "miss": 0.0,
+        "mean": 16.6409
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 8.4537,
+        "p95": 8.9352,
+        "p99": 9.1667,
+        "max": 10.8104,
+        "miss": 0.0,
+        "mean": 8.3935
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6681,
+        "p95": 17.2596,
+        "p99": 17.3763,
+        "max": 17.3763,
+        "miss": 0.0,
+        "mean": 16.6417
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 8.7656,
+        "p95": 9.1372,
+        "p99": 9.516,
+        "max": 9.516,
+        "miss": 0.0,
+        "mean": 8.803
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "lit",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 92932,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6332,
+        "p95": 17.6658,
+        "p99": 18.6431,
+        "max": 18.8206,
+        "miss": 0.0,
+        "mean": 16.6512
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8491,
+        "p95": 15.0588,
+        "p99": 15.2,
+        "max": 16.0645,
+        "miss": 0.0,
+        "mean": 14.6221
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7006,
+        "p95": 17.4712,
+        "p99": 17.4948,
+        "max": 17.4948,
+        "miss": 0.0,
+        "mean": 16.6546
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.5343,
+        "p95": 15.0378,
+        "p99": 15.1885,
+        "max": 15.1885,
+        "miss": 0.0,
+        "mean": 14.6091
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 98454,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6862,
+        "p95": 17.4612,
+        "p99": 18.1304,
+        "max": 19.7987,
+        "miss": 0.0,
+        "mean": 16.652
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8472,
+        "p95": 15.1962,
+        "p99": 15.6313,
+        "max": 15.7403,
+        "miss": 0.0,
+        "mean": 14.7879
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.7444,
+        "p95": 17.8341,
+        "p99": 19.3276,
+        "max": 19.3276,
+        "miss": 0.0,
+        "mean": 16.6523
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.6499,
+        "p95": 15.2562,
+        "p99": 15.4535,
+        "max": 15.4535,
+        "miss": 0.0,
+        "mean": 14.4421
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "1024",
+    "atmosphere": "off",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 104487,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6615,
+        "p95": 17.8009,
+        "p99": 18.8713,
+        "max": 19.3458,
+        "miss": 0.0,
+        "mean": 16.6586
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8887,
+        "p95": 15.2511,
+        "p99": 15.4498,
+        "max": 15.4911,
+        "miss": 0.0,
+        "mean": 14.7952
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6618,
+        "p95": 17.9874,
+        "p99": 18.4682,
+        "max": 18.4682,
+        "miss": 0.0,
+        "mean": 16.6015
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.6918,
+        "p95": 15.655,
+        "p99": 15.875,
+        "max": 15.875,
+        "miss": 0.0,
+        "mean": 14.6889
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "standard",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 51588,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6747,
+        "p95": 17.9076,
+        "p99": 18.5608,
+        "max": 19.7332,
+        "miss": 0.0,
+        "mean": 16.654
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.9778,
+        "p95": 15.3449,
+        "p99": 15.511,
+        "max": 16.2664,
+        "miss": 0.0,
+        "mean": 14.8751
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.759,
+        "p95": 18.024,
+        "p99": 19.3914,
+        "max": 19.3914,
+        "miss": 0.0,
+        "mean": 16.5844
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 14.4668,
+        "p95": 15.5317,
+        "p99": 16.4249,
+        "max": 16.4249,
+        "miss": 0.0,
+        "mean": 14.4712
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "hybrid",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 98701,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6126,
+        "p95": 17.7686,
+        "p99": 18.9293,
+        "max": 19.4197,
+        "miss": 0.0,
+        "mean": 16.6461
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 16.0702,
+        "p95": 17.1984,
+        "p99": 17.6685,
+        "max": 18.341,
+        "miss": 0.0,
+        "mean": 16.1891
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 16.6782,
+        "p95": 17.8166,
+        "p99": 18.0065,
+        "max": 18.0065,
+        "miss": 0.0,
+        "mean": 16.6294
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 16.6008,
+        "p95": 17.0508,
+        "p99": 17.2163,
+        "max": 17.2163,
+        "miss": 0.0,
+        "mean": 16.4966
+      }
+    ],
+    "screenshot_captured": false
+  },
+  {
+    "scene": "valley",
+    "lighting": "shadow",
+    "shadow": "512",
+    "atmosphere": "daylight",
+    "art": "painterly",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 31.0
+    },
+    "pss_kib": 98657,
+    "summaries": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 38.9421,
+        "p95": 39.6358,
+        "p99": 40.0822,
+        "max": 41.1935,
+        "miss": 1.0,
+        "mean": 38.9636
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 38.9053,
+        "p95": 39.1917,
+        "p99": 39.96,
+        "max": 40.856,
+        "miss": 1.0,
+        "mean": 38.9392
+      },
+      {
+        "kind": "wall",
+        "n": 29,
+        "median": 38.9864,
+        "p95": 39.4733,
+        "p99": 39.6729,
+        "max": 39.6729,
+        "miss": 1.0,
+        "mean": 38.9255
+      },
+      {
+        "kind": "gpu",
+        "n": 30,
+        "median": 38.8956,
+        "p95": 39.0267,
+        "p99": 39.149,
+        "max": 39.149,
+        "miss": 1.0,
+        "mean": 38.8739
+      }
+    ],
+    "screenshot_captured": false
+  }
+]

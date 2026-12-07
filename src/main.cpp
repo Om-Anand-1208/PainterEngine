@@ -1,6 +1,10 @@
 #include "platform/Window.hpp"
 #include "scene/Glb.hpp"
 #include "render/Renderer.hpp"
+#ifdef __ANDROID__
+#include "platform/mobile/vulkan_capabilities.hpp"
+#include "platform/mobile/android_log.hpp"
+#endif
 #include <SDL3/SDL_main.h>
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -10,12 +14,19 @@
 #include <iostream>
 #include <limits>
 #include <string_view>
+#ifdef __ANDROID__
+#include <cerrno>
+#include <cstdlib>
+#endif
 
 namespace {
 struct Options {
     uint64_t frames{};
     bool reverseDrawOrder{};
     std::filesystem::path asset;
+#ifdef __ANDROID__
+    std::filesystem::path shaderDir;
+#endif
     bool lighting{};
     bool lightingScene{};
     bool shadows{};
@@ -40,6 +51,13 @@ Options parse(int argc, char** argv) {
     Options options;
     for (int i = 1; i < argc; ++i) {
         std::string_view flag(argv[i]);
+#ifdef __ANDROID__
+        if (flag == "--shader-dir" && i + 1 < argc) {
+            options.shaderDir = argv[++i];
+            if (options.shaderDir.empty()) throw std::runtime_error("Empty shader directory");
+            continue;
+        }
+#endif
         if (flag == "--shadow-fit" && i + 1 < argc) {
             std::string_view value(argv[++i]);
             if (value == "local") options.localShadowFit = true;
@@ -56,8 +74,15 @@ Options parse(int argc, char** argv) {
         }
         if (flag == "--fog-density" && i + 1 < argc) {
             std::string_view value(argv[++i]);
+#ifdef __ANDROID__
+            char* end=nullptr;
+            errno=0;
+            options.environment.density=std::strtof(argv[i],&end);
+            if (errno==ERANGE || end==argv[i] || end!=argv[i]+value.size()) throw std::runtime_error("Invalid fog density");
+#else
             auto [end, error] = std::from_chars(value.data(), value.data()+value.size(), options.environment.density);
             if (error != std::errc{} || end != value.data()+value.size()) throw std::runtime_error("Invalid fog density");
+#endif
             options.fogSpecified = true;
             continue;
         }
@@ -243,9 +268,18 @@ void run(Options options, std::atomic_uint& validationErrors) {
     std::cout << "SDL video driver: " << SDL_GetCurrentVideoDriver() << '\n';
     Device device;
     device.initialize(window, validationErrors);
+#ifdef __ANDROID__
+    if (options.shaderDir.empty()) throw std::runtime_error("Missing APK shader directory");
+    std::ostringstream capabilities;
+    painter::mobile::logCapabilities(device.physical, capabilities);
+    painter::mobile::logText(capabilities.str());
+    Renderer renderer(device, options.shaderDir);
+    painter::mobile::PresentIntervals mobileIntervals(600);
+#else
     const char* base = SDL_GetBasePath();
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
+#endif
     const auto initializationStart=std::chrono::steady_clock::now();
     renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems);
     if(options.benchmark) std::cout << "Renderer initialization CPU ms " << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-initializationStart).count() << "\n";
@@ -266,7 +300,12 @@ void run(Options options, std::atomic_uint& validationErrors) {
         if (zeroSize != suspended) std::cout << (zeroSize ? "Presentation suspended\n" : "Presentation resumed\n");
         resized = resized || suspended;
         suspended = zeroSize;
-        if (suspended) continue;
+        if (suspended) {
+#ifdef __ANDROID__
+            mobileIntervals.resetClock();
+#endif
+            continue;
+        }
         if (!limit) camera.update(input, seconds);
         if (options.artSweep) {
             const float t=std::min(float(presented)/float(std::max<uint64_t>(1,limit-1)),1.0f);
@@ -275,10 +314,26 @@ void run(Options options, std::atomic_uint& validationErrors) {
         const auto frameStart=std::chrono::steady_clock::now();
         if (renderer.draw(pixels, resized, camera, scene)) {
             ++presented;
+#ifdef __ANDROID__
+            if (presented > 30) {
+                using Millis=std::chrono::duration<double,std::milli>;
+                mobileIntervals.presented(Millis(std::chrono::steady_clock::now().time_since_epoch()).count());
+                if (mobileIntervals.samples().size()>=300) {
+                    painter::mobile::logFrameSummary("wall",painter::mobile::summarize(mobileIntervals.samples(),1000.0/30.0));
+                    mobileIntervals.clearSamples();
+                }
+            }
+#endif
+#ifndef __ANDROID__
             if(options.benchmark && presented>30) cpuFrames.push_back(std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-frameStart).count());
+#endif
         }
         else SDL_Delay(8);
     }
+#ifdef __ANDROID__
+    if (!mobileIntervals.samples().empty())
+        painter::mobile::logFrameSummary("wall",painter::mobile::summarize(mobileIntervals.samples(),1000.0/30.0));
+#endif
     renderer.waitIdle();
     renderer.reportTimings();
     if(!cpuFrames.empty()) {std::sort(cpuFrames.begin(),cpuFrames.end());std::cout << "CPU draw-call wall ms: samples " << cpuFrames.size() << ", median " << cpuFrames[cpuFrames.size()/2] << ", p95 " << cpuFrames[std::min(cpuFrames.size()-1,cpuFrames.size()*95/100)] << "\n";}
@@ -297,6 +352,9 @@ int main(int argc, char** argv) {
         }
         return 0;
     } catch (const std::exception& error) {
+#ifdef __ANDROID__
+        __android_log_write(ANDROID_LOG_ERROR,"PainterEngine",error.what());
+#endif
         std::cerr << error.what() << '\n';
         return 1;
     }

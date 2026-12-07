@@ -1,0 +1,8 @@
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Swapchain: 1280x648, 4 images, format 50, depth 126, FIFO
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Swapchain: 900x473, 4 images, format 50, depth 126, FIFO
+Presented 128 frames
+Texture lifetime totals: 9 image uploads, 9 descriptor allocations, 9 descriptor updates
+GNOME Shell-Message: 20:04:58.250: Wayland compositor resize/minimize/restore/close sequence passed
