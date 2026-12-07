@@ -1,0 +1,4 @@
+crown deterministic and valid 817 540 650 122
+crown deterministic and valid 821 540 650 198
+crown deterministic and valid 941 540 650 107
+motion path determinism and paired mask metrics PASS (synthetic masks only)

@@ -1,0 +1,2 @@
+tree 817 nodes 540 chains 364 segments 511 cards 650 max attachment displacement 0.02952 triangles 5676
+PASS: finite meshes, outward winding, bounded reprojection, determinism and GLB importer

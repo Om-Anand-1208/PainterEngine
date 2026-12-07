@@ -1,0 +1,202 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=512 policy=ordinary light=0 casters=full-tree visible=6957 darkened=628 maxRGBsumDelta=207
+receiver shadow=512 policy=ordinary light=0 casters=foliage visible=7161 darkened=479 maxRGBsumDelta=207
+receiver shadow=512 policy=ordinary light=0 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=512 policy=ordinary light=1 casters=full-tree visible=6957 darkened=758 maxRGBsumDelta=190
+receiver shadow=512 policy=ordinary light=1 casters=foliage visible=7161 darkened=599 maxRGBsumDelta=190
+receiver shadow=512 policy=ordinary light=1 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=512 policy=coverage light=0 casters=full-tree visible=6957 darkened=667 maxRGBsumDelta=207
+receiver shadow=512 policy=coverage light=0 casters=foliage visible=7161 darkened=530 maxRGBsumDelta=207
+receiver shadow=512 policy=coverage light=0 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=512 policy=coverage light=1 casters=full-tree visible=6957 darkened=799 maxRGBsumDelta=190
+receiver shadow=512 policy=coverage light=1 casters=foliage visible=7161 darkened=657 maxRGBsumDelta=190
+receiver shadow=512 policy=coverage light=1 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=1024 policy=ordinary light=0 casters=full-tree visible=6957 darkened=671 maxRGBsumDelta=207
+receiver shadow=1024 policy=ordinary light=0 casters=foliage visible=7161 darkened=541 maxRGBsumDelta=207
+receiver shadow=1024 policy=ordinary light=0 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=1024 policy=ordinary light=1 casters=full-tree visible=6957 darkened=820 maxRGBsumDelta=190
+receiver shadow=1024 policy=ordinary light=1 casters=foliage visible=7161 darkened=693 maxRGBsumDelta=190
+receiver shadow=1024 policy=ordinary light=1 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=1024 policy=coverage light=0 casters=full-tree visible=6957 darkened=680 maxRGBsumDelta=207
+receiver shadow=1024 policy=coverage light=0 casters=foliage visible=7161 darkened=557 maxRGBsumDelta=207
+receiver shadow=1024 policy=coverage light=0 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 6 meshes, 7373 vertices, 17034 indices, 392548 bytes
+receiver shadow=1024 policy=coverage light=1 casters=full-tree visible=6957 darkened=833 maxRGBsumDelta=190
+receiver shadow=1024 policy=coverage light=1 casters=foliage visible=7161 darkened=713 maxRGBsumDelta=190
+receiver shadow=1024 policy=coverage light=1 casters=receiver-only visible=7161 darkened=0 maxRGBsumDelta=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates

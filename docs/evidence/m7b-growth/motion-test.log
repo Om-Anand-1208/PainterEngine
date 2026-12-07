@@ -1,0 +1,74 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+policy=ordinary frames=4 static depth repeat matched
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+policy=coverage frames=4 static depth repeat matched
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+shadow=512 policy=ordinary light=0 projected foliage samples=5/64
+shadow=512 policy=ordinary light=1 projected foliage samples=6/64
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+shadow=512 policy=coverage light=0 projected foliage samples=5/64
+shadow=512 policy=coverage light=1 projected foliage samples=6/64
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+shadow=1024 policy=ordinary light=0 projected foliage samples=6/64
+shadow=1024 policy=ordinary light=1 projected foliage samples=5/64
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+shadow=1024 policy=coverage light=0 projected foliage samples=7/64
+shadow=1024 policy=coverage light=1 projected foliage samples=5/64
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates

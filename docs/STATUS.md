@@ -1,3 +1,7 @@
+# Current checkpoint: M7B spatial growth (partial)
+
+V5 spatially grown trees, a small original courtyard and GPU motion/coverage diagnostics are available. Human visual approval, supersampled coverage reference and broader hardware validation remain open. See [M7B growth report](M7B_GROWTH_REPORT.md). M8 has not started. Earlier sections below are historical.
+
 # Current checkpoint: M7B foliage refinement (partial)
 
 V4 original foliage and pale stone experiments and a restricted opt-in coverage mip upload are available. GPU checks and stress measurements are recorded in [the refinement report](M7B_FOLIAGE_REFINE_REPORT.md). The artwork, moving-view behavior and human visual review remain incomplete. M8 has not started. Earlier sections below are historical.

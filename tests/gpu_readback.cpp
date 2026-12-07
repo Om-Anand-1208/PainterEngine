@@ -13,7 +13,9 @@
 #include <iostream>
 
 namespace {
-#ifdef ARCH_DIAGNOSTIC
+#if defined(GROWTH_DIAGNOSTIC)
+constexpr VkExtent2D extent{320,180};
+#elif defined(ARCH_DIAGNOSTIC)
 constexpr VkExtent2D extent{960,600};
 #else
 constexpr VkExtent2D extent{16,16};

@@ -1,3 +1,5 @@
+> Historical refinement report: the subsequent [spatial growth report](M7B_GROWTH_REPORT.md) records v5 assets and moving-view evidence. Visual review remains pending.
+
 # M7B foliage refinement: experimental result
 
 **Status: partial; human visual acceptance pending.** The opt-in coverage mip candidate runs through production Vulkan upload and was measured on Intel Iris Xe and llvmpipe. A new original foliage/stone scene is available for review, but the tree, vine, bark, moss and stone are still experimental. The canopy remains arranged in conspicuous fans, the wall vine is sparse, moss is coarse and the stone is smooth and repetitive. M8 has not started.

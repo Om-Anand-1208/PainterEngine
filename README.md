@@ -141,3 +141,15 @@ python3 tools/assets/generate_m7b_refined.py
 ```
 
 `--foliage-mips ordinary` is the default. The opt-in candidate handles compatible MASK images; shared incompatible uses and non-power-of-two dimensions fall back to ordinary mipmaps. See the [refinement report](docs/M7B_FOLIAGE_REFINE_REPORT.md) for restrictions, measurements and pending visual review.
+
+## M7B spatial growth (experimental)
+
+The v5 generator uses deterministic spatially distributed branch graphs and original materials:
+
+```sh
+python3 tools/assets/generate_m7b_growth.py
+./build/debug/painter_engine --asset assets/demo/m7b-foliage-v5/tree.glb --lighting shadow --art standard --foliage-view mid
+./build/debug/painter_engine --asset assets/demo/m7b-foliage-v5/courtyard.glb --lighting shadow --art standard --courtyard-view eye
+```
+
+The existing opt-in `--foliage-mips coverage` remains experimental and ordinary mips remain the default. See the [growth report](docs/M7B_GROWTH_REPORT.md) for matched v4/v5 views, GPU motion and shadow tests, costs, and pending visual review.

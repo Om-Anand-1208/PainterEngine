@@ -1,0 +1,42 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+[1/39] Building CXX object CMakeFiles/painter_engine.dir/src/main.cpp.o
+[2/39] Building CXX object CMakeFiles/hybrid_gpu.dir/tests/hybrid_gpu.cpp.o
+[3/39] Building CXX object CMakeFiles/art_gpu.dir/tests/art_gpu.cpp.o
+[4/39] Building CXX object CMakeFiles/shadow_gpu.dir/tests/shadow_gpu.cpp.o
+[5/39] Building CXX object CMakeFiles/mask_shadow_gpu.dir/tests/mask_shadow_gpu.cpp.o
+[6/39] Building CXX object CMakeFiles/lighting_gpu.dir/tests/lighting_gpu.cpp.o
+[7/39] Building CXX object CMakeFiles/m7b_refine_depth_diagnostic.dir/tests/m7b_refine_depth_diagnostic.cpp.o
+[8/39] Building CXX object CMakeFiles/m7b_growth_depth_diagnostic.dir/tests/m7b_growth_depth_diagnostic.cpp.o
+[9/39] Building CXX object CMakeFiles/mask_overlap_diagnostic.dir/tests/mask_overlap_diagnostic.cpp.o
+[10/39] Building CXX object CMakeFiles/mask_a3_gpu.dir/tests/mask_a3_gpu.cpp.o
+[11/39] Building CXX object CMakeFiles/mask_a1_gpu.dir/tests/mask_a1_gpu.cpp.o
+[12/39] Building CXX object CMakeFiles/m7a_gpu_order.dir/tests/m7a_gpu_order.cpp.o
+[13/39] Building CXX object CMakeFiles/gpu_arch.dir/tests/gpu_arch.cpp.o
+[14/39] Building CXX object CMakeFiles/m7b_growth_overdraw_gpu.dir/tests/m7b_growth_overdraw_gpu.cpp.o
+[15/39] Building CXX object CMakeFiles/m7b_growth_receiver_gpu.dir/tests/m7b_growth_receiver_gpu.cpp.o
+[16/39] Building CXX object CMakeFiles/m7b_growth_motion_gpu.dir/tests/m7b_growth_motion_gpu.cpp.o
+[17/39] Building CXX object CMakeFiles/coverage_mips_gpu.dir/tests/coverage_mips_gpu.cpp.o
+[18/39] Building CXX object CMakeFiles/foliage_mips_gpu.dir/tests/foliage_mips_gpu.cpp.o
+[19/39] Linking CXX executable painter_engine
+[20/39] Linking CXX executable hybrid_gpu
+[21/39] Linking CXX executable art_gpu
+[22/39] Linking CXX executable shadow_gpu
+[23/39] Building CXX object CMakeFiles/gpu_readback.dir/tests/gpu_readback.cpp.o
+[24/39] Linking CXX executable lighting_gpu
+[25/39] Linking CXX executable mask_shadow_gpu
+[26/39] Linking CXX executable m7b_growth_depth_diagnostic
+[27/39] Linking CXX executable m7b_refine_depth_diagnostic
+[28/39] Linking CXX executable mask_overlap_diagnostic
+[29/39] Linking CXX executable mask_a3_gpu
+[30/39] Linking CXX executable mask_a1_gpu
+[31/39] Linking CXX executable m7a_gpu_order
+[32/39] Linking CXX executable m7b_growth_overdraw_gpu
+[33/39] Linking CXX executable gpu_arch
+[34/39] Linking CXX executable m7b_growth_receiver_gpu
+[35/39] Linking CXX executable m7b_growth_motion_gpu
+[36/39] Linking CXX executable coverage_mips_gpu
+[37/39] Linking CXX executable foliage_mips_gpu
+[38/39] Linking CXX executable gpu_readback
