@@ -1,0 +1,7 @@
+PASS touch, view toggle, movement, HUD rotation, obstruction, recovery ownership and retry
+PASS touch, view toggle, movement, HUD rotation, obstruction, recovery ownership and retry
+PASS deterministic mannequin: 1998 vertices, 3904 triangles, 1 draw, height 1.78 m, unit normals and outward winding
+PASS soak completion gate and partial-run rejection
+PASS touch, view toggle, movement, HUD rotation, obstruction, recovery ownership and retry
+PASS touch, view toggle, movement, HUD rotation, obstruction, recovery ownership and retry
+PASS typed error patch fixture and drift rejection

@@ -13,8 +13,8 @@ public final class PainterAssets {
         "shaders/shadow_mask.frag.spv","shaders/shadow_scene.frag.spv",
         "shaders/art_lit.frag.spv","shaders/art_shadow.frag.spv",
         "shaders/hybrid_lit.frag.spv","shaders/hybrid_shadow.frag.spv",
-        "shaders/sky.vert.spv","shaders/sky.frag.spv",
-        "scenes/arch.glb","scenes/tree.glb","scenes/valley-courtyard.glb","scenes/classical-temple.glb"));
+        "shaders/sky.vert.spv","shaders/sky.frag.spv","shaders/hud.vert.spv","shaders/hud.frag.spv",
+        "scenes/mannequin.glb","scenes/arch.glb","scenes/tree.glb","scenes/valley-courtyard.glb","scenes/classical-temple.glb"));
     public static synchronized Path stage(Path root,Source source) throws IOException {
         Files.createDirectories(root);
         for(String name: REQUIRED) {

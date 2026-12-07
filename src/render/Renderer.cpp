@@ -12,12 +12,13 @@
 #include "platform/mobile/android_log.hpp"
 #endif
 
-void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems) {
+void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems, bool hud) {
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     environment_ = m8a::validated(environment);
     if (environment_.enabled && !lighting) throw std::invalid_argument("Environment requires lit or shadow lighting");
     if (!shadowFitItems.empty() && !shadowSize) throw std::invalid_argument("Local shadow fit requires shadows");
     shadowFitItems_.assign(shadowFitItems.begin(),shadowFitItems.end());
+    hud_ = hud;
     painterly_ = painterly;
     hybrid_ = hybrid;
     light_ = validatedLight(light);
@@ -66,6 +67,7 @@ void Renderer::initialize(const MeshRegistry& registry, const Materials& materia
     check(vkCreateDescriptorPool(device_.logical, &descriptors, nullptr, &descriptorPool_), "create descriptor pool");
 
     for (auto& frame : frames_) {
+        if (hud_) frame.hudBuffer.create(device_, 4096 * sizeof(painter::explore::HudVertex), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
         frame.cameraBuffer.create(device_, sizeof(FrameUniform), VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,
                                   VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
         VkDescriptorSetAllocateInfo sets{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
@@ -93,7 +95,7 @@ void Renderer::initialize(const MeshRegistry& registry, const Materials& materia
     }
 }
 
-bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items) {
+bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items, std::span<const painter::explore::HudVertex> hud) {
     validateDrawItems(items);
     for (const auto& item : items) {
         const auto& material = textures_.material(item.material);
@@ -107,7 +109,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
             swapchain_.reset();
         }
         auto replacement = std::make_unique<Swapchain>(device_);
-        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled)) {
+        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled, hud_)) {
             recreate_ = true;
             return false;
         }
@@ -136,6 +138,10 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     auto& frame = frames_[nextFrame_];
     check(vkWaitForFences(device_.logical, 1, &frame.submitted, VK_TRUE, UINT64_MAX), "wait for frame slot");
     collectTiming(nextFrame_);
+    if (!hud.empty()) {
+        if (!hud_ || hud.size()>4096) throw std::runtime_error("Invalid HUD vertices");
+        frame.hudBuffer.write(std::as_bytes(hud));
+    }
     uint32_t image{};
     // A finite timeout lets SDL process close/minimize events when presentation stalls.
     auto acquired = vkAcquireNextImageKHR(device_.logical, swapchain_->handle(), 50'000'000,
@@ -145,9 +151,6 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
         recreate_ = true;
         return false;
     }
-#ifdef __ANDROID__
-    if (acquired == VK_ERROR_SURFACE_LOST_KHR) throw std::runtime_error("Android Vulkan surface lost during acquire; restart the application");
-#endif
     if (acquired != VK_SUBOPTIMAL_KHR) check(acquired, "acquire swapchain image");
 
     check(vkResetCommandBuffer(frame.cmd, 0), "reset command buffer");
@@ -157,7 +160,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     if (queryPool_) { vkCmdResetQueryPool(frame.cmd,queryPool_,uint32_t(nextFrame_*2),2); vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,queryPool_,uint32_t(nextFrame_*2)); }
     frame.cameraBuffer.write(std::as_bytes(std::span(&uniform, 1)));
     if (shadow_) shadow_->record(frame.cmd, nextFrame_, lightViewProjection, meshes_, items, textures_);
-    swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE});
+    swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE, hud.empty() ? VK_NULL_HANDLE : frame.hudBuffer.handle(), static_cast<uint32_t>(hud.size())});
     if (queryPool_) vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,queryPool_,uint32_t(nextFrame_*2+1));
     check(vkEndCommandBuffer(frame.cmd), "end command buffer");
 
@@ -182,9 +185,6 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     check(vkQueueSubmit(device_.graphics, 1, &submit, frame.submitted), "submit scene");
     if (queryPool_) frame.timestampPending=true;
     auto presented = swapchain_->present(image);
-#ifdef __ANDROID__
-    if (presented == VK_ERROR_SURFACE_LOST_KHR) throw std::runtime_error("Android Vulkan surface lost during present; restart the application");
-#endif
     if (presented != VK_SUBOPTIMAL_KHR && presented != VK_ERROR_OUT_OF_DATE_KHR)
         check(presented, "present image");
     recreate_ = acquired == VK_SUBOPTIMAL_KHR || presented != VK_SUCCESS;

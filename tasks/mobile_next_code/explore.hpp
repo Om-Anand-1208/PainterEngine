@@ -1,0 +1,75 @@
+#pragma once
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <optional>
+#include <span>
+#include <vector>
+namespace painter::explore {
+struct V2 {float x{},y{};};
+struct V3 {float x{},y{},z{}; V3 operator+(V3 b)const{return{x+b.x,y+b.y,z+b.z};} V3 operator-(V3 b)const{return{x-b.x,y-b.y,z-b.z};} V3 operator*(float s)const{return{x*s,y*s,z*s};}};
+inline bool finite(V2 p){return std::isfinite(p.x)&&std::isfinite(p.y);}
+inline bool finite(V3 p){return std::isfinite(p.x)&&std::isfinite(p.y)&&std::isfinite(p.z);}
+inline float length(V3 p){return std::sqrt(p.x*p.x+p.y*p.y+p.z*p.z);}
+inline constexpr float pi=3.14159265359f;
+struct Box {V3 lo,hi;};
+// Ray segment versus padded AABB: returns first intersection in [0,1].
+inline std::optional<float> hit(V3 a,V3 b,Box box,float pad=.12f){
+    float lo=0,hi=1; V3 d=b-a;
+    std::array<float,3> av{a.x,a.y,a.z},dv{d.x,d.y,d.z},mn{box.lo.x-pad,box.lo.y-pad,box.lo.z-pad},mx{box.hi.x+pad,box.hi.y+pad,box.hi.z+pad};
+    for(int i=0;i<3;++i){if(std::abs(dv[i])<1e-7f){if(av[i]<mn[i]||av[i]>mx[i])return {};continue;}
+        float t=(mn[i]-av[i])/dv[i],u=(mx[i]-av[i])/dv[i];if(t>u)std::swap(t,u);lo=std::max(lo,t);hi=std::min(hi,u);if(lo>hi)return {};}
+    return lo;
+}
+struct Controls {float right{},forward{},yaw{},pitch{};bool toggle{},run{},reset{};};
+struct Layout {float aspect=2.222222f; V2 stick{.13f,.76f};float radius=.15f; V2 view{.89f,.13f},reset{.72f,.13f},run{.88f,.76f};float button=.073f;
+    float distance(V2 a,V2 b) const{return std::hypot((a.x-b.x)*aspect,a.y-b.y);}
+};
+class Touch {
+    struct Finger{int64_t id;V2 last;}; std::optional<Finger> move_,look_,run_,view_,reset_;
+    V2 axes_{},lookDelta_{};bool toggle_{},resetPending_{};Layout layout_{};
+    bool owns(int64_t id)const{for(auto* f:{&move_,&look_,&run_,&view_,&reset_})if(*f&&(*f)->id==id)return true;return false;}
+    void stick(V2 p){float x=(p.x-layout_.stick.x)*layout_.aspect/layout_.radius,y=(layout_.stick.y-p.y)/layout_.radius;float l=std::hypot(x,y);if(l<=.10f){axes_={};return;}float m=std::clamp((l-.10f)/.90f,0.f,1.f);axes_={x/l*m,y/l*m};}
+    static bool valid(V2 p){return finite(p)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1;}
+public:
+    void resize(float aspect){cancel();if(std::isfinite(aspect)&&aspect>=1&&aspect<=4)layout_.aspect=aspect;}
+    const Layout& layout()const{return layout_;} V2 axes()const{return axes_;} bool running()const{return bool(run_);}
+    void down(int64_t id,V2 p){if(!valid(p)||owns(id))return;auto f=Finger{id,p};
+        if(layout_.distance(p,layout_.view)<=layout_.button){if(!view_){view_=f;toggle_=true;}return;}
+        if(layout_.distance(p,layout_.reset)<=layout_.button){if(!reset_){reset_=f;resetPending_=true;}return;}
+        if(layout_.distance(p,layout_.run)<=layout_.button){if(!run_)run_=f;return;}
+        if(layout_.distance(p,layout_.stick)<=layout_.radius*1.25f){if(!move_){move_=f;stick(p);}return;}
+        if(p.x>.42f&&!look_)look_=f;
+    }
+    void motion(int64_t id,V2 p){if(!valid(p))return;if(move_&&move_->id==id)stick(p);if(look_&&look_->id==id){lookDelta_.x=std::clamp(lookDelta_.x+(p.x-look_->last.x)*layout_.aspect,-.5f,.5f);lookDelta_.y=std::clamp(lookDelta_.y+p.y-look_->last.y,-.5f,.5f);look_->last=p;}}
+    void up(int64_t id){if(move_&&move_->id==id){move_.reset();axes_={};}for(auto* f:{&look_,&run_,&view_,&reset_})if(*f&&(*f)->id==id)f->reset();}
+    void cancel(){move_.reset();look_.reset();run_.reset();view_.reset();reset_.reset();axes_={};lookDelta_={};toggle_=resetPending_=false;}
+    Controls consume(){Controls c{axes_.x,axes_.y,lookDelta_.x*2.2f,-lookDelta_.y*2.2f,toggle_,bool(run_),resetPending_};lookDelta_={};toggle_=resetPending_=false;return c;}
+};
+enum class View {third,first};
+struct Pose {V3 feet{},eye{},target{};float yaw{},walkPhase{},speed{};bool bodyVisible=true;};
+class Player {
+    V3 spawn_,feet_;float yaw_=0,pitch_=0,phase_=0,speed_=0;View view_=View::third;
+public:
+    explicit Player(V3 spawn={0,0,0}):spawn_(spawn),feet_(spawn){}
+    View view()const{return view_;} V3 feet()const{return feet_;}
+    void resolveFeet(V3 resolved,bool blocked=false){if(finite(resolved))feet_=resolved;if(blocked)speed_=0;}
+    void update(Controls c,float dt,float floorY){
+        if(c.toggle)view_=view_==View::third?View::first:View::third;
+        if(c.reset){feet_=spawn_;yaw_=pitch_=phase_=speed_=0;return;}
+        if(!std::isfinite(dt)||!std::isfinite(floorY)||!std::isfinite(c.yaw)||!std::isfinite(c.pitch)||!std::isfinite(c.right)||!std::isfinite(c.forward))return;
+        dt=std::clamp(dt,0.f,.05f);yaw_=std::remainder(yaw_+c.yaw,2*pi);pitch_=std::clamp(pitch_+c.pitch,-1.15f,1.15f);
+        V3 f{std::sin(yaw_),0,-std::cos(yaw_)},r{std::cos(yaw_),0,std::sin(yaw_)};V3 move=f*c.forward+r*c.right;float m=length(move);if(m>1)move=move*(1/m);
+        speed_=std::min(m,1.f)*(c.run?4.5f:2.4f);feet_=feet_+move*((c.run?4.5f:2.4f)*dt);feet_.y=floorY;phase_=std::remainder(phase_+speed_*dt*3.6f,2*pi);
+    }
+    Pose pose(std::span<const Box> walls={})const{
+        V3 f{std::sin(yaw_)*std::cos(pitch_),std::sin(pitch_),-std::cos(yaw_)*std::cos(pitch_)};
+        V3 pivot=feet_+V3{0,1.55f,0}; if(view_==View::first)return {feet_,feet_+V3{0,1.65f,0},feet_+V3{0,1.65f,0}+f,yaw_,phase_,speed_,false};
+        V3 desired=pivot-f*3.2f+V3{0,.25f,0};float fraction=1;for(auto b:walls)if(auto t=hit(pivot,desired,b))fraction=std::min(fraction,*t);fraction=std::max(0.f,fraction-.02f*(fraction<1));V3 eye=pivot+(desired-pivot)*fraction;
+        // When the camera arm collapses, hide the body rather than place the eye inside it.
+        if(length(eye-pivot)<.4f)return {feet_,pivot,pivot+f,yaw_,phase_,speed_,false};
+        return {feet_,eye,pivot,yaw_,phase_,speed_,true};
+    }
+};
+}

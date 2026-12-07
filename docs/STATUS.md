@@ -1,3 +1,7 @@
+# Current checkpoint: M8 mobile exploration (experimental)
+
+Android exploration and same-process surface recovery have been tested on the Galaxy M05. The user confirmed the controls worked. The 15-minute thermal run, broader lifecycle and collision checks, and artistic approval remain open; see [M8_MOBILE_CONTINUE_REPORT.md](M8_MOBILE_CONTINUE_REPORT.md). No M8B work has begun. Earlier checkpoints below are historical.
+
 # Current checkpoint: M8 mobile (experimental)
 
 The first arm64 Android APK runs the existing Vulkan renderer on a Galaxy M05; device capabilities, measurements and outstanding checks are in [M8_MOBILE_REPORT.md](M8_MOBILE_REPORT.md). Android is the primary product target. The 15-minute thermal run was stopped early after 375.7 seconds; seamless surface recovery and human input testing remain incomplete. M7B/M8A artistic approval and Android lifecycle acceptance remain open; no M8B work has begun. Earlier checkpoint headings below are historical.

@@ -4,6 +4,9 @@
 #ifdef __ANDROID__
 #include "platform/mobile/vulkan_capabilities.hpp"
 #include "platform/mobile/android_log.hpp"
+#include "platform/mobile/recovery.hpp"
+#include "platform/mobile/walk_ground.hpp"
+#include "platform/mobile/player_asset.hpp"
 #endif
 #include <SDL3/SDL_main.h>
 #include <glm/gtc/matrix_transform.hpp>
@@ -26,6 +29,8 @@ struct Options {
     std::filesystem::path asset;
 #ifdef __ANDROID__
     std::filesystem::path shaderDir;
+    std::filesystem::path mannequin;
+    bool explore{};
 #endif
     bool lighting{};
     bool lightingScene{};
@@ -52,6 +57,7 @@ Options parse(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         std::string_view flag(argv[i]);
 #ifdef __ANDROID__
+        if (flag == "--explore" && i + 1 < argc) { options.explore=true; options.mannequin=argv[++i]; continue; }
         if (flag == "--shader-dir" && i + 1 < argc) {
             options.shaderDir = argv[++i];
             if (options.shaderDir.empty()) throw std::runtime_error("Empty shader directory");
@@ -263,26 +269,74 @@ void run(Options options, std::atomic_uint& validationErrors) {
         if (terrainCount != 1 || shadowFitItems.empty()) throw std::runtime_error("Expected exactly one M8A terrain mesh for local fit");
         std::cout << "Local shadow fit: " << shadowFitItems.size() << " static items, terrain excluded from bounds only\n";
     }
+#ifdef __ANDROID__
+    using namespace painter::explore;
+    std::vector<Triangle> walkable;
+    std::vector<Box> obstacles;
+    std::optional<DrawItem> mannequin;
+    Player player({0,0,4.5f});
+    Hud hud(2.222222f);
+    if (options.explore) {
+        if (options.asset.filename() != "valley-courtyard.glb") throw std::runtime_error("Exploration currently requires the valley courtyard");
+        for (const auto& item : scene) {
+            const auto& mesh=registry.at(item.mesh);
+            if (mesh.name != "terrain" && mesh.name != "path" && mesh.name.rfind("floor",0)!=0) continue;
+            for (size_t i=0; i+2<mesh.data.indices.size(); i+=3) {
+                auto point=[&](uint32_t index) { auto v=glm::vec3(item.object.model * glm::vec4(mesh.data.vertices.at(index).position,1)); return V3{v.x,v.y,v.z}; };
+                walkable.push_back({point(mesh.data.indices[i]),point(mesh.data.indices[i+1]),point(mesh.data.indices[i+2])});
+            }
+        }
+        auto floor=floorAt(player.feet(),walkable,0.f,2.f,2.f);
+        if (!floor) throw std::runtime_error("No designated walkable floor at exploration spawn");
+        player=Player({0,*floor,4.5f});
+        obstacles={{{-5.83f,0,-4.75f},{-1.87f,2.3f,-4.15f}},{{1.87f,0,-4.75f},{5.83f,2.3f,-4.15f}},
+                   {{-3.13f,0,-2.28f},{-2.37f,2.8f,-1.52f}},{{2.37f,0,-2.28f},{3.13f,2.8f,-1.52f}},
+                   {{-2.9f,0,-.85f},{-2.2f,2.f,-.15f}},{{2.7f,0,-2.6f},{3.3f,2.f,-2.f}}};
+        mannequin=registerMannequin(options.mannequin,registry,materials);
+        scene.reserve(scene.size()+1);
+    }
+#endif
     Window window(!limit);
+#ifdef __ANDROID__
+    window.setExploration(options.explore);
+#endif
     if (options.reverseDrawOrder) std::ranges::reverse(scene);
     std::cout << "SDL video driver: " << SDL_GetCurrentVideoDriver() << '\n';
-    Device device;
-    device.initialize(window, validationErrors);
 #ifdef __ANDROID__
     if (options.shaderDir.empty()) throw std::runtime_error("Missing APK shader directory");
-    std::ostringstream capabilities;
-    painter::mobile::logCapabilities(device.physical, capabilities);
-    painter::mobile::logText(capabilities.str());
-    Renderer renderer(device, options.shaderDir);
     painter::mobile::PresentIntervals mobileIntervals(600);
+    painter::explore::Session<Device,Renderer> session;
+    painter::explore::Retry retry;
+    unsigned generation=0, stableFrames=0;
+    auto initializeSession = [&] {
+        session.rebuild([&] {
+            auto device = std::make_unique<Device>();
+            device->initialize(window, validationErrors);
+            if (!generation) {
+                std::ostringstream capabilities;
+                painter::mobile::logCapabilities(device->physical, capabilities);
+                painter::mobile::logText(capabilities.str());
+            }
+            return device;
+        }, [&](Device& device) {
+            auto renderer = std::make_unique<Renderer>(device, options.shaderDir);
+            renderer->initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, options.explore);
+            return renderer;
+        });
+        ++generation;
+        __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SESSION generation=%u initialized",generation);
+    };
+    initializeSession();
 #else
+    Device device;
+    device.initialize(window, validationErrors);
     const char* base = SDL_GetBasePath();
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
-#endif
     const auto initializationStart=std::chrono::steady_clock::now();
     renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems);
     if(options.benchmark) std::cout << "Renderer initialization CPU ms " << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-initializationStart).count() << "\n";
+#endif
     std::vector<double> cpuFrames;
 
     uint64_t presented = 0;
@@ -306,13 +360,77 @@ void run(Options options, std::atomic_uint& validationErrors) {
 #endif
             continue;
         }
+#ifdef __ANDROID__
+        if (!session) {
+            const double t=std::chrono::duration<double>(now.time_since_epoch()).count();
+            if (!retry.ready(t,true)) { SDL_Delay(25); continue; }
+            try { initializeSession(); }
+            catch (const AndroidSurfaceUnavailable& e) {
+                retry.lost(t);
+                __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY stage=surface_create attempt=%u error=%s",retry.attempts(),e.what());
+                if (retry.exhausted()) throw;
+                continue;
+            } catch (const VulkanError& e) {
+                if (e.result != VK_ERROR_SURFACE_LOST_KHR) throw;
+                retry.lost(t);
+                __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY stage=initialize attempt=%u result=%d",retry.attempts(),int(e.result));
+                if (retry.exhausted()) throw;
+                continue;
+            }
+            previous=std::chrono::steady_clock::now();
+            continue;
+        }
+#endif
+#ifdef __ANDROID__
+        std::span<const painter::explore::HudVertex> hudVertices;
+        if (options.explore) {
+            auto before=player.feet(); auto controls=window.explorationTouch().consume();
+            player.update(controls, seconds, before.y);
+            auto candidate=player.feet();
+            auto floor=floorAt(candidate,walkable,before.y);
+            if (controls.reset) { /* reset returns directly to the validated spawn */ }
+            else if (!floor || walkBlocked(before,candidate,obstacles)) player.resolveFeet(before,true);
+            else { candidate.y=*floor; player.resolveFeet(candidate); }
+            auto pose=player.pose(obstacles);
+            if (controls.toggle || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=%s view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f", controls.reset ? "reset" : "toggle", player.view()==View::first ? "first" : "third",pose.feet.x,pose.feet.y,pose.feet.z,pose.eye.x,pose.eye.y,pose.eye.z,pose.yaw);
+            camera.setView({pose.eye.x,pose.eye.y,pose.eye.z},{pose.target.x,pose.target.y,pose.target.z});
+            if (pose.bodyVisible) scene.push_back(placeMannequin(*mannequin,pose));
+            auto& touch=window.explorationTouch();
+            hud.aspect=touch.layout().aspect; hud.rotation=session.renderer().surfaceRotation();
+            hud.build(touch,player.view()); hudVertices=hud.vertices;
+        } else
+#endif
         if (!limit) camera.update(input, seconds);
         if (options.artSweep) {
             const float t=std::min(float(presented)/float(std::max<uint64_t>(1,limit-1)),1.0f);
             camera.setView(glm::mix(glm::vec3(3.f,2.4f,5.3f),glm::vec3(10.4f,6.5f,18.f),t),{0,1,0});
         }
         const auto frameStart=std::chrono::steady_clock::now();
+#ifdef __ANDROID__
+        bool drawn=false;
+        try { drawn=session.renderer().draw(pixels,resized,camera,scene,hudVertices); }
+        catch (const VulkanError& e) {
+            if (e.result != VK_ERROR_SURFACE_LOST_KHR) throw;
+            __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY generation=%u result=%d stage=%s",generation,int(e.result),e.what());
+            if (options.explore) { auto p=player.pose(obstacles); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=surface_loss view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f",player.view()==View::first ? "first" : "third",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw); }
+            window.cancelMobileInput(); mobileIntervals.resetClock(); mobileIntervals.clearSamples();
+            if (options.explore && !scene.empty() && scene.back().mesh == mannequin->mesh) scene.pop_back();
+            session.reset(); stableFrames=0;
+            retry.lost(std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count());
+            if (retry.exhausted()) throw;
+            previous=std::chrono::steady_clock::now();
+            continue;
+        }
+        if (options.explore && !scene.empty() && scene.back().mesh == mannequin->mesh) scene.pop_back();
+        if (drawn && ++stableFrames == 1) {
+            __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SESSION generation=%u first_frame",generation);
+            if (options.explore) { auto p=player.pose(obstacles); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=first_frame view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f",player.view()==View::first ? "first" : "third",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw); }
+        }
+        if (stableFrames == 60) retry.stable();
+        if (drawn) {
+#else
         if (renderer.draw(pixels, resized, camera, scene)) {
+#endif
             ++presented;
 #ifdef __ANDROID__
             if (presented > 30) {
@@ -334,8 +452,12 @@ void run(Options options, std::atomic_uint& validationErrors) {
     if (!mobileIntervals.samples().empty())
         painter::mobile::logFrameSummary("wall",painter::mobile::summarize(mobileIntervals.samples(),1000.0/30.0));
 #endif
+#ifdef __ANDROID__
+    if (session) { session.renderer().waitIdle(); session.renderer().reportTimings(); }
+#else
     renderer.waitIdle();
     renderer.reportTimings();
+#endif
     if(!cpuFrames.empty()) {std::sort(cpuFrames.begin(),cpuFrames.end());std::cout << "CPU draw-call wall ms: samples " << cpuFrames.size() << ", median " << cpuFrames[cpuFrames.size()/2] << ", p95 " << cpuFrames[std::min(cpuFrames.size()-1,cpuFrames.size()*95/100)] << "\n";}
     std::cout << "Presented " << presented << " frames\n";
     if (limit && presented < limit) throw std::runtime_error("Window closed before frame limit");

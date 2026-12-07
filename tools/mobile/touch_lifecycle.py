@@ -20,7 +20,7 @@ def last_boot():
 result={}
 try:
     before=last_boot()
-    adb('shell','am','start','-n','org.painterengine.mobile/.PainterActivity','--es','painter_scene','valley','--es','painter_lighting','shadow','--es','painter_shadow_size','512','--es','painter_atmosphere','daylight','--es','painter_art','standard','--es','painter_run','interactive')
+    adb('shell','am','start','-n','org.painterengine.mobile/.PainterActivity','--es','painter_scene','valley','--es','painter_lighting','shadow','--es','painter_shadow_size','512','--es','painter_atmosphere','daylight','--es','painter_art','standard','--es','painter_run','interactive','--es','painter_explore','off')
     deadline=time.monotonic()+45
     while time.monotonic()<deadline:
         boot=last_boot()

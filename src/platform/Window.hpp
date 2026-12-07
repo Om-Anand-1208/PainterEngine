@@ -8,8 +8,11 @@
 #include "scene/Camera.hpp"
 #ifdef __ANDROID__
 #include "platform/mobile/mobile_input.hpp"
+#include "platform/mobile/explore.hpp"
 #include <atomic>
 #include <optional>
+#include <stdexcept>
+struct AndroidSurfaceUnavailable : std::runtime_error { using std::runtime_error::runtime_error; };
 #endif
 
 class Window {
@@ -24,6 +27,11 @@ public:
     VkExtent2D drawableSize() const;
     // Handles queued events. When suspended, sleep until the next event.
     bool poll(bool& resized, bool suspended, CameraInput& input);
+#ifdef __ANDROID__
+    void cancelMobileInput() { touch_.cancel(); exploreTouch_.cancel(); touchDevice_.reset(); }
+    void setExploration(bool enabled) { exploration_=enabled; cancelMobileInput(); }
+    painter::explore::Touch& explorationTouch() { return exploreTouch_; }
+#endif
 
 private:
     void capture(bool enabled);
@@ -34,6 +42,9 @@ private:
     static bool SDLCALL watchLifecycle(void* userdata, SDL_Event* event);
     std::atomic_bool appSuspended_{false};
     painter::mobile::Touch touch_;
+    painter::explore::Touch exploreTouch_;
+    bool exploration_{};
+    float exploreAspect_{};
     std::optional<SDL_TouchID> touchDevice_;
 #endif
 };

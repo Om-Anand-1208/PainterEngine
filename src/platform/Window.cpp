@@ -48,8 +48,13 @@ std::vector<const char*> Window::instanceExtensions() const {
 
 VkSurfaceKHR Window::createSurface(VkInstance instance) const {
     VkSurfaceKHR surface{};
-    if (!SDL_Vulkan_CreateSurface(window_, instance, nullptr, &surface))
+    if (!SDL_Vulkan_CreateSurface(window_, instance, nullptr, &surface)) {
+#ifdef __ANDROID__
+        throw AndroidSurfaceUnavailable(std::string("SDL_Vulkan_CreateSurface: ") + SDL_GetError());
+#else
         throw sdlError("SDL_Vulkan_CreateSurface");
+#endif
+    }
     return surface;
 }
 
@@ -73,7 +78,7 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
     input = CameraInput{};
     SDL_Event event;
     if (suspended) {
-        if (!SDL_WaitEvent(&event)) throw sdlError("SDL_WaitEvent");
+        if (!SDL_WaitEventTimeout(&event, 100)) return true;
     }
     bool hasEvent = suspended || SDL_PollEvent(&event);
     while (hasEvent) {
@@ -82,23 +87,28 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
         case SDL_EVENT_FINGER_DOWN:
             if (!appSuspended_.load() && (!touchDevice_ || *touchDevice_ == event.tfinger.touchID)) {
                 touchDevice_=event.tfinger.touchID;
-                touch_.down(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
+                if (exploration_) exploreTouch_.down(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
+                else touch_.down(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
             }
             break;
         case SDL_EVENT_FINGER_MOTION:
-            if (!appSuspended_.load() && touchDevice_ && *touchDevice_ == event.tfinger.touchID)
-                touch_.motion(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
+            if (!appSuspended_.load() && touchDevice_ && *touchDevice_ == event.tfinger.touchID) {
+                if (exploration_) exploreTouch_.motion(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
+                else touch_.motion(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
+            }
             break;
         case SDL_EVENT_FINGER_UP:
-            if (touchDevice_ && *touchDevice_ == event.tfinger.touchID)
-                touch_.up(static_cast<std::int64_t>(event.tfinger.fingerID));
+            if (touchDevice_ && *touchDevice_ == event.tfinger.touchID) {
+                if (exploration_) exploreTouch_.up(static_cast<std::int64_t>(event.tfinger.fingerID));
+                else touch_.up(static_cast<std::int64_t>(event.tfinger.fingerID));
+            }
             break;
         case SDL_EVENT_FINGER_CANCELED:
         case SDL_EVENT_WILL_ENTER_BACKGROUND:
         case SDL_EVENT_DID_ENTER_BACKGROUND:
-            touch_.cancel(); touchDevice_.reset(); break;
+            cancelMobileInput(); break;
         case SDL_EVENT_DID_ENTER_FOREGROUND:
-            touch_.cancel(); touchDevice_.reset(); resized=true; break;
+            cancelMobileInput(); resized=true; break;
 #endif
         case SDL_EVENT_QUIT:
         case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
@@ -127,7 +137,7 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
         case SDL_EVENT_WINDOW_MINIMIZED:
         case SDL_EVENT_WINDOW_HIDDEN:
 #ifdef __ANDROID__
-            touch_.cancel(); touchDevice_.reset();
+            cancelMobileInput();
 #endif
             if (SDL_GetWindowRelativeMouseMode(window_)) capture(false);
             input.look = {};
@@ -136,7 +146,7 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
         case SDL_EVENT_WINDOW_RESTORED:
         case SDL_EVENT_WINDOW_SHOWN:
 #ifdef __ANDROID__
-            touch_.cancel(); touchDevice_.reset();
+            cancelMobileInput();
 #endif
             resized = true;
             break;
@@ -147,8 +157,13 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
     if (!appSuspended_.load()) {
         int w=0,h=0;
         if (SDL_GetWindowSize(window_,&w,&h) && w>0 && h>0) {
-            auto t=touch_.consume(float(w)/float(h));
-            input.movement={t.right,0,t.forward}; input.look={t.lookX,t.lookY}; input.analog=true;
+            if (exploration_) {
+                float aspect=float(w)/float(h);
+                if (aspect != exploreAspect_) { exploreAspect_=aspect; exploreTouch_.resize(aspect); }
+            } else {
+                auto t=touch_.consume(float(w)/float(h));
+                input.movement={t.right,0,t.forward}; input.look={t.lookX,t.lookY}; input.analog=true;
+            }
         }
     }
 #else

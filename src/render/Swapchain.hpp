@@ -12,7 +12,7 @@ public:
 
     VkExtent2D extent() const { return extent_; }
     VkSurfaceTransformFlagBitsKHR transform() const { return transform_; }
-    bool initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false, bool hybrid = false, bool environment = false);
+    bool initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false, bool hybrid = false, bool environment = false, bool hud = false);
     void record(VkCommandBuffer cmd, uint32_t index, const SceneDraw& draw) const;
     VkSemaphore renderFinished(uint32_t index) const { return images_[index].finished; }
     VkResult present(uint32_t index);

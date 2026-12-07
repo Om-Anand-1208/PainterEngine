@@ -1,0 +1,20 @@
+{
+  "requested_seconds": 10,
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "battery_c": 32.0,
+      "thermal_status": 0,
+      "pss_kib": 136383
+    },
+    {
+      "elapsed_s": 10.17,
+      "battery_c": 32.0,
+      "thermal_status": 0,
+      "pss_kib": 135736
+    }
+  ],
+  "windows": [],
+  "completed": true,
+  "elapsed_s": 10.17
+}

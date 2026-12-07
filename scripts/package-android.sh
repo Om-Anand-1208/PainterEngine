@@ -14,6 +14,16 @@ stage=$(mktemp -d "$root/build/painter-apk-stage.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 cmake --build build/android-arm64 -j "${PAINTER_BUILD_JOBS:-4}"
 python3 tasks/m8_mobile_code/package_assets.py --project . --shaders build/android-arm64/shaders --output "$stage/assets" --temple assets/demo/m7a/ruined_courtyard.glb
+python3 - "$stage/assets" <<'PYCODE'
+import json, hashlib, shutil, sys
+from pathlib import Path
+root=Path(sys.argv[1]); manifest=root/'asset-manifest.json'; d=json.loads(manifest.read_text())
+for name, source in [('shaders/hud.vert.spv','build/android-arm64/shaders/hud.vert.spv'),('shaders/hud.frag.spv','build/android-arm64/shaders/hud.frag.spv'),('scenes/mannequin.glb','assets/demo/mobile/mannequin.glb')]:
+    dest=root/name; shutil.copyfile(source,dest); data=dest.read_bytes()
+    d['files'].append({'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+d['files'].sort(key=lambda x:x['path']); manifest.write_text(json.dumps(d,indent=2)+'\n')
+(root/'asset-list.txt').write_text(''.join(x['path']+'\n' for x in d['files']))
+PYCODE
 for shader in build/android-arm64/shaders/*.spv; do spirv-val --target-env vulkan1.1 "$shader"; done
 mkdir -p "$stage/classes" "$stage/dex" "$stage/jniLibs/arm64-v8a"
 mapfile -d '' -t java_sources < <(find "$sdl_source/android-project/app/src/main/java" android/app/src/main/java -name '*.java' -print0)
@@ -39,4 +49,11 @@ JAVA_HOME="$java_home" "$tools/apksigner" sign --ks "$out/debug.keystore" --ks-k
 JAVA_HOME="$java_home" "$tools/apksigner" verify "$out/PainterEngine-mobile-debug.apk"
 "$tools/zipalign" -c -P 16 4 "$out/PainterEngine-mobile-debug.apk"
 python3 tasks/m8_mobile_code/apk_audit.py "$out/PainterEngine-mobile-debug.apk"
+python3 - "$out/PainterEngine-mobile-debug.apk" <<'PYCODE'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as z:
+    for path in ('assets/shaders/hud.vert.spv','assets/shaders/hud.frag.spv','assets/scenes/mannequin.glb'):
+        if path not in z.namelist() or not z.read(path): raise SystemExit('Missing exploration asset: '+path)
+print('Exploration APK assets present')
+PYCODE
 sha256sum "$out/PainterEngine-mobile-debug.apk"

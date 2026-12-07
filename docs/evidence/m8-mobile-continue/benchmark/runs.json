@@ -1,0 +1,263 @@
+[
+  {
+    "repeat": 1,
+    "mode": "control",
+    "pss_kib": 132092,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.672,
+        "p95": 17.6428,
+        "p99": 18.2594,
+        "max": 19.5641,
+        "miss": 0.0,
+        "mean": 16.6512
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 14.9595,
+        "p95": 15.3918,
+        "p99": 15.5984,
+        "max": 15.8708,
+        "miss": 0.0,
+        "mean": 14.9007
+      }
+    ]
+  },
+  {
+    "repeat": 1,
+    "mode": "tps",
+    "pss_kib": 136399,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.6552,
+        "p95": 17.4037,
+        "p99": 18.8092,
+        "max": 19.3438,
+        "miss": 0.0,
+        "mean": 16.6472
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 14.9601,
+        "p95": 15.2312,
+        "p99": 15.4745,
+        "max": 15.5606,
+        "miss": 0.0,
+        "mean": 14.8796
+      }
+    ]
+  },
+  {
+    "repeat": 1,
+    "mode": "fps",
+    "pss_kib": 133404,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.634,
+        "p95": 17.5668,
+        "p99": 18.4471,
+        "max": 19.4178,
+        "miss": 0.0,
+        "mean": 16.6464
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 14.9544,
+        "p95": 15.2513,
+        "p99": 15.4955,
+        "max": 16.3585,
+        "miss": 0.0,
+        "mean": 14.9025
+      }
+    ]
+  },
+  {
+    "repeat": 2,
+    "mode": "control",
+    "pss_kib": 133477,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.6614,
+        "p95": 17.7339,
+        "p99": 19.0681,
+        "max": 20.0692,
+        "miss": 0.0,
+        "mean": 16.6524
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 15.0295,
+        "p95": 15.3255,
+        "p99": 15.5587,
+        "max": 15.7025,
+        "miss": 0.0,
+        "mean": 14.8774
+      }
+    ]
+  },
+  {
+    "repeat": 2,
+    "mode": "tps",
+    "pss_kib": 132175,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.6923,
+        "p95": 17.8305,
+        "p99": 19.7858,
+        "max": 20.605,
+        "miss": 0.0,
+        "mean": 16.651
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 14.956,
+        "p95": 15.2978,
+        "p99": 15.6382,
+        "max": 17.6394,
+        "miss": 0.0,
+        "mean": 14.8778
+      }
+    ]
+  },
+  {
+    "repeat": 2,
+    "mode": "fps",
+    "pss_kib": 135818,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.6767,
+        "p95": 17.4285,
+        "p99": 18.8308,
+        "max": 19.0465,
+        "miss": 0.0,
+        "mean": 16.6424
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 14.9837,
+        "p95": 15.2282,
+        "p99": 15.4716,
+        "max": 15.7338,
+        "miss": 0.0,
+        "mean": 14.9219
+      }
+    ]
+  },
+  {
+    "repeat": 3,
+    "mode": "control",
+    "pss_kib": 134527,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.6621,
+        "p95": 17.691,
+        "p99": 18.4406,
+        "max": 18.9948,
+        "miss": 0.0,
+        "mean": 16.6505
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 15.042,
+        "p95": 15.3354,
+        "p99": 15.7431,
+        "max": 16.8987,
+        "miss": 0.0,
+        "mean": 14.9503
+      }
+    ]
+  },
+  {
+    "repeat": 3,
+    "mode": "tps",
+    "pss_kib": 135799,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.6672,
+        "p95": 17.5521,
+        "p99": 18.2702,
+        "max": 19.6275,
+        "miss": 0.0,
+        "mean": 16.6457
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 14.9913,
+        "p95": 15.2468,
+        "p99": 15.5809,
+        "max": 17.0499,
+        "miss": 0.0,
+        "mean": 14.9203
+      }
+    ]
+  },
+  {
+    "repeat": 3,
+    "mode": "fps",
+    "pss_kib": 130064,
+    "battery_c": 32.0,
+    "thermal_status": 0,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300.0,
+        "median": 16.6872,
+        "p95": 17.7702,
+        "p99": 19.2215,
+        "max": 21.115,
+        "miss": 0.0,
+        "mean": 16.646
+      },
+      {
+        "kind": "gpu",
+        "n": 300.0,
+        "median": 14.9731,
+        "p95": 15.3661,
+        "p99": 16.2525,
+        "max": 19.0643,
+        "miss": 0.0,
+        "mean": 14.9114
+      }
+    ]
+  }
+]

@@ -5,9 +5,16 @@
 #include <string>
 #include <vector>
 
+class VulkanError : public std::runtime_error {
+public:
+    const VkResult result;
+    VulkanError(VkResult r, const char* operation)
+        : std::runtime_error(std::string(operation) + " returned VkResult " + std::to_string(r)), result(r) {}
+};
+
 inline void check(VkResult result, const char* operation) {
     if (result != VK_SUCCESS)
-        throw std::runtime_error(std::string(operation) + " returned VkResult " + std::to_string(result));
+        throw VulkanError(result, operation);
 }
 
 template<class T, class Query>

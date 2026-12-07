@@ -36,7 +36,7 @@ private:
 }
 
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
-                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment) {
+                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment, bool hud) {
     if (environment && (!lighting || diagnosticUnlit || explicitLod || diagnosticDepth)) throw std::invalid_argument("Environment requires a lit colour pipeline");
     painterly_ = painterly;
     maskAllowed_ = !diagnosticUnlit && !explicitLod;
@@ -83,6 +83,8 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
         if(failpoint_==3) throw std::runtime_error("Injected sky pipeline failure");
 #endif
     }
+
+    if (hud) { hud_=std::make_unique<painter::explore::HudPipeline>(device_); hud_->initialize(pass_,shaderDir); }
 
     Shader vert(device_, shaderDir / "scene.vert.spv");
     Shader frag(device_, shaderDir / (hybrid ? (shadowLayout ? "hybrid_shadow.frag.spv" : "hybrid_lit.frag.spv") : (painterly ? (shadowLayout ? "art_shadow.frag.spv" : "art_lit.frag.spv") : (shadowLayout ? "shadow_scene.frag.spv" : "scene.frag.spv"))));
@@ -196,10 +198,12 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData)+sizeof(ArtProfile), sizeof(mask), &mask);
         draw.meshes.draw(cmd, static_cast<MeshId>(item.mesh));
     }
+    if (draw.hudCount) { if (!hud_) throw std::logic_error("HUD pipeline unavailable"); hud_->record(cmd,draw.hudVertices,draw.hudCount); }
     vkCmdEndRenderPass(cmd);
 }
 
 Pipeline::~Pipeline() {
+    hud_.reset();
     sky_.reset();
     vkDestroyPipeline(device_, doublePipeline_, nullptr);
     vkDestroyPipeline(device_, pipeline_, nullptr);
