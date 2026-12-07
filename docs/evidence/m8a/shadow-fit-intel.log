@@ -1,0 +1,58 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 31
+Textures: 9 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+sampled 0.491729/0.491729 0.501182/0.501182
+pixel (8,8) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+full 512 depth blocker 0.491729 receiver 0.501182 PASS
+Texture lifetime totals: 9 image uploads, 25 descriptor allocations, 25 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 31
+Textures: 9 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+sampled 0.479523/0.479523 0.512286/0.512286
+pixel (8,8) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 31
+Textures: 9 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (8,8) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+out-of-frustum terrain receiver lit PASS
+Texture lifetime totals: 9 image uploads, 25 descriptor allocations, 25 descriptor updates
+local 512 depth blocker 0.479523 receiver 0.512286 PASS
+Texture lifetime totals: 9 image uploads, 25 descriptor allocations, 25 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 65792
+Materials: 31
+Textures: 9 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+sampled 0.491729/0.491729 0.501182/0.501182
+pixel (8,8) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+full 1024 depth blocker 0.491729 receiver 0.501182 PASS
+Texture lifetime totals: 9 image uploads, 25 descriptor allocations, 25 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 65792
+Materials: 31
+Textures: 9 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+sampled 0.479523/0.479523 0.512286/0.512286
+pixel (8,8) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 65792
+Materials: 31
+Textures: 9 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (8,8) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+out-of-frustum terrain receiver lit PASS
+Texture lifetime totals: 9 image uploads, 25 descriptor allocations, 25 descriptor updates
+local 1024 depth blocker 0.479523 receiver 0.512286 PASS
+Texture lifetime totals: 9 image uploads, 25 descriptor allocations, 25 descriptor updates

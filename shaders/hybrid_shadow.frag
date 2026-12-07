@@ -7,7 +7,7 @@ layout(location = 0) in vec3 worldNormal;
 layout(location = 1) in vec3 vertexColour;
 layout(location = 2) in vec2 textureUV;
 layout(location = 3) in float diagnosticLod;
-layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; mat4 lightViewProjection; } frame;
+layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; mat4 lightViewProjection;  mat4 inverseViewProjection; vec4 eyeDensity; vec4 horizonStart; vec4 zenithEnabled; vec4 sunColourStrength; } frame;
 layout(set = 1, binding = 0) uniform sampler2D baseColour;
 layout(set = 2, binding = 0) uniform sampler2D shadowDepth;
 layout(location = 4) in vec3 worldPosition;
@@ -59,6 +59,19 @@ vec3 hybridAlbedo(vec3 base) {
 
 layout(location = 0) out vec4 outColour;
 
+// Insert after SceneFrame declaration, before main. All RGB linear.
+vec3 environmentSkyBase(vec3 ray) {
+    return mix(frame.horizonStart.rgb,frame.zenithEnabled.rgb,sqrt(clamp(ray.y,0.0,1.0)));
+}
+vec3 environmentFog(vec3 lit,vec3 world) {
+    if(frame.zenithEnabled.w<0.5 || frame.eyeDensity.w==0.0) return lit;
+    vec3 offset=world-frame.eyeDensity.xyz;
+    float distanceToEye=length(offset);
+    if(distanceToEye<=frame.horizonStart.w || distanceToEye<=1e-6) return lit;
+    float t=exp(-min(80.0,frame.eyeDensity.w*max(0.0,distanceToEye-frame.horizonStart.w)));
+    return mix(environmentSkyBase(offset/distanceToEye),lit,t);
+}
+
 void main() {
     vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod) : texture(baseColour, textureUV);
     vec3 sampleColour = sampled.rgb;
@@ -72,7 +85,7 @@ void main() {
     }
     if (!gl_FrontFacing) n = -n;
     if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
-        outColour = vec4(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0) * shadowVisibility(n), 0.0, 1.0), 1.0);
+        outColour = vec4(environmentFog(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0) * shadowVisibility(n), 0.0, 1.0), worldPosition), 1.0);
         return;
     }
     // Preserve the legacy orientation cue and diagnostic specializations.

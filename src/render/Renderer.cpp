@@ -5,9 +5,15 @@
 #include <iostream>
 #include <algorithm>
 #include <vector>
+#include <glm/gtc/type_ptr.hpp>
+#include <glm/gtc/matrix_inverse.hpp>
 
-void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips) {
+void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems) {
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
+    environment_ = m8a::validated(environment);
+    if (environment_.enabled && !lighting) throw std::invalid_argument("Environment requires lit or shadow lighting");
+    if (!shadowFitItems.empty() && !shadowSize) throw std::invalid_argument("Local shadow fit requires shadows");
+    shadowFitItems_.assign(shadowFitItems.begin(),shadowFitItems.end());
     painterly_ = painterly;
     hybrid_ = hybrid;
     light_ = validatedLight(light);
@@ -16,6 +22,7 @@ void Renderer::initialize(const MeshRegistry& registry, const Materials& materia
         vkGetPhysicalDeviceProperties(device_.physical, &properties);
         if (properties.limits.maxPushConstantsSize < sizeof(ObjectData) + sizeof(ArtProfile) + sizeof(glm::vec4))
             throw std::runtime_error("Material coverage requires 128 bytes of push constants");
+        if (properties.limits.maxUniformBufferRange < sizeof(FrameUniform)) throw std::runtime_error("Frame uniform exceeds device limit");
     }
     registry_ = &registry;
     if (benchmark) {
@@ -89,14 +96,14 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
         (void)material;
     }
     glm::mat4 lightViewProjection(1);
-    if (shadow_) lightViewProjection=shadowProjection(*registry_, items, light_.direction);
+    if (shadow_) lightViewProjection=shadowProjection(*registry_, shadowFitItems_.empty() ? items : std::span<const DrawItem>(shadowFitItems_), light_.direction);
     if (resized || recreate_) {
         if (swapchain_) {
             waitIdle();
             swapchain_.reset();
         }
         auto replacement = std::make_unique<Swapchain>(device_);
-        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_)) {
+        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled)) {
             recreate_ = true;
             return false;
         }
@@ -104,6 +111,16 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
         recreate_ = false;
     }
 
+    const auto extent = swapchain_->extent();
+    auto uniform = makeFrameUniform(Camera::projection(static_cast<float>(extent.width) / extent.height) * camera.view(), light_);
+    uniform.lightViewProjection = lightViewProjection;
+    if (environment_.enabled) {
+        const auto inverse = glm::inverse(uniform.viewProjection);
+        std::array<float,16> matrix{};
+        std::copy_n(glm::value_ptr(inverse), matrix.size(), matrix.begin());
+        const auto eye = camera.position();
+        uniform.environment = m8a::makeTail(environment_, {eye.x, eye.y, eye.z}, matrix);
+    }
     auto& frame = frames_[nextFrame_];
     check(vkWaitForFences(device_.logical, 1, &frame.submitted, VK_TRUE, UINT64_MAX), "wait for frame slot");
     collectTiming(nextFrame_);
@@ -123,9 +140,6 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
     check(vkBeginCommandBuffer(frame.cmd, &begin), "begin command buffer");
     if (queryPool_) { vkCmdResetQueryPool(frame.cmd,queryPool_,uint32_t(nextFrame_*2),2); vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,queryPool_,uint32_t(nextFrame_*2)); }
-    const auto extent = swapchain_->extent();
-    auto uniform = makeFrameUniform(Camera::projection(static_cast<float>(extent.width) / extent.height) * camera.view(), light_);
-    uniform.lightViewProjection = lightViewProjection;
     frame.cameraBuffer.write(std::as_bytes(std::span(&uniform, 1)));
     if (shadow_) shadow_->record(frame.cmd, nextFrame_, lightViewProjection, meshes_, items, textures_);
     swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE});

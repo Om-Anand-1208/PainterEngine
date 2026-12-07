@@ -36,7 +36,8 @@ private:
 }
 
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
-                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid) {
+                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment) {
+    if (environment && (!lighting || diagnosticUnlit || explicitLod || diagnosticDepth)) throw std::invalid_argument("Environment requires a lit colour pipeline");
     painterly_ = painterly;
     maskAllowed_ = !diagnosticUnlit && !explicitLod;
     VkAttachmentDescription colour{};
@@ -75,6 +76,13 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     renderPass.pSubpasses = &subpass;
     renderPass.pDependencies = &acquire;
     check(vkCreateRenderPass(device_, &renderPass, nullptr, &pass_), "create render pass");
+    if (environment) {
+        sky_ = std::make_unique<m8a::SkyPipeline>(device_);
+        sky_->initialize(pass_, cameraLayout, shaderDir);
+#ifdef PAINTER_TESTS
+        if(failpoint_==3) throw std::runtime_error("Injected sky pipeline failure");
+#endif
+    }
 
     Shader vert(device_, shaderDir / "scene.vert.spv");
     Shader frag(device_, shaderDir / (hybrid ? (shadowLayout ? "hybrid_shadow.frag.spv" : "hybrid_lit.frag.spv") : (painterly ? (shadowLayout ? "art_shadow.frag.spv" : "art_lit.frag.spv") : (shadowLayout ? "shadow_scene.frag.spv" : "scene.frag.spv"))));
@@ -172,6 +180,7 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
     VkViewport viewport{0, 0, static_cast<float>(extent.width), static_cast<float>(extent.height), 0, 1};
     vkCmdSetViewport(cmd, 0, 1, &viewport);
     vkCmdSetScissor(cmd, 0, 1, &pass.renderArea);
+    if (sky_) sky_->record(cmd, draw.camera);
     vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_);
     vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 0, 1, &draw.camera, 0, nullptr);
     if (draw.shadow) vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 2, 1, &draw.shadow, 0, nullptr);
@@ -191,6 +200,7 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
 }
 
 Pipeline::~Pipeline() {
+    sky_.reset();
     vkDestroyPipeline(device_, doublePipeline_, nullptr);
     vkDestroyPipeline(device_, pipeline_, nullptr);
     vkDestroyPipelineLayout(device_, layout_, nullptr);

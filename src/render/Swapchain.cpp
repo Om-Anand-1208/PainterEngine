@@ -27,7 +27,7 @@ VkCompositeAlphaFlagBitsKHR chooseAlpha(VkCompositeAlphaFlagsKHR supported) {
 }
 }
 
-bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid) {
+bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment) {
     VkSurfaceCapabilitiesKHR caps;
     check(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device_.physical, device_.surface, &caps), "query surface capabilities");
     extent_ = caps.currentExtent;
@@ -64,7 +64,7 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
     auto images = enumerate<VkImage>("enumerate swapchain images", [&](auto* n, auto out) {
         return vkGetSwapchainImagesKHR(device_.logical, chain_, n, out);
     });
-    pipeline_.initialize(format.format, device_.depthFormat, cameraLayout, textureLayout, shaderDir, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, false, false, false, lighting, shadowLayout, painterly, hybrid);
+    pipeline_.initialize(format.format, device_.depthFormat, cameraLayout, textureLayout, shaderDir, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, false, false, false, lighting, shadowLayout, painterly, hybrid, environment);
     images_.resize(images.size());
     for (size_t i = 0; i < images.size(); ++i) {
         auto& target = images_[i];

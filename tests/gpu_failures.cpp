@@ -57,10 +57,12 @@ int main(int,char**) {
                 check(vkCreateDescriptorSetLayout(device.logical,&ci,nullptr,&camera),"create pipeline failure layout");
                 try {
                     for(int point=1;point<=2;++point) { bool rejected=false; try { Pipeline failed(device.logical);failed.setDiagnosticFailpoint(point);failed.initialize(VK_FORMAT_R8G8B8A8_SRGB,device.depthFormat,camera,recovered.layout(),std::filesystem::path(SDL_GetBasePath())/"shaders"); } catch(const std::runtime_error& e) { rejected=std::string(e.what()).find("Injected double-sided")!=std::string::npos; } if(!rejected)throw std::runtime_error("Pipeline failure not reached"); }
+                    { bool rejected=false; try { Pipeline failed(device.logical);failed.setDiagnosticFailpoint(3);failed.initialize(VK_FORMAT_R8G8B8A8_SRGB,device.depthFormat,camera,recovered.layout(),std::filesystem::path(SDL_GetBasePath())/"shaders",VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,false,false,false,true,VK_NULL_HANDLE,false,false,true); } catch(const std::runtime_error& e) { rejected=std::string(e.what()).find("Injected sky")!=std::string::npos; } if(!rejected) throw std::runtime_error("Sky failure not reached"); }
+                    { bool rejected=false; try { Pipeline failed(device.logical);failed.initialize(VK_FORMAT_R8G8B8A8_SRGB,device.depthFormat,camera,recovered.layout(),"/nonexistent-painter-shaders",VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,false,false,false,true,VK_NULL_HANDLE,false,false,true); } catch(const std::runtime_error&) { rejected=true; } if(!rejected) throw std::runtime_error("Missing sky shader accepted"); }
                     { Pipeline valid(device.logical);valid.initialize(VK_FORMAT_R8G8B8A8_SRGB,device.depthFormat,camera,recovered.layout(),std::filesystem::path(SDL_GetBasePath())/"shaders"); }
                 } catch(...) {vkDestroyDescriptorSetLayout(device.logical,camera,nullptr);throw;}
                 vkDestroyDescriptorSetLayout(device.logical,camera,nullptr);
-                std::cout << "2 double-sided pipeline failures cleaned up; recovery passed\n";
+                std::cout << "2 double-sided and 2 sky pipeline failures cleaned up; recovery passed\n";
             }
             vkDestroyCommandPool(device.logical,pool,nullptr);
             std::cout << "12 ownership failures cleaned up; subsequent initialization passed\n";

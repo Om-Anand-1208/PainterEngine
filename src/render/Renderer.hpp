@@ -15,7 +15,7 @@ public:
     Renderer(const Renderer&) = delete;
     Renderer& operator=(const Renderer&) = delete;
 
-    void initialize(const MeshRegistry& registry, const Materials& materials, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, bool benchmark = false, bool painterly = false, bool hybrid = false, bool coverageMips = false);
+    void initialize(const MeshRegistry& registry, const Materials& materials, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, bool benchmark = false, bool painterly = false, bool hybrid = false, bool coverageMips = false, m8a::Config environment = {}, std::span<const DrawItem> shadowFitItems = {});
     bool draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items);
     void waitIdle();
     void reportTimings();
@@ -46,6 +46,8 @@ private:
     bool painterly_{};
     bool hybrid_{};
     LightConfig light_{};
+    m8a::Config environment_{};
+    std::vector<DrawItem> shadowFitItems_;
     VkQueryPool queryPool_{};
     uint32_t timestampBits_{};
     float timestampPeriod_{};

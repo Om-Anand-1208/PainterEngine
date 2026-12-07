@@ -1,0 +1,61 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+      Start  2: m8a_cpu
+ 1/28 Test  #2: m8a_cpu ..........................   Passed    0.01 sec
+      Start  3: m8a_assets
+ 2/28 Test  #3: m8a_assets .......................   Passed    0.21 sec
+      Start  5: art_cpu
+ 3/28 Test  #5: art_cpu ..........................   Passed    0.01 sec
+      Start  8: shadow_projection
+ 4/28 Test  #8: shadow_projection ................   Passed    0.01 sec
+      Start  9: draw_validation
+ 5/28 Test  #9: draw_validation ..................   Passed    0.01 sec
+      Start 11: lighting_cpu
+ 6/28 Test #11: lighting_cpu .....................   Passed    0.01 sec
+      Start 15: m8a_terrain
+ 7/28 Test #15: m8a_terrain ......................   Passed    1.80 sec
+      Start 16: mask_fixture_checks
+ 8/28 Test #16: mask_fixture_checks ..............   Passed    0.24 sec
+      Start 17: m7b_v6_assets
+ 9/28 Test #17: m7b_v6_assets ....................   Passed   23.82 sec
+      Start 18: m7b_growth_assets
+10/28 Test #18: m7b_growth_assets ................   Passed    5.91 sec
+      Start 19: m7b_refined_assets
+11/28 Test #19: m7b_refined_assets ...............   Passed    2.45 sec
+      Start 20: m7b_foliage_assets
+12/28 Test #20: m7b_foliage_assets ...............   Passed    1.23 sec
+      Start 21: m7b_assets
+13/28 Test #21: m7b_assets .......................   Passed    3.91 sec
+      Start 22: m7a_assets
+14/28 Test #22: m7a_assets .......................   Passed    0.41 sec
+      Start 23: glb_rejections
+15/28 Test #23: glb_rejections ...................   Passed    2.14 sec
+      Start 24: glb_mutation
+16/28 Test #24: glb_mutation .....................   Passed    3.23 sec
+      Start 25: glb_index_cap
+17/28 Test #25: glb_index_cap ....................   Passed    0.14 sec
+      Start 26: glb_vertex_cap
+18/28 Test #26: glb_vertex_cap ...................   Passed    0.31 sec
+      Start 27: glb_work_cap
+19/28 Test #27: glb_work_cap .....................   Passed    0.22 sec
+      Start 28: glb_numerical
+20/28 Test #28: glb_numerical ....................   Passed    0.80 sec
+      Start 29: glb_synthetic
+21/28 Test #29: glb_synthetic ....................   Passed    0.36 sec
+      Start 36: m7b_v6_reference_verify
+22/28 Test #36: m7b_v6_reference_verify ..........   Passed    0.10 sec
+      Start 44: coverage_mips_cpu
+23/28 Test #44: coverage_mips_cpu ................   Passed    0.02 sec
+      Start 48: png_policy
+24/28 Test #48: png_policy .......................   Passed    0.27 sec
+      Start 49: material_rejections
+25/28 Test #49: material_rejections ..............   Passed    0.31 sec
+      Start 50: materials
+26/28 Test #50: materials ........................   Passed    0.26 sec
+      Start 52: glb_fixture
+27/28 Test #52: glb_fixture ......................   Passed    0.04 sec
+      Start 54: scene_math
+28/28 Test #54: scene_math .......................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 28
+
+Total Test time (real) =  48.30 sec

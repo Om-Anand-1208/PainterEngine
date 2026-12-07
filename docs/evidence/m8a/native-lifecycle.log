@@ -1,0 +1,884 @@
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+fusermount3: mount failed: Operation not permitted
+libmutter-Message: 18:30:13.057: Running GNOME Shell (using mutter 51.1) as a Wayland display server
+libmutter-Message: 18:30:13.097: Added device '/dev/dri/renderD128' (i915) using no mode setting.
+libmutter-Message: 18:30:13.099: Created gbm renderer for '/dev/dri/renderD128'
+libmutter-Message: 18:30:13.099: Boot VGA GPU /dev/dri/renderD128 selected as primary
+** Message: 18:30:13.100: Obtained a high priority EGL context
+libmutter-Message: 18:30:13.119: Added virtual monitor Meta-0
+libmutter-Message: 18:30:13.125: Using public X11 display :2, (using unix:/tmp/.X11-unix/X3 for managed services)
+libmutter-Message: 18:30:13.125: Using Wayland display name 'gnome-shell-test-display'
+GNOME Shell-Message: 18:30:13.470: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.4' (uid=1000 pid=323996 comm="/usr/libexec/gnome-shell-calendar-server" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+GNOME Shell-Message: 18:30:13.572: Registering session with GDM
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.5' (uid=1000 pid=324055 comm="/usr/libexec/evolution-source-registry" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Sources5'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.2' (uid=1000 pid=323973 comm="/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.S" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+goa-daemon-Message: 18:30:13.620: goa-daemon version 3.58.1 starting
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.6' (uid=1000 pid=324304 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Calendar8' requested by ':1.4' (uid=1000 pid=323996 comm="/usr/libexec/gnome-shell-calendar-server" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.Shell.CalendarServer'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.7' (uid=1000 pid=324287 comm="/usr/libexec/goa-daemon" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+fusermount3: failed to unmount /run/user/1000/doc: Operation not permitted
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.Identity'
+
+(process:324327): libgoaidentity-WARNING **: 18:30:13.636: GoaKerberosIdentityManager: Using polling for change notification for credential cache type 'KCM'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.10' (uid=1000 pid=324298 comm="ibus-daemon --panel disable" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+fusermount3: user has no write access to mountpoint /run/user/1000/doc
+error: fuse init failed: Can't mount path /run/user/1000/doc
+
+(/usr/libexec/xdg-desktop-portal:324304): xdg-desktop-portal-WARNING **: 18:30:13.646: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.8 was not provided by any .service files
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gnome' requested by ':1.6' (uid=1000 pid=324304 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.freedesktop.portal.IBus'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Calendar8'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.evolution.dataserver.AddressBook10' requested by ':1.11' (uid=1000 pid=324322 comm="/usr/libexec/evolution-calendar-factory" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.AddressBook10'
+GNOME Shell-Message: 18:30:13.975: Will monitor session 1
+GNOME Shell-Message: 18:30:14.175: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+GNOME Shell-Message: 18:30:14.381: Failed to register AuthenticationAgent
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+GNOME Shell-Message: 18:30:14.414: Failed to register AuthenticationAgent
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1000 pid=323615 comm="gnome-shell --automation-script /home/om-anand/Pro" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+GNOME Shell-Message: 18:30:14.849: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.15' (uid=1000 pid=324362 comm="/usr/libexec/xdg-desktop-portal-gnome" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+GNOME Shell-Message: 18:30:15.221: [Copyous] Using Gda 6.0 database
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.602: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.604: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.605: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.607: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.608: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.609: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.611: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.621: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.624: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.625: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.627: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.628: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.630: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.632: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.637: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.641: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.645: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.679: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.690: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.691: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.692: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.693: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.694: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.698: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.699: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.748: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.750: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.751: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.755: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.761: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.764: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.766: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.769: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.771: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+
+(gnome-shell:323615): GNOME Shell-CRITICAL **: 18:30:15.777: Error: No object to track signals
+
+Stack trace:
+  connectObject@resource:///org/gnome/shell/misc/signalTracker.js:245:19
+  GObject.Object.prototype.connectObject@resource:///org/gnome/shell/ui/environment.js:308:19
+  TextItem@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/items/textItem.js:35:9
+  addEntry/item<@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:486:14
+  addEntry@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/lib/ui/clipboardDialog.js:504:6
+  initEntryTracker@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:245:34
+  async*enable@file:///home/om-anand/.local/share/gnome-shell/extensions/copyous@boerdereinar.dev/extension.js:116:8
+  _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:268:38
+  loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:435:32
+  async*_loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:762:24
+  async*_enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:768:48
+  _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:803:20
+  async*init@resource:///org/gnome/shell/ui/extensionSystem.js:77:14
+  _initializeUI@resource:///org/gnome/shell/ui/main.js:321:22
+  start@resource:///org/gnome/shell/ui/main.js:182:11
+  @resource:///org/gnome/shell/ui/init.js:12:47
+  @resource:///org/gnome/shell/ui/init.js:20:20
+
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'
+
+(gnome-shell:323615): libmutter-WARNING **: 18:30:16.185: Overwriting existing binding of keysym 76 with keysym 76 (keycode 37).
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.6' (uid=1000 pid=324304 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.oo7' requested by ':1.6' (uid=1000 pid=324304 comm="/usr/libexec/xdg-desktop-portal" label="unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023")
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Activated service 'org.freedesktop.impl.portal.desktop.oo7' failed: Process org.freedesktop.impl.portal.desktop.oo7 exited with status 1
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+
+(/usr/libexec/xdg-desktop-portal:324304): xdg-desktop-portal-WARNING **: 18:30:16.291: Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.oo7: Process org.freedesktop.impl.portal.desktop.oo7 exited with status 1
+GNOME Shell-Message: 18:30:16.306: GNOME Shell started at Mon Dec 07 2026 18:30:13 GMT+0530 (India Standard Time)
+GNOME Shell-Message: 18:30:16.307: Registering display with GDM
+
+(gnome-shell:323615): GnomeDesktop-WARNING **: 18:30:16.369: Could not create transient scope for PID 327715: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
+Scene: 68 instances
+Local shadow fit: 67 static items, terrain excluded from bounds only
+dbus-daemon[323614]: [session uid=1000 pid=323614 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+
+(gnome-shell:323615): libmutter-WARNING **: 18:30:16.584: Failed to inhibit: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ScreenSaver was not provided by any .service files
+SDL video driver: wayland
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Geometry: 28 meshes, 24128 vertices, 72498 indices, 1351624 bytes
+Texture image allocation bytes: 6714896
+Materials: 9
+Textures: 9 images, 9 texture combinations, 2 samplers
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Swapchain: 1280x648, 4 images, format 50, depth 126, FIFO
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+Swapchain: 900x473, 4 images, format 50, depth 126, FIFO
+
+(gnome-shell:323615): libmutter-WARNING **: 18:30:19.363: Tried to ping window W0 (Painter Engine) with a bad serial! Not allowed.
+Presented 94 frames
+Texture lifetime totals: 9 image uploads, 9 descriptor allocations, 9 descriptor updates
+GNOME Shell-Message: 18:30:19.429: Wayland compositor resize/minimize/restore/close sequence passed
+------------------------------------------------------------
+------------------------------------------------------------
+** Message: 18:30:19.432: Shutting down GNOME Shell
+Gdk-Message: 18:30:19.619: Lost connection to Wayland compositor.
+Gdk-Message: 18:30:19.619: Lost connection to Wayland compositor.
+Gdk-Message: 18:30:19.619: Error reading events from display: Broken pipe
+libmutter-Message: 18:30:19.640: Removed virtual monitor Meta-0
+A connection to the bus can't be made
+
+(evolution-calendar-factory:324322): libedbus-private-WARNING **: 18:30:19.667: Error setting property 'ConnectionStatus' on interface org.gnome.evolution.dataserver.Source: The connection is closed (g-io-error-quark, 18)
+
+(evolution-calendar-factory:324322): libedbus-private-WARNING **: 18:30:19.667: Error setting property 'ConnectionStatus' on interface org.gnome.evolution.dataserver.Source: The connection is closed (g-io-error-quark, 18)

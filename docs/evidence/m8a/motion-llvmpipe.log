@@ -1,0 +1,9 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Texture image allocation bytes: 5949696
+Materials: 9
+Textures: 9 images, 9 texture combinations, 2 samplers
+Geometry: 28 meshes, 24128 vertices, 72498 indices, 1351624 bytes
+PASS: 16 actual Vulkan camera positions from plaza through arch; ordinary mips and 512 full-fit shadows
+Texture lifetime totals: 9 image uploads, 9 descriptor allocations, 9 descriptor updates

@@ -15,6 +15,7 @@ public:
     void fit(glm::vec3 minimum, glm::vec3 maximum);
     void update(const CameraInput& input, float seconds);
     glm::mat4 view() const;
+    glm::vec3 position() const { return position_; }
     static glm::mat4 projection(float aspect);
 
 private:

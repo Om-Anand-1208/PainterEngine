@@ -3,6 +3,8 @@
 #include "render/MeshBuffers.hpp"
 #include "render/Textures.hpp"
 #include <filesystem>
+#include <memory>
+#include "render/SkyPipeline.hpp"
 
 struct SceneDraw {
     const MeshBuffers& meshes;
@@ -19,7 +21,7 @@ public:
     Pipeline(const Pipeline&) = delete;
     Pipeline& operator=(const Pipeline&) = delete;
 
-    void initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, VkImageLayout finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, bool diagnosticUnlit = false, bool explicitLod = false, bool diagnosticDepth = false, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false, bool hybrid = false);
+    void initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, VkImageLayout finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, bool diagnosticUnlit = false, bool explicitLod = false, bool diagnosticDepth = false, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false, bool hybrid = false, bool environment = false);
     void record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D extent, const SceneDraw& draw) const;
     VkRenderPass renderPass() const { return pass_; }
 #ifdef PAINTER_TESTS
@@ -32,6 +34,7 @@ private:
     VkPipelineLayout layout_{};
     VkPipeline pipeline_{};
     VkPipeline doublePipeline_{};
+    std::unique_ptr<m8a::SkyPipeline> sky_;
 #ifdef PAINTER_TESTS
     int failpoint_{};
 #endif

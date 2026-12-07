@@ -1,0 +1,8 @@
+{
+  "seed": 801,
+  "terrain_vertices": 4225,
+  "terrain_triangles": 8192,
+  "terrain_half_extent": 16,
+  "source_courtyard_sha256": "58ebc182cb9dd5b6c509309b01a570091dea0b1de794a61811352fba8af8c49a",
+  "combined_sha256": "44c982f6087861f8987f781e6164fbae68677bb28a885c9ee7a52b93a57abfd8"
+}

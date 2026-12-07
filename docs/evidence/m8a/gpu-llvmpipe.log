@@ -1,0 +1,46 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (8,8) actual 126 152 170 255 expected 126 152 170 255 tolerance 3
+pixel (8,8) actual 151 172 185 255 expected 151 172 186 255 tolerance 3
+Texture image allocation bytes: 28672
+Materials: 31
+Textures: 10 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+PASS: GPU zero-density geometry identity, near/far numerical fog and sky camera invariance
+Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

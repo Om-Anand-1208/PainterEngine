@@ -31,12 +31,36 @@ struct Options {
     std::string_view courtyardView{};
     std::string_view foliageView{};
     uint32_t shadowSize{1024};
+    m8a::Config environment{};
+    bool fogSpecified{};
+    bool localShadowFit{};
 };
 
 Options parse(int argc, char** argv) {
     Options options;
     for (int i = 1; i < argc; ++i) {
         std::string_view flag(argv[i]);
+        if (flag == "--shadow-fit" && i + 1 < argc) {
+            std::string_view value(argv[++i]);
+            if (value == "local") options.localShadowFit = true;
+            else if (value == "full") options.localShadowFit = false;
+            else throw std::runtime_error("Shadow fit must be full or local");
+            continue;
+        }
+        if (flag == "--environment" && i + 1 < argc) {
+            std::string_view value(argv[++i]);
+            if (value == "daylight") options.environment.enabled = true;
+            else if (value == "off") options.environment.enabled = false;
+            else throw std::runtime_error("Environment must be off or daylight");
+            continue;
+        }
+        if (flag == "--fog-density" && i + 1 < argc) {
+            std::string_view value(argv[++i]);
+            auto [end, error] = std::from_chars(value.data(), value.data()+value.size(), options.environment.density);
+            if (error != std::errc{} || end != value.data()+value.size()) throw std::runtime_error("Invalid fog density");
+            options.fogSpecified = true;
+            continue;
+        }
         if (flag == "--foliage-mips" && i + 1 < argc) {
             std::string_view value(argv[++i]);
             if (value == "coverage") options.coverageMips = true;
@@ -110,7 +134,7 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -118,7 +142,7 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
     if (!options.foliageView.empty() && (options.asset.empty() || !options.courtyardView.empty())) throw std::runtime_error("Foliage view requires --asset and no courtyard view");
     if (!options.courtyardView.empty() && options.asset.empty()) throw std::runtime_error("Courtyard view requires --asset");
@@ -127,6 +151,10 @@ Options parse(int argc, char** argv) {
     if (options.artOverride>=0 && (!options.painterly || options.asset.empty())) throw std::runtime_error("--art-profile requires --art painterly and --asset");
     if (options.painterly && !options.lighting) throw std::runtime_error("Painterly art requires lit or shadow lighting");
     if (options.lightingScene && !options.asset.empty()) throw std::runtime_error("--scene conflicts with --asset");
+    m8a::validated(options.environment);
+    if (options.environment.enabled && !options.lighting) throw std::runtime_error("Environment requires lit or shadow lighting");
+    if (options.fogSpecified && !options.environment.enabled) throw std::runtime_error("Fog density requires daylight environment");
+    if (options.localShadowFit && (!options.shadows || options.asset.filename() != "valley-courtyard.glb")) throw std::runtime_error("Local fit requires shadows and the M8A valley courtyard");
     return options;
 }
 
@@ -200,6 +228,16 @@ void run(Options options, std::atomic_uint& validationErrors) {
         scene[i].art=makeArtPreset(preset,uint32_t((i*73u)&65535u));
     }
     std::cout << "Scene: " << scene.size() << " instances\n";
+    std::vector<DrawItem> shadowFitItems;
+    if (options.localShadowFit) {
+        size_t terrainCount=0;
+        for (const auto& item : scene) {
+            if (registry.at(item.mesh).name == "terrain") ++terrainCount;
+            else shadowFitItems.push_back(item);
+        }
+        if (terrainCount != 1 || shadowFitItems.empty()) throw std::runtime_error("Expected exactly one M8A terrain mesh for local fit");
+        std::cout << "Local shadow fit: " << shadowFitItems.size() << " static items, terrain excluded from bounds only\n";
+    }
     Window window(!limit);
     if (options.reverseDrawOrder) std::ranges::reverse(scene);
     std::cout << "SDL video driver: " << SDL_GetCurrentVideoDriver() << '\n';
@@ -209,7 +247,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
     const auto initializationStart=std::chrono::steady_clock::now();
-    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips);
+    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems);
     if(options.benchmark) std::cout << "Renderer initialization CPU ms " << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-initializationStart).count() << "\n";
     std::vector<double> cpuFrames;
 

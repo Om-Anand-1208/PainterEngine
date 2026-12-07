@@ -165,3 +165,14 @@ python3 tools/assets/generate_m7b_v6.py --output assets/demo/m7b-foliage-v6
 ```
 
 The tree selector also supports `front`, `side` and `back` views. Ordinary mips remain the default; the existing `--foliage-mips coverage` option is experimental. See the [v6 report](docs/M7B_V6_REPORT.md) for actual GPU reference comparisons, timings, the lifecycle investigation and pending visual review.
+
+### M8A environmental experiment
+
+The experimental bounded environment is generated from the committed v6 courtyard:
+
+```sh
+python3 tools/assets/generate_m8a_terrain.py --courtyard assets/demo/m7b-foliage-v6/v6-courtyard.glb --output /tmp/painter-m8a
+./build/debug/painter_engine --asset assets/demo/m8a/valley-courtyard.glb --lighting shadow --art standard --environment daylight --courtyard-view eye
+```
+
+`--environment off|daylight` defaults to off; daylight requires lit or shadow lighting. `--fog-density` accepts a finite number from 0 to 1 for daylight; zero retains the sky without fog. `--shadow-fit full|local` defaults to full. The experimental local fit requires shadow mode and the M8A `valley-courtyard.glb`: it fits the static courtyard items while still drawing the terrain in the shadow pass. It may clip outlying casters and receivers and is not suitable for dynamic scene edits. `--courtyard-view overview` offers a diagnostic aerial view. Interactive keyboard and mouse controls remain available when running without `--frames`. See [M8A_REPORT.md](docs/M8A_REPORT.md) for evidence, exact limitations and acceptance status.
