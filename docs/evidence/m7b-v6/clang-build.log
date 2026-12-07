@@ -1,0 +1,18 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/clang
+[1/5] Building CXX object CMakeFiles/m7b_v6_shadow_reference_gpu.dir/Debug/tests/m7b_v6_shadow_reference_gpu.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m7b_v6_shadow_reference_gpu.cpp:3:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:370:6: warning: unused function 'expect' [-Wunused-function]
+  370 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[2/5] Building CXX object CMakeFiles/m7b_v6_depth_diagnostic.dir/Debug/tests/m7b_v6_depth_diagnostic.cpp.o
+In file included from /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m7b_v6_depth_diagnostic.cpp:2:
+/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/gpu_readback.cpp:370:6: warning: unused function 'expect' [-Wunused-function]
+  370 | void expect(const std::vector<uint8_t>& pixels, int x, int y, std::array<int,4> expected, int tolerance) {
+      |      ^~~~~~
+1 warning generated.
+[3/5] Linking CXX executable Debug/m7b_v6_shadow_reference_gpu
+[4/5] Linking CXX executable Debug/m7b_v6_depth_diagnostic

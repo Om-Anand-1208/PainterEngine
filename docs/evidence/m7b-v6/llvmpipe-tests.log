@@ -1,0 +1,59 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+      Start  2: hybrid_gpu
+ 1/25 Test  #2: hybrid_gpu .......................   Passed    0.34 sec
+      Start  3: art_gpu
+ 2/25 Test  #3: art_gpu ..........................   Passed    0.36 sec
+      Start  6: renderer_validation
+ 3/25 Test  #6: renderer_validation ..............   Passed    0.27 sec
+      Start  8: shadow_failures
+ 4/25 Test  #8: shadow_failures ..................   Passed    0.19 sec
+      Start  9: shadow_gpu
+ 5/25 Test  #9: shadow_gpu .......................   Passed    0.30 sec
+      Start 10: lighting_gpu
+ 6/25 Test #10: lighting_gpu .....................   Passed    0.28 sec
+      Start 25: gpu_failures
+ 7/25 Test #25: gpu_failures .....................   Passed    0.19 sec
+      Start 26: mask_shadow_gpu
+ 8/25 Test #26: mask_shadow_gpu ..................   Passed    0.34 sec
+      Start 27: mask_a3_gpu
+ 9/25 Test #27: mask_a3_gpu ......................   Passed    0.46 sec
+      Start 28: mask_a1_gpu
+10/25 Test #28: mask_a1_gpu ......................   Passed    0.28 sec
+      Start 29: m7a_gpu_order
+11/25 Test #29: m7a_gpu_order ....................   Passed    0.46 sec
+      Start 30: gpu_arch
+12/25 Test #30: gpu_arch .........................   Passed    0.77 sec
+      Start 32: m7b_v6_shadow_reference_gpu
+13/25 Test #32: m7b_v6_shadow_reference_gpu ......   Passed    1.79 sec
+      Start 33: m7b_v6_sampler_gpu
+14/25 Test #33: m7b_v6_sampler_gpu ...............   Passed    0.23 sec
+      Start 34: m7b_v6_color_pair
+15/25 Test #34: m7b_v6_color_pair ................   Passed    1.16 sec
+      Start 35: m7b_v6_receiver_gpu
+16/25 Test #35: m7b_v6_receiver_gpu ..............   Passed    1.26 sec
+      Start 36: m7b_v6_reference_pair
+17/25 Test #36: m7b_v6_reference_pair ............   Passed    0.86 sec
+      Start 37: m7b_growth_receiver_gpu
+18/25 Test #37: m7b_growth_receiver_gpu ..........   Passed    1.37 sec
+      Start 38: m7b_growth_motion_gpu
+19/25 Test #38: m7b_growth_motion_gpu ............   Passed    0.80 sec
+      Start 40: coverage_mips_gpu
+20/25 Test #40: coverage_mips_gpu ................   Passed    0.58 sec
+      Start 41: foliage_mips_gpu
+21/25 Test #41: foliage_mips_gpu .................   Passed    0.37 sec
+      Start 42: gpu_readback
+22/25 Test #42: gpu_readback .....................   Passed    0.29 sec
+      Start 46: present_textured
+23/25 Test #46: present_textured .................   Passed    1.24 sec
+      Start 48: present_asset
+24/25 Test #48: present_asset ....................   Passed    1.16 sec
+      Start 50: present_scene
+25/25 Test #50: present_scene ....................   Passed    1.16 sec
+
+100% tests passed, 0 tests failed out of 25
+
+Label Time Summary:
+display    =  16.47 sec*proc (25 tests)
+vulkan     =  16.47 sec*proc (25 tests)
+
+Total Test time (real) =  16.49 sec

@@ -1,0 +1,54 @@
+asset=v5 trees=1
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+projected clipped card area pixels=6349.14363 foliage-only visible pixels=108 proxy=58.7883669 skipped near-plane triangles=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+asset=v5 trees=8
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+projected clipped card area pixels=38560.9518 foliage-only visible pixels=485 proxy=79.5071172 skipped near-plane triangles=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+asset=v5 trees=32
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 1 samplers
+Geometry: 5 meshes, 7369 vertices, 17028 indices, 392348 bytes
+projected clipped card area pixels=253014.056 foliage-only visible pixels=5676 proxy=44.5761197 skipped near-plane triangles=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+asset=v6 trees=1
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 2 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+projected clipped card area pixels=8981.64099 foliage-only visible pixels=723 proxy=12.42274 skipped near-plane triangles=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+asset=v6 trees=8
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 2 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+projected clipped card area pixels=53313.6203 foliage-only visible pixels=3710 proxy=14.3702481 skipped near-plane triangles=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+asset=v6 trees=32
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 2 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+projected clipped card area pixels=355605.492 foliage-only visible pixels=12579 proxy=28.2697744 skipped near-plane triangles=0
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates

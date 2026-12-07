@@ -1,0 +1,27 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 2 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+"/tmp/painter-v6-intel-240/ordinary" resolution 320x180 frames 240
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 2 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+"/tmp/painter-v6-intel-240/coverage" resolution 320x180 frames 240
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 3 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+"/tmp/painter-v6-intel-240/reference" resolution 1280x720 frames 240
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+{"coverage": {"frames": 240, "full_mae": {"max": 0.020530598958333333, "median": 0.006445855034722222, "p95": 0.019597927517361106}, "relative_area_bias": {"max": 0.0013774750039824957, "median": -0.02880431762306182, "p95": -0.0006987767451255028}, "residual_change_mae": {"max": 0.022147352430555555, "median": 0.006579861111111111, "p95": 0.021091037326388888}, "soft_iou": {"max": 0.9036278733538153, "median": 0.8517518270079953, "p95": 0.8999859789451504}, "support_mae": {"max": 0.16932013769363166, "median": 0.13188345314158248, "p95": 0.16197992700729927}}, "ordinary": {"frames": 240, "full_mae": {"max": 0.02073459201388889, "median": 0.006761067708333334, "p95": 0.019804850260416663}, "relative_area_bias": {"max": -0.0013695180893073186, "median": -0.04500454349021171, "p95": -0.0035347862077875214}, "residual_change_mae": {"max": 0.02240559895833333, "median": 0.006724175347222222, "p95": 0.021104709201388887}, "soft_iou": {"max": 0.90207955598827, "median": 0.8430304266850692, "p95": 0.8997617535321466}, "support_mae": {"max": 0.1873389175257732, "median": 0.1393187950182908, "p95": 0.18294510810287173}}}

@@ -1,0 +1,27 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Coverage mips: image 6, logical bytes 349524
+Coverage mips: image 7, logical bytes 349524
+Texture image allocation bytes: 5135888
+Materials: 8
+Textures: 8 images, 8 texture combinations, 2 samplers
+Geometry: 27 meshes, 19903 vertices, 47922 indices, 1067420 bytes
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Coverage mips: image 6, logical bytes 349524
+Coverage mips: image 7, logical bytes 349524
+Texture image allocation bytes: 5135888
+Materials: 8
+Textures: 8 images, 8 texture combinations, 2 samplers
+Geometry: 27 meshes, 19903 vertices, 47922 indices, 1067420 bytes
+point 436,248 forward RGB 38,70,44 reverse RGB 44,73,41 depth 0.992375612 0.992375612 item=32 item=35 tied=2
+point 554,283 forward RGB 89,111,53 reverse RGB 71,85,46 depth 0.992201149 0.992201149 item=37 item=38 tied=2
+point 576,328 forward RGB 59,83,46 reverse RGB 86,98,47 depth 0.99327153 0.99327153 item=44 item=50 tied=2
+point 573,337 forward RGB 78,97,49 reverse RGB 76,92,48 depth 0.993324876 0.993324876 item=46 item=50 tied=2
+point 639,353 forward RGB 76,96,44 reverse RGB 60,85,56 depth 0.992846727 0.992846727 item=44 item=48 tied=2
+Texture lifetime totals: 8 image uploads, 8 descriptor allocations, 8 descriptor updates
+Texture lifetime totals: 8 image uploads, 8 descriptor allocations, 8 descriptor updates

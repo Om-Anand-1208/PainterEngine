@@ -1,0 +1,4 @@
+initial map_state=2 WM_STATE=1
+after minimize map_state=2 WM_STATE=3
+after restore map_state=2 WM_STATE=1
+resumed True

@@ -1,0 +1,10 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (8,8) actual 255 0 0 255 expected 255 0 0 255 tolerance 3
+pixel (8,8) actual 187 187 187 255 expected 188 188 188 255 tolerance 3
+PASS sampler min/mag 9729 explicit LOD 1 samples base; 9987 samples averaged mip
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

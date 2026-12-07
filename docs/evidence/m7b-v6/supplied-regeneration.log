@@ -1,0 +1,32 @@
+{
+  "v5-control": {
+    "nodes": 540,
+    "chains": 364,
+    "cards": 650,
+    "triangles": 5676,
+    "max_anchor_error": 0.029516717378226295
+  },
+  "v6": {
+    "nodes": 540,
+    "chains": 364,
+    "cards": 650,
+    "triangles": 5732,
+    "max_anchor_error": 0.029516717378226295
+  },
+  "courtyard": {
+    "draw_items": 56,
+    "unique_meshes": 25,
+    "triangles_per_pass": 16044
+  }
+}
+v5-control-tree.glb items 5 triangles 5676 finite + winding PASS
+v6-courtyard.glb items 56 triangles 16044 finite + winding PASS
+v6-tree.glb items 5 triangles 5732 finite + winding PASS
+manifest and sprite gutters PASS
+PASS: fractional area, bias, soft overlap, invalid shape
+v5-control-tree.glb items 5 triangles 5676 finite + winding PASS
+v6-courtyard.glb items 56 triangles 16044 finite + winding PASS
+v6-tree.glb items 5 triangles 5732 finite + winding PASS
+manifest and sprite gutters PASS
+repeated generation exact manifest PASS
+Supplied and local manifest bytes differ; preserved separately

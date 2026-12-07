@@ -1,0 +1,7 @@
+Reviewed branch: m7b-cutout-foliage
+Pinned commit: 4219c814dc0d5697c9cbea93cfd67758c0afb0e2
+GitHub connector verified HEAD and fetched report/source/screenshots. Direct sandbox Git clone/ls-remote: DNS resolution failed. cmake, ninja, g++, Xvfb available; SDL3 and Vulkan pkg-config development dependencies, GLM headers, GLSL compiler and Vulkan tools unavailable. Full native build/GPU test was not performed. No packages installed. All original user files and remote branches unchanged.
+Python 3.13.5
+NumPy 2.3.5 Pillow 12.3.0
+g++ (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)

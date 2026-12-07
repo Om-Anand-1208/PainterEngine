@@ -1,0 +1,14 @@
+fc2fc0fbd05bd41296d32420cf180db9ec50912e
+8d6bac2261463d39347b33affa3284f0d7f3d8bc
+0,0.25,0.25,128
+1,0,0,128
+2,0,0,128
+3,0,0,128
+4,0,0,128
+PASS: deterministic CPU prototype, alpha cutoff, color, bounds, budget, quantization limitations
+0,0.25,0.25,128
+1,0,0,128
+2,0,0,128
+3,0,0,128
+4,0,0,128
+PASS: deterministic CPU prototype, alpha cutoff, color, bounds, budget, quantization limitations

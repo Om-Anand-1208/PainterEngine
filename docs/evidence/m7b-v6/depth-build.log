@@ -1,0 +1,6 @@
+[0/1] Re-running CMake...
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+[1/3] Building CXX object CMakeFiles/m7b_v6_depth_diagnostic.dir/tests/m7b_v6_depth_diagnostic.cpp.o
+[2/3] Linking CXX executable m7b_v6_depth_diagnostic

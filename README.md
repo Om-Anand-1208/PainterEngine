@@ -153,3 +153,15 @@ python3 tools/assets/generate_m7b_growth.py
 ```
 
 The existing opt-in `--foliage-mips coverage` remains experimental and ordinary mips remain the default. See the [growth report](docs/M7B_GROWTH_REPORT.md) for matched v4/v5 views, GPU motion and shadow tests, costs, and pending visual review.
+
+## M7B v6 foliage and reference (experimental)
+
+The v6 generator produces original test assets without external image inputs:
+
+```sh
+python3 tools/assets/generate_m7b_v6.py --output assets/demo/m7b-foliage-v6
+./build/debug/painter_engine --asset assets/demo/m7b-foliage-v6/v6-tree.glb --lighting shadow --art standard --foliage-view mid
+./build/debug/painter_engine --asset assets/demo/m7b-foliage-v6/v6-courtyard.glb --lighting shadow --art standard --courtyard-view eye
+```
+
+The tree selector also supports `front`, `side` and `back` views. Ordinary mips remain the default; the existing `--foliage-mips coverage` option is experimental. See the [v6 report](docs/M7B_V6_REPORT.md) for actual GPU reference comparisons, timings, the lifecycle investigation and pending visual review.

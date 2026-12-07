@@ -1,0 +1,27 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 2 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+"/tmp/painter-v6-llvmpipe-2/ordinary" resolution 320x180 frames 2
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Coverage mips: image 2, logical bytes 349524
+Coverage mips: image 3, logical bytes 349524
+Coverage mips: image 4, logical bytes 349524
+Coverage mips: image 5, logical bytes 349524
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 2 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+"/tmp/painter-v6-llvmpipe-2/coverage" resolution 320x180 frames 2
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 2801152
+Materials: 6
+Textures: 6 images, 6 texture combinations, 3 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+"/tmp/painter-v6-llvmpipe-2/reference" resolution 1280x720 frames 2
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
+{"coverage": {"frames": 2, "full_mae": {"max": 0.020183376736111112, "median": 0.019190538194444447, "p95": 0.020084092881944446}, "relative_area_bias": {"max": -0.0003867551245053997, "median": -0.0011953692889265163, "p95": -0.0004676165409475114}, "residual_change_mae": {"max": 0.03495876736111111, "median": 0.03495876736111111, "p95": 0.03495876736111111}, "soft_iou": {"max": 0.9021511461694195, "median": 0.8986290459295836, "p95": 0.9017989361454359}, "support_mae": {"max": 0.09572354878550844, "median": 0.09284836237558683, "p95": 0.09543603014451628}}, "ordinary": {"frames": 2, "full_mae": {"max": 0.020341796875, "median": 0.01932834201388889, "p95": 0.020240451388888886}, "relative_area_bias": {"max": -0.0003867551245053997, "median": -0.001636613352048931, "p95": -0.000511740947259753}, "residual_change_mae": {"max": 0.03511067708333333, "median": 0.03511067708333333, "p95": 0.03511067708333333}, "soft_iou": {"max": 0.901510686840278, "median": 0.897918911732372, "p95": 0.9011515093294874}, "support_mae": {"max": 0.09647488678468505, "median": 0.0935137309459906, "p95": 0.0961787712008156}}}

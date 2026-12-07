@@ -1,0 +1,10 @@
+v5-control-tree.glb items 5 triangles 5676 finite + winding PASS
+v6-courtyard.glb items 56 triangles 16044 finite + winding PASS
+v6-tree.glb items 5 triangles 5732 finite + winding PASS
+manifest and sprite gutters PASS
+PASS: fractional area, bias, soft overlap, invalid shape
+v5-control-tree.glb items 5 triangles 5676 finite + winding PASS
+v6-courtyard.glb items 56 triangles 16044 finite + winding PASS
+v6-tree.glb items 5 triangles 5732 finite + winding PASS
+manifest and sprite gutters PASS
+repeated generation exact manifest PASS

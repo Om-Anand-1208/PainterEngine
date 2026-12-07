@@ -1,0 +1,44 @@
+[
+  {
+    "mode": "v5-control",
+    "view": 0,
+    "leaf_pixels": 23881,
+    "visible_pixels": 35887,
+    "total_pixels": 230400
+  },
+  {
+    "mode": "v5-control",
+    "view": 1,
+    "leaf_pixels": 24018,
+    "visible_pixels": 34714,
+    "total_pixels": 230400
+  },
+  {
+    "mode": "v5-control",
+    "view": 2,
+    "leaf_pixels": 23136,
+    "visible_pixels": 32792,
+    "total_pixels": 230400
+  },
+  {
+    "mode": "v6",
+    "view": 0,
+    "leaf_pixels": 42385,
+    "visible_pixels": 51457,
+    "total_pixels": 230400
+  },
+  {
+    "mode": "v6",
+    "view": 1,
+    "leaf_pixels": 40845,
+    "visible_pixels": 48757,
+    "total_pixels": 230400
+  },
+  {
+    "mode": "v6",
+    "view": 2,
+    "leaf_pixels": 39003,
+    "visible_pixels": 46346,
+    "total_pixels": 230400
+  }
+]

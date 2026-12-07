@@ -1,0 +1,21 @@
+{
+  "courtyard": {
+    "draw_items": 56,
+    "triangles_per_pass": 16044,
+    "unique_meshes": 25
+  },
+  "v5-control": {
+    "cards": 650,
+    "chains": 364,
+    "max_anchor_error": 0.029516717378226295,
+    "nodes": 540,
+    "triangles": 5676
+  },
+  "v6": {
+    "cards": 650,
+    "chains": 364,
+    "max_anchor_error": 0.029516717378226295,
+    "nodes": 540,
+    "triangles": 5732
+  }
+}

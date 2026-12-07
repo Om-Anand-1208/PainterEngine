@@ -1,0 +1,6 @@
+[1/6] Building CXX object CMakeFiles/m7b_v6_reference_low.dir/tests/m7b_v6_reference_gpu.cpp.o
+[2/6] Linking CXX executable m7b_v6_reference_low
+[3/6] Building CXX object CMakeFiles/m7b_v6_reference_8x.dir/tests/m7b_v6_reference_gpu.cpp.o
+[4/6] Linking CXX executable m7b_v6_reference_8x
+[5/6] Building CXX object CMakeFiles/m7b_v6_reference_high.dir/tests/m7b_v6_reference_gpu.cpp.o
+[6/6] Linking CXX executable m7b_v6_reference_high

@@ -1,0 +1,10 @@
+Git blob SHA-1s obtained from GitHub at the exact commit and independently checked with git hash-object for local copies:
+b43b414f948525fb3624d97623c0748dd051c162  tasks/m7b_growth_code/crown_growth.py
+deaf72b8706cf534b412d2bc953f35cd211453c9  tasks/m7b_growth_code/test_prototypes.py
+7c17a63f1a895518302fac3a0d7c737b714c84d8  tasks/m7b_growth_code/motion_probe.py
+0fc0b3c4c59958a4c38e7b15c3fc64ad7d0fd3e1  tasks/m7b_refine_code/sprig_prototype.py
+c99618e2e30b02317dbc5318976d1cf67f0d7db6  tasks/m7b_refine_code/sprig_cards.py
+b037f2674a5f0348b44c122f78c96e8805bb09a5  tools/assets/generate_m7a.py (local name kit_m7a.py)
+fc2fc0fbd05bd41296d32420cf180db9ec50912e  src/render/CoverageMips.hpp (local pinned/render/CoverageMips.hpp)
+8d6bac2261463d39347b33affa3284f0d7f3d8bc  tests/coverage_mips_cpu.cpp (local pinned/coverage_mips_cpu.cpp)
+The V5 control is reconstructed from the fetched generator's graph, scale, sprite algorithm and comparable branch sweeps; new root sweeps and shared candidate bark are intentional. It is not byte-identical to repository V5 GLB and not a reproduction of a Vulkan frame. Exact source generator reviewed: 1b1d8116c66d1140a3305d758f667462a72593ed.

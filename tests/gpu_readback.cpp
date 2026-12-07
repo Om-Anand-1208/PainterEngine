@@ -13,7 +13,11 @@
 #include <iostream>
 
 namespace {
-#if defined(GROWTH_DIAGNOSTIC)
+#if defined(GROWTH_REFERENCE_8X)
+constexpr VkExtent2D extent{2560,1440};
+#elif defined(GROWTH_REFERENCE_DIAGNOSTIC)
+constexpr VkExtent2D extent{1280,720};
+#elif defined(GROWTH_DIAGNOSTIC)
 constexpr VkExtent2D extent{320,180};
 #elif defined(ARCH_DIAGNOSTIC)
 constexpr VkExtent2D extent{960,600};

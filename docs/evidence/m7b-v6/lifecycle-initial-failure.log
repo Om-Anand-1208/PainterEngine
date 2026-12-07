@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/tests/m7b_v6_lifecycle.py", line 27, in <module>
+    assert 'Presentation resumed' in log.read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

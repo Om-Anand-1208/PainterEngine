@@ -1,3 +1,7 @@
+# Current checkpoint: M7B v6 (experimental)
+
+The original v6 candidate, branch-collar and courtyard iteration, and supersampled camera/light-space GPU comparisons are available in [the v6 report](M7B_V6_REPORT.md). Human visual approval, manifold branch junctions and broader platform validation remain open. M8 has not started. Earlier sections below are historical.
+
 # Current checkpoint: M7B spatial growth (partial)
 
 V5 spatially grown trees, a small original courtyard and GPU motion/coverage diagnostics are available. Human visual approval, supersampled coverage reference and broader hardware validation remain open. See [M7B growth report](M7B_GROWTH_REPORT.md). M8 has not started. Earlier sections below are historical.

@@ -1,0 +1,17 @@
+bark.png decoded pixels equal True
+moss.png decoded pixels equal True
+stone.png decoded pixels equal True
+v5-control-sprig0.png decoded pixels equal True
+v5-control-sprig1.png decoded pixels equal True
+v5-control-sprig2.png decoded pixels equal True
+v5-control-sprig3.png decoded pixels equal True
+v6-sprig0.png decoded pixels equal True
+v6-sprig1.png decoded pixels equal True
+v6-sprig2.png decoded pixels equal True
+v6-sprig3.png decoded pixels equal True
+v5-control-tree.glb decoded mesh/material data equal False
+v6-courtyard.glb decoded mesh/material data equal False
+v6-tree.glb decoded mesh/material data equal False
+v5-control-tree.glb max position delta 4.523586072256491e-19 max normal delta 3.2649351481782486e-17 indices identical True
+v6-courtyard.glb max position delta 4.523586072256491e-19 max normal delta 5.394861367159006e-17 indices identical True
+v6-tree.glb max position delta 4.523586072256491e-19 max normal delta 3.2649351481782486e-17 indices identical True

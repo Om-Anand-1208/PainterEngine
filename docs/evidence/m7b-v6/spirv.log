@@ -1,0 +1,12 @@
+PASS build/debug/shaders/art_lit.frag.spv
+PASS build/debug/shaders/art_shadow.frag.spv
+PASS build/debug/shaders/hybrid_lit.frag.spv
+PASS build/debug/shaders/hybrid_shadow.frag.spv
+PASS build/debug/shaders/scene.frag.spv
+PASS build/debug/shaders/scene.vert.spv
+PASS build/debug/shaders/shadow.vert.spv
+PASS build/debug/shaders/shadow_mask.frag.spv
+PASS build/debug/shaders/shadow_mask.vert.spv
+PASS build/debug/shaders/shadow_scene.frag.spv
+PASS build/debug/shaders/triangle.frag.spv
+PASS build/debug/shaders/triangle.vert.spv

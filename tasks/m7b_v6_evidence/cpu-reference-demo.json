@@ -1,0 +1,28 @@
+{
+  "purpose": "single CPU base-level mask demonstration; not ordinary-vs-coverage GPU policy",
+  "4x": {
+    "pixels": 25600,
+    "reference_area": 4700.1875,
+    "retained_area": 4726.0,
+    "area_bias": 25.8125,
+    "relative_area_bias": 0.00549180218874247,
+    "full_mae": 0.02671142578125,
+    "support_mae": 0.12318726355611602,
+    "soft_iou": 0.8647255192878338,
+    "false_positive_area": 354.8125,
+    "false_negative_area": 329.0
+  },
+  "8x": {
+    "pixels": 25600,
+    "reference_area": 4706.984375,
+    "retained_area": 4726.0,
+    "area_bias": 19.015625,
+    "relative_area_bias": 0.004039874256009188,
+    "full_mae": 0.0267926025390625,
+    "support_mae": 0.1218711131840796,
+    "soft_iou": 0.8644334226877988,
+    "false_positive_area": 352.453125,
+    "false_negative_area": 333.4375
+  },
+  "4x_vs_8x_mae": 0.0047027587890625
+}

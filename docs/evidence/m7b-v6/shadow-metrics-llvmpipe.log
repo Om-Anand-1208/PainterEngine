@@ -1,0 +1,8 @@
+size 512 light 0 ordinary bias 147.938 full MAE 0.006819 soft IoU 0.938725
+size 512 light 0 coverage bias 108.938 full MAE 0.006808 soft IoU 0.938784
+size 512 light 1 ordinary bias 132.625 full MAE 0.006024 soft IoU 0.948158
+size 512 light 1 coverage bias 47.625 full MAE 0.006044 soft IoU 0.947917
+size 1024 light 0 ordinary bias 360.75 full MAE 0.004344 soft IoU 0.960487
+size 1024 light 0 coverage bias 72.75 full MAE 0.004367 soft IoU 0.960238
+size 1024 light 1 ordinary bias 350.5 full MAE 0.003796 soft IoU 0.96699
+size 1024 light 1 coverage bias 9.5 full MAE 0.003828 soft IoU 0.966669

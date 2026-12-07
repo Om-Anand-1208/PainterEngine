@@ -1,0 +1,58 @@
+[
+  {
+    "frame": 0,
+    "policy": "ordinary",
+    "edge_pixels": 4480,
+    "linear_rgb_mae": 0.01538709108420505,
+    "p95": 0.03810114389074337
+  },
+  {
+    "frame": 0,
+    "policy": "coverage",
+    "edge_pixels": 4480,
+    "linear_rgb_mae": 0.014449343098857684,
+    "p95": 0.03674301989032696
+  },
+  {
+    "frame": 1,
+    "policy": "ordinary",
+    "edge_pixels": 961,
+    "linear_rgb_mae": 0.01537923162972382,
+    "p95": 0.03595665043356786
+  },
+  {
+    "frame": 1,
+    "policy": "coverage",
+    "edge_pixels": 961,
+    "linear_rgb_mae": 0.013978899806929717,
+    "p95": 0.035029053621555215
+  },
+  {
+    "frame": 2,
+    "policy": "ordinary",
+    "edge_pixels": 911,
+    "linear_rgb_mae": 0.01220995326626418,
+    "p95": 0.031078932738752563
+  },
+  {
+    "frame": 2,
+    "policy": "coverage",
+    "edge_pixels": 911,
+    "linear_rgb_mae": 0.011001908819593972,
+    "p95": 0.029382958836224604
+  },
+  {
+    "frame": 3,
+    "policy": "ordinary",
+    "edge_pixels": 3999,
+    "linear_rgb_mae": 0.011730461105537902,
+    "p95": 0.028891291497090722
+  },
+  {
+    "frame": 3,
+    "policy": "coverage",
+    "edge_pixels": 3999,
+    "linear_rgb_mae": 0.010883403197808846,
+    "p95": 0.027919124969902037
+  }
+]

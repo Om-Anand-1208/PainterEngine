@@ -1,3 +1,5 @@
+> Historical growth report: the subsequent [v6 report](M7B_V6_REPORT.md) records fuller foliage and fractional GPU-reference results. Visual approval remains pending.
+
 # M7B spatial growth and moving-view validation
 
 **Status: experimental; visual review and several validation steps remain open.** V5 replaces the radial fan tree with a spatially grown crown and places independently seeded trees around an arch, path and small courtyard. It is not human-approved. The canopy remains thin in some views, branches and roots have visible joins, the ground and architecture remain simple, and vine and moss placement need further artistic work. M8 has not started.

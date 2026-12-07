@@ -1,0 +1,9 @@
+stone-wall.glb items 1 triangles 448 finite + winding PASS
+stress-32.glb items 160 triangles 202240 finite + winding PASS
+stress-8.glb items 40 triangles 50560 finite + winding PASS
+v5-control-tree.glb items 5 triangles 5760 finite + winding PASS
+v6-courtyard.glb items 57 triangles 18548 finite + winding PASS
+v6-tree.glb items 5 triangles 6320 finite + winding PASS
+manifest, gutters, collar count, anchor bound, exact duplicate faces PASS
+PASS: fractional area, bias, soft overlap, empty masks, invalid shape
+production GLB importer PASS

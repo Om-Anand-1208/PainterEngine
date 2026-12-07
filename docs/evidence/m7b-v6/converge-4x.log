@@ -1,0 +1,8 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 3162128
+Materials: 6
+Textures: 6 images, 6 texture combinations, 3 samplers
+Geometry: 5 meshes, 7605 vertices, 18960 indices, 410460 bytes
+"/tmp/painter-v6-converge4/reference" resolution 1280x720 frames 4
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates
