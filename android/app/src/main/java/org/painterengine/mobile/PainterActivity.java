@@ -39,14 +39,14 @@ public final class PainterActivity extends SDLActivity {
     @Override protected String[] getArguments() {
         try {
             Path root=PainterAssets.stage(getFilesDir().toPath().resolve("painter-assets"), path -> getAssets().open(path));
-            String scene=preset("painter_scene","valley","arch","tree","temple","valley","pool");
+            String scene=preset("painter_scene","valley","arch","tree","temple","valley","pool","m8c-hero-study");
             String lighting=preset("painter_lighting","shadow","lit","shadow");
             String art=preset("painter_art","standard","standard","hybrid","painterly");
             String atmosphere=preset("painter_atmosphere","daylight","off","daylight");
             String shadow=preset("painter_shadow_size","512","512","1024","2048");
             String run=preset("painter_run","interactive","interactive","short");
             String explore=preset("painter_explore", run.equals("interactive") && (scene.equals("valley")||scene.equals("pool")) ? "on" : "off", "on", "off");
-            String name=scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : "valley-courtyard.glb";
+            String name=scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : scene.equals("m8c-hero-study") ? "m8c-hero-study.glb" : "valley-courtyard.glb";
             ArrayList<String> args=new ArrayList<>(Arrays.asList("--asset",root.resolve("scenes").resolve(name).toString(),
                 "--shader-dir",root.resolve("shaders").toString(),"--art",art,"--lighting",lighting,
                 "--environment",atmosphere,"--foliage-mips","ordinary","--benchmark"));
@@ -75,6 +75,7 @@ public final class PainterActivity extends SDLActivity {
             if(scene.equals("tree")) args.addAll(Arrays.asList("--foliage-view","mid"));
             else if(scene.equals("temple")) args.addAll(Arrays.asList("--courtyard-view","overview"));
             else if(scene.equals("valley")) args.addAll(Arrays.asList("--courtyard-view","eye"));
+            else if(scene.equals("m8c-hero-study")) args.addAll(Arrays.asList("--courtyard-view","eye"));
             Log.i("PainterEngine","PAINTER_BOOT scene="+scene+" lighting="+lighting+" art="+art+" atmosphere="+atmosphere+" shadow="+shadow+" run="+run+" explore="+explore);
             return args.toArray(new String[0]);
         } catch(IOException | IllegalArgumentException error) {

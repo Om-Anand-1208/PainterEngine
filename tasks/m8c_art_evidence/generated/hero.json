@@ -1,0 +1,11 @@
+{
+  "draws": 2,
+  "triangles": 1122,
+  "hashes": {
+    "control": "57ef795f619e9000677f27336de9710dcb31be319ff03e995ea0bc93a70a1aa9",
+    "neutral": "54c3a4d758c1b3948a6ad509724d91106bd682c1145f00c563c045c43bb01fb4",
+    "micro": "97164cac394172859db4eaf0cbbe87921a7be1c9df1c94742378108dc55bb00b"
+  },
+  "height_m": 3.278,
+  "notes": "same geometry; base colour changes only"
+}

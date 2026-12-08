@@ -1,0 +1,9 @@
+{
+  "resolution": [
+    1600,
+    900
+  ],
+  "different_pixels": 165921,
+  "max_channel_difference": 106,
+  "purpose": "actual swapchain readback; lighting difference, not art approval"
+}

@@ -1,0 +1,12 @@
+{
+  "seed": 812,
+  "size": 1024,
+  "source_sha256": null,
+  "source_note": "Caller must independently verify source license and record provenance; none is bundled.",
+  "files": {
+    "relief-height-authoring.png": "5c7de686f2ce5f90c9e3cb0956f94b98f5be5c873e50f3efd2957e417ce0afcc",
+    "relief-micro.png": "a0149ed9f21cf874cb00ef879e771234e5f52aad28abde64355a069b9ade9c08",
+    "relief-neutral.png": "fbd43fe09a6f252af512e79857c6d47f503cd6d34b48980fdb2c952af69d57a7",
+    "stone.png": "c19f4cfdfb5871d31870c21fbb8e795b2a7005beaa4bb9268b80a9bc546f08dc"
+  }
+}

@@ -1,0 +1,73 @@
+Test project $HOME/Projects/Game Project/PainterEngine-Starter/engine-starter/build/sanitize
+      Start  1: mobile_cpu
+ 1/34 Test  #1: mobile_cpu .......................   Passed    0.01 sec
+      Start  2: mobile_explore
+ 2/34 Test  #2: mobile_explore ...................   Passed    0.08 sec
+      Start  3: mobile_jump
+ 3/34 Test  #3: mobile_jump ......................   Passed    0.01 sec
+      Start  4: mobile_projection
+ 4/34 Test  #4: mobile_projection ................   Passed    0.01 sec
+      Start  5: m8b_cpu
+ 5/34 Test  #5: m8b_cpu ..........................   Passed    0.02 sec
+      Start  8: m8a_cpu
+ 6/34 Test  #8: m8a_cpu ..........................   Passed    0.01 sec
+      Start  9: m8a_assets
+ 7/34 Test  #9: m8a_assets .......................   Passed    0.12 sec
+      Start 16: art_cpu
+ 8/34 Test #16: art_cpu ..........................   Passed    0.01 sec
+      Start 19: shadow_projection
+ 9/34 Test #19: shadow_projection ................   Passed    0.01 sec
+      Start 20: draw_validation
+10/34 Test #20: draw_validation ..................   Passed    0.01 sec
+      Start 22: lighting_cpu
+11/34 Test #22: lighting_cpu .....................   Passed    0.01 sec
+      Start 26: m8c_hero_assets
+12/34 Test #26: m8c_hero_assets ..................   Passed    1.19 sec
+      Start 27: m8a_terrain
+13/34 Test #27: m8a_terrain ......................   Passed    0.84 sec
+      Start 28: mask_fixture_checks
+14/34 Test #28: mask_fixture_checks ..............   Passed    0.10 sec
+      Start 29: m7b_v6_assets
+15/34 Test #29: m7b_v6_assets ....................   Passed    6.39 sec
+      Start 30: m7b_growth_assets
+16/34 Test #30: m7b_growth_assets ................   Passed    2.82 sec
+      Start 31: m7b_refined_assets
+17/34 Test #31: m7b_refined_assets ...............   Passed    1.32 sec
+      Start 32: m7b_foliage_assets
+18/34 Test #32: m7b_foliage_assets ...............   Passed    0.58 sec
+      Start 33: m7b_assets
+19/34 Test #33: m7b_assets .......................   Passed    1.80 sec
+      Start 34: m7a_assets
+20/34 Test #34: m7a_assets .......................   Passed    0.12 sec
+      Start 35: glb_rejections
+21/34 Test #35: glb_rejections ...................   Passed    0.80 sec
+      Start 36: glb_mutation
+22/34 Test #36: glb_mutation .....................   Passed    0.88 sec
+      Start 37: glb_index_cap
+23/34 Test #37: glb_index_cap ....................   Passed    0.06 sec
+      Start 38: glb_vertex_cap
+24/34 Test #38: glb_vertex_cap ...................   Passed    0.11 sec
+      Start 39: glb_work_cap
+25/34 Test #39: glb_work_cap .....................   Passed    0.12 sec
+      Start 40: glb_numerical
+26/34 Test #40: glb_numerical ....................   Passed    0.23 sec
+      Start 41: glb_synthetic
+27/34 Test #41: glb_synthetic ....................   Passed    0.11 sec
+      Start 48: m7b_v6_reference_verify
+28/34 Test #48: m7b_v6_reference_verify ..........   Passed    0.05 sec
+      Start 56: coverage_mips_cpu
+29/34 Test #56: coverage_mips_cpu ................   Passed    0.01 sec
+      Start 60: png_policy
+30/34 Test #60: png_policy .......................   Passed    0.09 sec
+      Start 61: material_rejections
+31/34 Test #61: material_rejections ..............   Passed    0.10 sec
+      Start 62: materials
+32/34 Test #62: materials ........................   Passed    0.08 sec
+      Start 64: glb_fixture
+33/34 Test #64: glb_fixture ......................   Passed    0.02 sec
+      Start 66: scene_math
+34/34 Test #66: scene_math .......................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 34
+
+Total Test time (real) =  18.13 sec

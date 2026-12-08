@@ -1,0 +1,9 @@
+# Research and provenance — 2026-12-08
+- https://polyhaven.com/a/sandstone_cracks — Sandstone Cracks by Rob Tuytel, CC0; verified asset page. Candidate *control* to download manually at 1K or 2K diffuse resolution after confirming current license. Asset NOT downloaded/bundled. Do not reuse website thumbnails, preview renders or logos as textures.
+- https://polyhaven.com/license — assets CC0, website non-asset content not automatically CC0. Respect terms; no scraping.
+- https://docs.blender.org/manual/en/5.0/render/cycles/baking.html — Cycles baking for UV-mapped textures, diffuse and AO. Use if Blender already available. Bake high-poly authored relief to low-poly UVs, separate diffuse color and AO; do not assume renderer accepts normal maps. A bounded base-colour microrelief candidate may be compared with neutral base+AO. Reject double lighting when sun direction changes.
+- https://github.com/zeux/meshoptimizer — investigate future simplification and LOD after quality is acceptable; no dependency imported.
+No external asset/source copied into runtime candidate. Reused project-owned mesh/GLB and CPU preview modules from our previous M8C package. The original video frames are private review only, in `m8c_art_private`. Do not use those pixels in material generation. All supplied sample textures are original mathematical prototypes, not hand-painted artwork. The final hero asset should use deliberate art authoring or properly licensed material inputs rather than endlessly retuning noise.
+
+## Provenance record for every imported asset
+Asset name; creator; original asset URL; exact license identifier and URL; date retrieved; source SHA-256; transformations and tool versions; final SHA-256; which generated GLB/material uses it; attribution obligations; approval state. Keep sources and derivatives separate. No automatic third-party downloads or new packages without user approval; do not send private video to external APIs.

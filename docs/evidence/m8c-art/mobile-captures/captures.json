@@ -1,0 +1,12 @@
+[
+  {
+    "preset": "low",
+    "image": "low.png",
+    "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite"
+  },
+  {
+    "preset": "medium",
+    "image": "medium.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  }
+]

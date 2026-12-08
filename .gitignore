@@ -1,5 +1,6 @@
 build/
 references/
+/tasks/m8c_art_private/
 *.spv
 /android/.gradle/
 /android/local.properties

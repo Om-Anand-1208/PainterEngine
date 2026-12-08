@@ -1,3 +1,7 @@
+# Current checkpoint: M8C art-first (partial; not accepted)
+
+A new original stone monument study and CC0 material control have been built and Vulkan-rendered. The result is still too basic; the requested playable art environment, foliage, flowers, waterfall and user visual approval remain open. The experimental APK adds an optional isolated study while preserving older scenes. No M8D has started. See [M8C_ART_REPORT.md](M8C_ART_REPORT.md).
+
 # Current checkpoint: M8Q recovery (experimental; acceptance incomplete)
 
 Ordinary quality changes now replace scene and shadow resources transactionally without replacing the native swapchain. Intel and llvmpipe failure injection, GPU readback, Android lifecycle and saved preferences were exercised on the final APK; the user confirmed pinch, movement, RUN/JUMP, preset changes while zoomed, and lock/unlock on the final build; the earlier build also received a two-orientation physical check. Android injection of a candidate allocation failure, rotated numerical readbacks and final-APK sustained tests remain open. See [M8Q_RECOVERY_REPORT.md](M8Q_RECOVERY_REPORT.md). AUTO remains unavailable; M8C has not started.
