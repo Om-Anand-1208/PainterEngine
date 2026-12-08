@@ -16,7 +16,7 @@ public:
     VkExtent2D extent() const { return extent_; }
     uint64_t generation() const { return generation_; }
     VkSurfaceTransformFlagBitsKHR transform() const { return transform_; }
-    bool initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false, bool hybrid = false, bool environment = false, bool hud = false, unsigned scale = 100, bool forceComposite = false);
+    bool initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting = false, VkDescriptorSetLayout shadowLayout = VK_NULL_HANDLE, bool painterly = false, bool hybrid = false, bool environment = false, bool hud = false, unsigned scale = 100, bool forceComposite = false, bool softShadow = false, bool animeTone = false);
     void record(VkCommandBuffer cmd, uint32_t index, const SceneDraw& draw, size_t slot = 0, VkQueryPool query = VK_NULL_HANDLE, uint32_t queryBase = 0) const;
     VkExtent2D sceneExtent() const { return resources_ ? resources_->sceneExtent_ : VkExtent2D{}; }
     unsigned effectiveScale() const { return resources_ ? resources_->effectiveScale_ : 100; }
@@ -25,7 +25,7 @@ public:
     // Caller must drain graphics before committing. Does not recreate WSI.
     void reconfigure(VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
         const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout,
-        bool painterly, bool hybrid, bool environment, bool hud, unsigned scale, bool forceComposite);
+        bool painterly, bool hybrid, bool environment, bool hud, unsigned scale, bool forceComposite, bool softShadow = false, bool animeTone = false);
     double displayHz() const { return displayHz_; }
     void resetDisplayTiming() { displayCutoff_=presentId_;lastDisplayId_=0;lastDisplayNs_=0;displayHz_=-1;displayIntervals_.clear(); }
     VkSemaphore renderFinished(uint32_t index) const { return images_[index].finished; }

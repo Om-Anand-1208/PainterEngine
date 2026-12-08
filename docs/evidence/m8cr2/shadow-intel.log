@@ -1,0 +1,91 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+PCF size=512 changed=282 fractional=282 hard identity=pass
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 69904
+Materials: 31
+Textures: 10 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (6,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (10,2) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+pixel (14,2) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+PCF MASK depth and receiver checks pass at 512
+Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+PCF size=1024 changed=258 fractional=258 hard identity=pass
+Shadow maps: 1024x1024, format 126, allocation bytes 9469952
+Texture image allocation bytes: 69904
+Materials: 31
+Textures: 10 images, 25 texture combinations, 17 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (2,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (6,2) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+pixel (10,2) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+pixel (14,2) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+PCF MASK depth and receiver checks pass at 1024
+Texture lifetime totals: 10 image uploads, 25 descriptor allocations, 25 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (8,8) actual 218 203 187 255 expected 218 203 188 255 tolerance 3
+PCF out-of-bounds remains lit
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (8,8) actual 191 184 177 255 expected 192 185 177 255 tolerance 3
+pixel (11,8) actual 89 123 149 255 expected 89 124 149 255 tolerance 3
+PCF moved light interior checks pass
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+pixel (8,8) actual 102 94 86 255 expected 102 94 86 255 tolerance 3
+Anime linear ramp GPU matches CPU within 3/255; legacy differs as expected
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

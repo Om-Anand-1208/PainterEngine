@@ -6,8 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('m8q_plan', ROOT/'tasks/m8q_code/benchmark_plan.py')
 plan = importlib.util.module_from_spec(spec); spec.loader.exec_module(plan)
-p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',type=Path,required=True);p.add_argument('--repeats',type=int,choices=(1,2,3),default=1);p.add_argument('--recovery',action='store_true');p.add_argument('--m8c-study',action='store_true');p.add_argument('--apk',type=Path,default=Path.home()/'Downloads/PainterEngine-Mobile-Explore-debug.apk');a=p.parse_args()
-if a.recovery and a.m8c_study:p.error('choose one benchmark plan')
+p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',type=Path,required=True);p.add_argument('--repeats',type=int,choices=(1,2,3),default=1);p.add_argument('--recovery',action='store_true');p.add_argument('--m8c-study',action='store_true');p.add_argument('--m8cr2-materials',action='store_true');p.add_argument('--apk',type=Path,default=Path.home()/'Downloads/PainterEngine-Mobile-Explore-debug.apk');a=p.parse_args()
+if sum((a.recovery,a.m8c_study,a.m8cr2_materials))>1:p.error('choose one benchmark plan')
 a.output.mkdir(parents=True,exist_ok=False)
 APP='org.painterengine.mobile'
 def adb(*args):return subprocess.run([a.adb,*args],capture_output=True,check=True,timeout=30).stdout.decode(errors='replace')
@@ -25,7 +25,12 @@ try:
     if len(paths)!=1 or adb('shell','sha256sum',paths[0]).split()[0]!=local_hash:raise RuntimeError('Installed APK does not match local APK')
     (a.output/'manifest.json').write_text(json.dumps({'apk_sha256':local_hash,'plan_repeats':a.repeats},indent=2)+'\n')
     cases=[]
-    if a.m8c_study:
+    if a.m8cr2_materials:
+        for rep in range(1,a.repeats+1):
+            block=[dict(scene='m8cr2-'+name,quality='medium',scale=80,shadow=512,effects='clouds',cap=30,repeat=rep,kind='preset',art='standard',filter='hard') for name in ('rock-raw','rock-current','rock-anime','wood-raw','wood-current','wood-anime')]
+            block += [dict(scene='m8cr2-rock-raw',quality='medium',scale=80,shadow=512,effects='clouds',cap=30,repeat=rep,kind='preset',art='standard',filter='pcf4'),dict(scene='m8cr2-rock-raw',quality='medium',scale=80,shadow=512,effects='clouds',cap=30,repeat=rep,kind='preset',art='anime',filter='hard'),dict(scene='m8cr2-rock-raw',quality='low',scale=65,shadow=512,effects='off',cap=30,repeat=rep,kind='preset',art='standard',filter='hard')]
+            random.Random(8921+rep).shuffle(block);cases.extend(block)
+    elif a.m8c_study:
         for rep in range(1,a.repeats+1):
             block=[dict(scene='m8c-hero-study',quality=name,scale=scale,shadow=512,effects=effects,cap=30,repeat=rep,kind='preset') for name,scale,effects in (('low',65,'off'),('medium',80,'clouds'))]
             random.Random(4821+rep).shuffle(block);cases.extend(block)
@@ -43,6 +48,8 @@ try:
         try:
             adb('shell','am','force-stop',APP);mark=time.time()
             cfg=dict(scene=case['scene'],lighting='shadow',atmosphere='daylight',art='standard',run='short',explore='off',daylight_style='anime',effects=case['effects'],phase='0',fps_cap=str(case['cap']))
+            if 'art' in case:cfg['art']=case['art']
+            if 'filter' in case:cfg['shadow_filter']=case['filter']
             if case['kind']=='preset':cfg['quality']=case['quality']
             else:cfg.update(render_scale=str(case['scale']),shadow_size=str(case['shadow']))
             cmd=['shell','am','start','-n',APP+'/.PainterActivity']

@@ -1,0 +1,14 @@
+[
+  {
+    "preset": "medium",
+    "scene": "wood-current",
+    "image": "wood-current.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  },
+  {
+    "preset": "medium",
+    "scene": "wood-anime",
+    "image": "wood-anime.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  }
+]

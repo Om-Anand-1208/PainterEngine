@@ -1,0 +1,50 @@
+[
+  {
+    "name": "rock-raw",
+    "input": "research/m7b/inputs/Rock001_1K-JPG_Color.jpg",
+    "input_sha256": "3c4e4915ff214401ac0709c6e5f385d95439ca9692dbda2551e97f0b060aeb38",
+    "glb_sha256": "9b57a63aa0d2c9d01daf044d82ccde115cdd1c5ee981523334f1a855eb8b7985",
+    "triangles": 28,
+    "draws": 1
+  },
+  {
+    "name": "rock-current",
+    "input": "assets/demo/m7b-foliage-v6/stone.png",
+    "input_sha256": "adf091171074be9c095d016b800c4ae9abfbdd9440bf3640c03981fae3379a2a",
+    "glb_sha256": "51e933720c88f086a28ce4b89171de71fb445f2579cd3950d322d2ddc42dba9e",
+    "triangles": 28,
+    "draws": 1
+  },
+  {
+    "name": "rock-anime",
+    "input": "assets/art-source/m8c-r2/rock-anime.png",
+    "input_sha256": "9fde1eb0e111d73c66dd1862358a26c1c3bbe2cb1a5f0c370d030cc164128fb8",
+    "glb_sha256": "cbae849d80b6f91f48091f3cd6ac2fe27d4d00142b55713ff98677ba7dced331",
+    "triangles": 28,
+    "draws": 1
+  },
+  {
+    "name": "wood-raw",
+    "input": "research/m7b/inputs/tree_bark_03_diff_1k.jpg",
+    "input_sha256": "2b48c669a1787d708b1c10b3c726fddf9007099d5eb8873e316d388a8079a12b",
+    "glb_sha256": "6ebb4c746887ff2a468bafd68e14393f39d34e68dfc35f6b34a19564517ae3be",
+    "triangles": 28,
+    "draws": 1
+  },
+  {
+    "name": "wood-current",
+    "input": "assets/demo/m7b-foliage-v6/bark.png",
+    "input_sha256": "3d73aef17a9bd20a7c6861ab4b33074242442432d7a6fabdc74e2b99a6542b64",
+    "glb_sha256": "3c79ac09eb7be8ac1278aa02b5175b93e62832365f1b52279954e015b42a62fd",
+    "triangles": 28,
+    "draws": 1
+  },
+  {
+    "name": "wood-anime",
+    "input": "assets/art-source/m8c-r2/wood-anime.png",
+    "input_sha256": "5c5e84fb26e11fcee5c30ad194bf577ac8e461073579046054b479c907cdb621",
+    "glb_sha256": "718e17c8189731e11a184631b13729cf7d1176c95cd86299aad692533955979f",
+    "triangles": 28,
+    "draws": 1
+  }
+]

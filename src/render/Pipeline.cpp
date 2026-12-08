@@ -37,8 +37,10 @@ private:
 }
 
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
-                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment, bool hud) {
+                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment, bool hud, bool softShadow, bool animeTone) {
     if (environment && (!lighting || diagnosticUnlit || explicitLod || diagnosticDepth)) throw std::invalid_argument("Environment requires a lit colour pipeline");
+    if ((softShadow || animeTone) && (painterly || hybrid || !lighting || diagnosticUnlit || explicitLod || diagnosticDepth)) throw std::invalid_argument("Experimental shading requires standard lit colour");
+    if (softShadow && !shadowLayout) throw std::invalid_argument("Soft shadows require a shadow pass");
     painterly_ = painterly;
     maskAllowed_ = !diagnosticUnlit && !explicitLod;
     VkAttachmentDescription colour{};
@@ -94,10 +96,11 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     painter::quality::failStep();
     std::array stages{vert.stage(VK_SHADER_STAGE_VERTEX_BIT), frag.stage(VK_SHADER_STAGE_FRAGMENT_BIT)};
     const VkBool32 flags[]{diagnosticUnlit ? VK_TRUE : VK_FALSE, explicitLod ? VK_TRUE : VK_FALSE,
-        diagnosticDepth ? VK_TRUE : VK_FALSE, lighting ? VK_TRUE : VK_FALSE};
+        diagnosticDepth ? VK_TRUE : VK_FALSE, lighting ? VK_TRUE : VK_FALSE, softShadow ? VK_TRUE : VK_FALSE, animeTone ? VK_TRUE : VK_FALSE};
     const VkSpecializationMapEntry map[]{{0, 0, sizeof(VkBool32)}, {1, sizeof(VkBool32), sizeof(VkBool32)},
-        {2, 2*sizeof(VkBool32), sizeof(VkBool32)}, {3, 3*sizeof(VkBool32), sizeof(VkBool32)}};
-    VkSpecializationInfo specialization{4, map, sizeof(flags), flags};
+        {2, 2*sizeof(VkBool32), sizeof(VkBool32)}, {3, 3*sizeof(VkBool32), sizeof(VkBool32)},
+        {4, 4*sizeof(VkBool32), sizeof(VkBool32)}, {5, 5*sizeof(VkBool32), sizeof(VkBool32)}};
+    VkSpecializationInfo specialization{6, map, sizeof(flags), flags};
     stages[1].pSpecializationInfo = &specialization;
     VkPipelineLayoutCreateInfo layout{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
     VkPushConstantRange object[]{ {VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(ObjectData)}, {VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(ArtProfile)+16} };

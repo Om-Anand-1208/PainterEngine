@@ -9,7 +9,9 @@
 #include <string>
 
 int main(int argc, char** argv) { try {
- if (argc!=3) throw std::runtime_error("usage: m8c_hero_gpu asset.glb out-dir");
+ if (argc!=3 && argc!=4) throw std::runtime_error("usage: m8c_hero_gpu asset.glb out-dir [bright]");
+ const bool bright=argc==4 && std::string(argv[3])=="bright";
+ if(argc==4 && !bright)throw std::runtime_error("unknown palette");
  std::filesystem::create_directories(argv[2]);
  std::atomic_uint validation{};
  {
@@ -19,6 +21,7 @@ int main(int argc, char** argv) { try {
   if(scene.empty())throw std::runtime_error("empty asset");
   for(int sun=0;sun<2;++sun){
    LightConfig light; light.direction=sun?glm::vec3(.6f,.8f,.45f):glm::vec3(-.5f,.85f,.45f);
+   if(bright){light.ambient={.30f,.35f,.40f};light.direct={.68f,.60f,.48f};}
    m8a::Config environment;environment.enabled=true;environment.density=0;
    Renderer renderer(device,std::filesystem::path(SDL_GetBasePath())/"shaders");
    renderer.initialize(imported.meshes,imported.materials,true,light,1024,false,false,false,false,environment);
@@ -27,6 +30,8 @@ int main(int argc, char** argv) { try {
     if(view==0)camera.setView({0,1.65f,7.5f},{0,2.1f,0});
     if(view==1)camera.setView({3.6f,1.65f,5.8f},{0,2.0f,0});
     if(view==2)camera.setView({0,1.65f,7.5f},{0,2.1f,0});
+    if(bright && view!=1)camera.setView({0,1.65f,4.8f},{0,1.5f,0});
+    if(bright && view==1)camera.setView({2.8f,1.65f,4.8f},{0,1.5f,0});
     camera.setVerticalFov(view==2?28.f:52.f);
     for(int i=0;i<4;++i)if(!renderer.draw(window.drawableSize(),false,camera,scene))throw std::runtime_error("present failed");
     renderer.requestDiagnosticCapture();

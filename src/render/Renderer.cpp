@@ -13,14 +13,14 @@
 #include "platform/mobile/android_log.hpp"
 #endif
 
-void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems, bool hud, unsigned scale, bool forceComposite) {
+void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems, bool hud, unsigned scale, bool forceComposite, bool softShadow, bool animeTone) {
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     environment_ = m8a::validated(environment);
     if (environment_.enabled && !lighting) throw std::invalid_argument("Environment requires lit or shadow lighting");
     if (!shadowFitItems.empty() && !shadowSize) throw std::invalid_argument("Local shadow fit requires shadows");
     shadowFitItems_.assign(shadowFitItems.begin(),shadowFitItems.end());
     if(scale<50||scale>100)throw std::invalid_argument("Render scale must be 50..100");
-    scale_=scale;forceComposite_=forceComposite;shadowSize_=shadowSize;
+    scale_=scale;forceComposite_=forceComposite;shadowSize_=shadowSize;softShadow_=softShadow;animeTone_=animeTone;
     hud_ = hud;
     painterly_ = painterly;
     hybrid_ = hybrid;
@@ -118,7 +118,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
             swapchain_.reset();
         }
         auto replacement = std::make_unique<Swapchain>(device_);
-        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled, hud_, scale_, forceComposite_)) {
+        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled, hud_, scale_, forceComposite_,softShadow_ && shadow_!=nullptr,animeTone_)) {
             recreate_ = true;
             return false;
         }
@@ -321,7 +321,7 @@ void Renderer::applyRenderQuality(unsigned percent,uint32_t size) {
     // No acquired image or frame recording at this call site. Do not retire WSI.
     waitIdle();
     swapchain_->reconfigure(cameraLayout_,textures_.layout(),shaderDir_,lighting_,
-        selected?selected->descriptorLayout():VK_NULL_HANDLE,painterly_,hybrid_,environment_.enabled,hud_,percent,forceComposite_);
+        selected?selected->descriptorLayout():VK_NULL_HANDLE,painterly_,hybrid_,environment_.enabled,hud_,percent,forceComposite_,softShadow_ && selected!=nullptr,animeTone_);
     const auto peakImageBytes=swapchain_->lastPeakRenderBytes()+oldShadowBytes+candidateShadowBytes;
     // Old render resources have already been destroyed; only now release old shadow.
     if(changeShadow)shadow_.swap(candidate);

@@ -1,0 +1,26 @@
+[
+  {
+    "preset": "medium",
+    "scene": "rock-raw",
+    "image": "rock-raw.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  },
+  {
+    "preset": "medium",
+    "scene": "rock-current",
+    "image": "rock-current.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  },
+  {
+    "preset": "medium",
+    "scene": "rock-anime",
+    "image": "rock-anime.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  },
+  {
+    "preset": "medium",
+    "scene": "wood-raw",
+    "image": "wood-raw.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  }
+]

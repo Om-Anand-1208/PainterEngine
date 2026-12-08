@@ -39,17 +39,20 @@ public final class PainterActivity extends SDLActivity {
     @Override protected String[] getArguments() {
         try {
             Path root=PainterAssets.stage(getFilesDir().toPath().resolve("painter-assets"), path -> getAssets().open(path));
-            String scene=preset("painter_scene","valley","arch","tree","temple","valley","pool","m8c-hero-study");
+            String scene=preset("painter_scene","valley","arch","tree","temple","valley","pool","m8c-hero-study",
+                "m8cr2-rock-raw","m8cr2-rock-current","m8cr2-rock-anime","m8cr2-wood-raw","m8cr2-wood-current","m8cr2-wood-anime");
             String lighting=preset("painter_lighting","shadow","lit","shadow");
-            String art=preset("painter_art","standard","standard","hybrid","painterly");
+            String art=preset("painter_art","standard","standard","anime","hybrid","painterly");
+            String shadowFilter=preset("painter_shadow_filter","hard","hard","pcf4");
             String atmosphere=preset("painter_atmosphere","daylight","off","daylight");
             String shadow=preset("painter_shadow_size","512","512","1024","2048");
             String run=preset("painter_run","interactive","interactive","short");
             String explore=preset("painter_explore", run.equals("interactive") && (scene.equals("valley")||scene.equals("pool")) ? "on" : "off", "on", "off");
-            String name=scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : scene.equals("m8c-hero-study") ? "m8c-hero-study.glb" : "valley-courtyard.glb";
+            String name=scene.startsWith("m8cr2-") ? scene+".glb" : scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : scene.equals("m8c-hero-study") ? "m8c-hero-study.glb" : "valley-courtyard.glb";
             ArrayList<String> args=new ArrayList<>(Arrays.asList("--asset",root.resolve("scenes").resolve(name).toString(),
                 "--shader-dir",root.resolve("shaders").toString(),"--art",art,"--lighting",lighting,
                 "--environment",atmosphere,"--foliage-mips","ordinary","--benchmark"));
+            args.addAll(Arrays.asList("--shadow-filter",shadowFilter));
             if(explore.equals("on")) args.add("--explore");
             // Old presets remain off by default. Pool is the new opt-in demo.
             String effects=strictPreset("painter_effects",scene.equals("pool")&&atmosphere.equals("daylight")?"all":"off","off","clouds","water","all");
@@ -76,6 +79,7 @@ public final class PainterActivity extends SDLActivity {
             else if(scene.equals("temple")) args.addAll(Arrays.asList("--courtyard-view","overview"));
             else if(scene.equals("valley")) args.addAll(Arrays.asList("--courtyard-view","eye"));
             else if(scene.equals("m8c-hero-study")) args.addAll(Arrays.asList("--courtyard-view","eye"));
+            else if(scene.startsWith("m8cr2-")) args.addAll(Arrays.asList("--courtyard-view","eye"));
             Log.i("PainterEngine","PAINTER_BOOT scene="+scene+" lighting="+lighting+" art="+art+" atmosphere="+atmosphere+" shadow="+shadow+" run="+run+" explore="+explore);
             return args.toArray(new String[0]);
         } catch(IOException | IllegalArgumentException error) {

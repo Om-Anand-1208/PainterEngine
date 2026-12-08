@@ -1,0 +1,15 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Texture image allocation bytes: 256
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+WSI generation 1
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+Shadow maps: 1024x1024, format 126, allocation bytes 8388608
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+PASS enabled anime+PCF retained through injected failure, retry, preset roundtrip; WSI unchanged
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates

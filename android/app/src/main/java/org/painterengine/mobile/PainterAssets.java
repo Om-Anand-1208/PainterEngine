@@ -14,7 +14,9 @@ public final class PainterAssets {
         "shaders/art_lit.frag.spv","shaders/art_shadow.frag.spv",
         "shaders/hybrid_lit.frag.spv","shaders/hybrid_shadow.frag.spv",
         "shaders/sky.vert.spv","shaders/sky.frag.spv","shaders/hud.vert.spv","shaders/hud.frag.spv","shaders/composite.vert.spv","shaders/composite.frag.spv",
-        "scenes/pool-courtyard.glb","scenes/arch.glb","scenes/tree.glb","scenes/valley-courtyard.glb","scenes/classical-temple.glb","scenes/m8c-hero-study.glb"));
+        "scenes/pool-courtyard.glb","scenes/arch.glb","scenes/tree.glb","scenes/valley-courtyard.glb","scenes/classical-temple.glb","scenes/m8c-hero-study.glb",
+        "scenes/m8cr2-rock-raw.glb","scenes/m8cr2-rock-current.glb","scenes/m8cr2-rock-anime.glb",
+        "scenes/m8cr2-wood-raw.glb","scenes/m8cr2-wood-current.glb","scenes/m8cr2-wood-anime.glb"));
     public static synchronized Path stage(Path root,Source source) throws IOException {
         Files.createDirectories(root);
         for(String name: REQUIRED) {

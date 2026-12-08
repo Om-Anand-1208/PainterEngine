@@ -1,0 +1,21 @@
+[
+  {
+    "case": {
+      "scene": "m8cr2-rock-current",
+      "quality": "medium",
+      "scale": 80,
+      "shadow": 512,
+      "effects": "clouds",
+      "cap": 30,
+      "repeat": 1,
+      "kind": "preset",
+      "art": "standard",
+      "filter": "hard"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 32.0
+    },
+    "failure": "Command ['/tmp/m8cr2-adb', 'logcat', '-d', '-v', 'epoch', '-s', 'PainterEngine:I', '*:S'] returned non-zero exit status 255."
+  }
+]

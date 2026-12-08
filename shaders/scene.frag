@@ -1,5 +1,6 @@
 #version 450
 layout(constant_id = 0) const bool diagnosticUnlit = false;
+layout(constant_id = 5) const bool animeTone = false;
 layout(constant_id = 1) const bool diagnosticExplicitLod = false;
 layout(constant_id = 3) const bool lightingEnabled = false;
 layout(constant_id = 2) const bool diagnosticDepth = false;
@@ -50,6 +51,13 @@ vec3 m8bWater(vec3 base, vec3 n, float visibility) {
     return clamp(mix(body,sky,fresnel*.72)+frame.sunColourStrength.rgb*glint*.18,0.0,1.0);
 }
 
+// A bounded, opt-in value remap: keep source hue and texture detail.
+vec3 animeMaterial(vec3 colour) {
+    float value=dot(colour,vec3(.2126,.7152,.0722));
+    float compressed=mix(value,smoothstep(0.04,0.80,value),0.35);
+    return clamp(colour*(compressed/max(value,0.001)),0.0,1.0);
+}
+
 void main() {
     vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod)
                                          : texture(baseColour, textureUV);
@@ -67,6 +75,7 @@ void main() {
             outColour=vec4(environmentFog(m8bWater(vertexColour*sampleColour,n,1.0),worldPosition),1.0);
             return;
         }
+        if (animeTone && !diagnosticExplicitLod) sampleColour=animeMaterial(sampleColour);
         outColour = vec4(environmentFog(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0), 0.0, 1.0), worldPosition), 1.0);
         return;
     }

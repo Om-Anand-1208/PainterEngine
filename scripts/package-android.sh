@@ -21,6 +21,10 @@ root=Path(sys.argv[1]); manifest=root/'asset-manifest.json'; d=json.loads(manife
 for name, source in [('shaders/hud.vert.spv','build/android-arm64/shaders/hud.vert.spv'),('shaders/hud.frag.spv','build/android-arm64/shaders/hud.frag.spv'),('shaders/composite.vert.spv','build/android-arm64/shaders/composite.vert.spv'),('shaders/composite.frag.spv','build/android-arm64/shaders/composite.frag.spv'),('scenes/pool-courtyard.glb','assets/demo/m8b/pool-courtyard.glb'),('scenes/m8c-hero-study.glb','assets/demo/m8c/hero-v2.glb')]:
     dest=root/name; shutil.copyfile(source,dest); data=dest.read_bytes()
     d['files'].append({'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+for key in ('rock-raw','rock-current','rock-anime','wood-raw','wood-current','wood-anime'):
+    name='scenes/m8cr2-'+key+'.glb';source=Path('assets/research/m8c-r2/material-controls')/(key+'.glb')
+    dest=root/name;shutil.copyfile(source,dest);data=dest.read_bytes()
+    d['files'].append({'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
 d['files'].sort(key=lambda x:x['path']); manifest.write_text(json.dumps(d,indent=2)+'\n')
 (root/'asset-list.txt').write_text(''.join(x['path']+'\n' for x in d['files']))
 PYCODE

@@ -44,6 +44,8 @@ struct Options {
     bool coverageMips{};
     bool painterly{};
     bool hybrid{};
+    bool animeTone{};
+    bool softShadow{};
     bool artScene{};
     bool artSweep{};
     bool artViewSpecified{};
@@ -162,10 +164,19 @@ Options parse(int argc, char** argv) {
         }
         if (flag == "--art" && i + 1 < argc) {
             std::string_view value(argv[++i]);
+            options.animeTone=false;
             if (value == "standard") { options.painterly=false; options.hybrid=false; }
+            else if (value == "anime") { options.painterly=false; options.hybrid=false; options.animeTone=true; }
             else if (value == "painterly") { options.painterly=true; options.hybrid=false; }
             else if (value == "hybrid") { options.painterly=true; options.hybrid=true; }
             else throw std::runtime_error("Unknown art mode");
+            continue;
+        }
+        if (flag == "--shadow-filter" && i + 1 < argc) {
+            std::string_view value(argv[++i]);
+            if (value == "hard") options.softShadow=false;
+            else if (value == "pcf4") options.softShadow=true;
+            else throw std::runtime_error("Shadow filter must be hard or pcf4");
             continue;
         }
         if (flag == "--art-sweep") { options.artSweep=true; continue; }
@@ -226,6 +237,8 @@ Options parse(int argc, char** argv) {
     if (options.artSweep && !options.frames) throw std::runtime_error("Art sweep requires --frames");
     if (options.artOverride>=0 && (!options.painterly || options.asset.empty())) throw std::runtime_error("--art-profile requires --art painterly and --asset");
     if (options.painterly && !options.lighting) throw std::runtime_error("Painterly art requires lit or shadow lighting");
+    if (options.animeTone && !options.lighting) throw std::runtime_error("Anime tone requires lit or shadow lighting");
+    if (options.softShadow && (!options.shadows || options.painterly || options.hybrid)) throw std::runtime_error("PCF4 requires standard or anime shadow lighting");
     if (options.lightingScene && !options.asset.empty()) throw std::runtime_error("--scene conflicts with --asset");
     if ((options.animeDaylight||options.clouds||options.water)&&!options.environment.enabled) throw std::runtime_error("M8B requires daylight environment");
     if (options.water&&(options.painterly||options.hybrid||options.asset.empty())) throw std::runtime_error("M8B water requires standard lit/shadow and an asset");
@@ -417,7 +430,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             return device;
         }, [&](Device& device) {
             auto renderer = std::make_unique<Renderer>(device, options.shaderDir);
-            renderer->initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, options.explore, options.renderScale, options.forceComposite);
+            renderer->initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, options.explore, options.renderScale, options.forceComposite, options.softShadow, options.animeTone);
             renderer->setFpsCap(options.fpsCap);
             return renderer;
         });
@@ -432,7 +445,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
     const auto initializationStart=std::chrono::steady_clock::now();
-    renderer.initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, false, options.renderScale, options.forceComposite);
+    renderer.initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, false, options.renderScale, options.forceComposite, options.softShadow, options.animeTone);
     renderer.setFpsCap(options.fpsCap);
     if(options.benchmark) std::cout << "Renderer initialization CPU ms " << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-initializationStart).count() << "\n";
 #endif

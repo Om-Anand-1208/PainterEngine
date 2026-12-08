@@ -1,3 +1,7 @@
+# Current checkpoint: M8C-R2 material and shading studies (experimental)
+
+Original offline Blender rock and wood ramp bakes, matched native material controls, opt-in anime tone and PCF4 shadows, a research-only layer and a UV-baked stone segment are under review. A finished artistic environment and user visual approval remain outstanding; see [M8C_R2_REPORT.md](M8C_R2_REPORT.md). No M8D work has begun.
+
 # Current checkpoint: M8C art-first (partial; not accepted)
 
 A new original stone monument study and CC0 material control have been built and Vulkan-rendered. The result is still too basic; the requested playable art environment, foliage, flowers, waterfall and user visual approval remain open. The experimental APK adds an optional isolated study while preserving older scenes. No M8D has started. See [M8C_ART_REPORT.md](M8C_ART_REPORT.md).

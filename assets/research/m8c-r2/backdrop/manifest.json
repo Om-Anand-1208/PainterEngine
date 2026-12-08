@@ -1,0 +1,6 @@
+{
+  "glb_sha256": "12704c7360b6068be3b6994f0c8a6e26ee1b44264c882e95da0435ca0d124ca3",
+  "draws": 2,
+  "triangles": 4,
+  "limitations": "static world cards; binary MASK; no camera-following, depth-aware cloud volume or motion"
+}

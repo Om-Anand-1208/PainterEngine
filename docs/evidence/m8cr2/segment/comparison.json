@@ -1,0 +1,12 @@
+[
+  {
+    "view": "sun0-view0",
+    "different_pixels": 323253,
+    "max_channel_difference": 31
+  },
+  {
+    "view": "sun1-view1",
+    "different_pixels": 215452,
+    "max_channel_difference": 31
+  }
+]

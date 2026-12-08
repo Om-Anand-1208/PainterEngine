@@ -1,5 +1,6 @@
 #version 450
 layout(constant_id = 0) const bool diagnosticUnlit = false;
+layout(constant_id = 5) const bool animeTone = false;
 layout(constant_id = 1) const bool diagnosticExplicitLod = false;
 layout(constant_id = 3) const bool lightingEnabled = false;
 layout(constant_id = 2) const bool diagnosticDepth = false;
@@ -11,6 +12,22 @@ layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; v
 layout(set = 1, binding = 0) uniform sampler2D baseColour;
 layout(set = 2, binding = 0) uniform sampler2D shadowDepth;
 layout(location = 4) in vec3 worldPosition;
+layout(constant_id = 4) const bool artSoftShadow = false;
+// Original four-comparison bilinear PCF; compares depth BEFORE interpolation.
+// Called only after the original light clip checks. The depth sampler stays nearest.
+float artPcf4(vec2 uv, float receiver) {
+    ivec2 size=textureSize(shadowDepth,0);
+    vec2 pixel=uv*vec2(size)-vec2(0.5);
+    ivec2 base=ivec2(floor(pixel));
+    vec2 f=fract(pixel);
+    ivec2 hi=size-ivec2(1);
+    float a=receiver<=texelFetch(shadowDepth,clamp(base,ivec2(0),hi),0).r?1.0:0.0;
+    float b=receiver<=texelFetch(shadowDepth,clamp(base+ivec2(1,0),ivec2(0),hi),0).r?1.0:0.0;
+    float c=receiver<=texelFetch(shadowDepth,clamp(base+ivec2(0,1),ivec2(0),hi),0).r?1.0:0.0;
+    float d=receiver<=texelFetch(shadowDepth,clamp(base+ivec2(1,1),ivec2(0),hi),0).r?1.0:0.0;
+    return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+}
+
 float shadowVisibility(vec3 n) {
     vec4 clip = frame.lightViewProjection * vec4(worldPosition,1);
     if (clip.w <= 0.0 || isnan(clip.w) || isinf(clip.w)) return 1.0;
@@ -18,6 +35,7 @@ float shadowVisibility(vec3 n) {
     if (any(lessThan(p,vec3(-1,-1,0))) || any(greaterThan(p,vec3(1,1,1)))) return 1.0;
     float closest = texture(shadowDepth, p.xy * .5 + .5).r;
     float bias = 0.0015 + 0.004 * (1.0 - clamp(dot(n, frame.lightDirection.xyz), 0.0, 1.0));
+    if (artSoftShadow) return artPcf4(p.xy * .5 + .5, p.z - bias);
     return p.z - bias <= closest ? 1.0 : 0.0;
 }
 layout(push_constant) uniform Coverage { layout(offset = 112) vec4 mask; } coverage;
@@ -60,6 +78,13 @@ vec3 m8bWater(vec3 base, vec3 n, float visibility) {
     return clamp(mix(body,sky,fresnel*.72)+frame.sunColourStrength.rgb*glint*.18,0.0,1.0);
 }
 
+// A bounded, opt-in value remap: keep source hue and texture detail.
+vec3 animeMaterial(vec3 colour) {
+    float value=dot(colour,vec3(.2126,.7152,.0722));
+    float compressed=mix(value,smoothstep(0.04,0.80,value),0.35);
+    return clamp(colour*(compressed/max(value,0.001)),0.0,1.0);
+}
+
 void main() {
     vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod) : texture(baseColour, textureUV);
     vec3 sampleColour = sampled.rgb;
@@ -76,6 +101,7 @@ void main() {
             outColour=vec4(environmentFog(m8bWater(vertexColour*sampleColour,n,shadowVisibility(n)),worldPosition),1.0);
             return;
         }
+        if (animeTone && !diagnosticExplicitLod) sampleColour=animeMaterial(sampleColour);
         outColour = vec4(environmentFog(vertexColour * sampleColour * clamp(frame.ambient.rgb + frame.direct.rgb * max(dot(n, frame.lightDirection.xyz), 0.0) * shadowVisibility(n), 0.0, 1.0), worldPosition), 1.0);
         return;
     }

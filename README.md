@@ -204,3 +204,13 @@ To open the M8B pool courtyard on an authorized connected Android device:
 The in-game **SET** button opens Low, Medium, High and Ultra, 30/60 FPS targets and the performance overlay. Low uses 65% internal dimensions and 512 shadows; Medium uses 80% and 512; High and Ultra use native scene resolution and 1024/2048 shadows. Low retains the water fallback and disables clouds and animated water. Other tiers enable supported scene effects. The HUD is drawn at native resolution. Android selections persist in app-private storage. Automatic scaling is unavailable while its acceptance checks remain incomplete.
 
 Desktop options `--quality low|medium|high|ultra`, `--render-scale 50..100`, and `--fps-cap 30|60` are also Android string extras `painter_quality`, `painter_render_scale`, and `painter_fps_cap`. Explicit scale, shadow size and cap override the preset. With no preset or saved interactive preference, historical direct rendering and pacing are used. `--force-composite` is a desktop diagnostic. A capped render-return interval is not the same as display FPS. See the [M8Q report](docs/M8Q_REPORT.md) for device measurements, known limitations and a monitored standalone 15-minute command.
+
+### M8C-R2 experimental material controls
+
+`--art anime` enables a bounded linear-light value remap in the existing lit color pipelines. `--shadow-filter pcf4` enables an optional four-comparison bilinear shadow filter in the standard/anime shadow pipeline; the default remains hard shadows. Both options are experiments, do not replace painterly/hybrid modes, and retain their settings through quality resource recreation. For example:
+
+```bash
+./build/debug/painter_engine --asset assets/research/m8c-r2/material-controls/rock-raw.glb --lighting shadow --art anime --shadow-filter pcf4 --courtyard-view eye
+```
+
+Offline Blender and material-control tools, visual evidence, measured results and limitations are documented in [M8C_R2_REPORT.md](docs/M8C_R2_REPORT.md). These study assets are research controls, not approved game art.

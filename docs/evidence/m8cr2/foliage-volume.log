@@ -1,0 +1,34 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Geometry: 1 meshes, 640 vertices, 960 indices, 32000 bytes
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+WSI generation 1
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+capture 0 0 0 1600x900
+capture 0 0 1 1600x900
+capture 0 0 2 1600x900
+capture 0 0 3 1600x900
+capture 0 1 0 1600x900
+capture 0 1 1 1600x900
+capture 0 1 2 1600x900
+capture 0 1 3 1600x900
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Geometry: 1 meshes, 640 vertices, 960 indices, 32000 bytes
+Texture image allocation bytes: 398864
+Materials: 2
+Textures: 2 images, 2 texture combinations, 2 samplers
+WSI generation 2
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+capture 1 0 0 1600x900
+capture 1 0 1 1600x900
+capture 1 0 2 1600x900
+capture 1 0 3 1600x900
+capture 1 1 0 1600x900
+capture 1 1 1 1600x900
+capture 1 1 2 1600x900
+capture 1 1 3 1600x900
+Texture lifetime totals: 2 image uploads, 2 descriptor allocations, 2 descriptor updates

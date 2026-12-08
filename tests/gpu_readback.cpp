@@ -66,7 +66,7 @@ struct Diagnostic {
     }
 
     void init(bool unlit = false, bool explicitLod = false, const ImportedScene* arch = nullptr,
-              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1), bool painterly = false, bool hybrid = false, const ImportedScene* maskScene = nullptr, bool coverageMips = false, bool environment = false) {
+              glm::mat4 cameraMatrix = glm::mat4(1), bool depthOutput = false, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, glm::mat4 lightProjection = glm::mat4(1), bool painterly = false, bool hybrid = false, const ImportedScene* maskScene = nullptr, bool coverageMips = false, bool environment = false, bool softShadow = false, bool animeTone = false) {
         lightMatrix = lightProjection;
         if (shadowSize) { shadows=std::make_unique<ShadowPass>(device); shadows->initialize(shadowSize,std::filesystem::path(SDL_GetBasePath())/"shaders"); }
         VkFormatProperties fp;
@@ -229,7 +229,7 @@ struct Diagnostic {
         check(vkCreateImageView(device.logical,&vi,nullptr,&view),"create diagnostic view");
         depth.create(device,extent,device.depthFormat);
         pipeline.initialize(ii.format,device.depthFormat,cameraLayout,textures.layout(),
-            std::filesystem::path(SDL_GetBasePath())/"shaders",VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,unlit,explicitLod,depthOutput,lighting,shadows ? shadows->descriptorLayout() : VK_NULL_HANDLE,painterly,hybrid,environment);
+            std::filesystem::path(SDL_GetBasePath())/"shaders",VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,unlit,explicitLod,depthOutput,lighting,shadows ? shadows->descriptorLayout() : VK_NULL_HANDLE,painterly,hybrid,environment,false,softShadow,animeTone);
         VkImageView attachments[]{view,depth.view};
         VkFramebufferCreateInfo fi{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
         fi.renderPass=pipeline.renderPass(); fi.attachmentCount=2; fi.pAttachments=attachments;
