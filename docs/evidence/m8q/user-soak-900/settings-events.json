@@ -1,0 +1,86 @@
+[
+  {
+    "seconds_after_boot": 0.57,
+    "kind": "quality",
+    "settings": {
+      "tier": "medium",
+      "requested_scale": "80",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "1",
+      "water": "1"
+    }
+  },
+  {
+    "seconds_after_boot": 1.15,
+    "kind": "scale",
+    "settings": {
+      "requested": "80",
+      "effective": "80",
+      "width": "1280",
+      "height": "576",
+      "allocation_bytes": "13366400",
+      "path": "composite"
+    }
+  },
+  {
+    "seconds_after_boot": 25.1,
+    "kind": "quality",
+    "settings": {
+      "tier": "high",
+      "requested_scale": "100",
+      "fps_cap": "30",
+      "shadow": "1024",
+      "clouds": "1",
+      "water": "1"
+    }
+  },
+  {
+    "seconds_after_boot": 25.27,
+    "kind": "scale",
+    "settings": {
+      "requested": "100",
+      "effective": "100",
+      "width": "1600",
+      "height": "720",
+      "allocation_bytes": "0",
+      "path": "direct"
+    }
+  },
+  {
+    "seconds_after_boot": 25.98,
+    "kind": "quality",
+    "settings": {
+      "tier": "ultra",
+      "requested_scale": "100",
+      "fps_cap": "30",
+      "shadow": "2048",
+      "clouds": "1",
+      "water": "1"
+    }
+  },
+  {
+    "seconds_after_boot": 26.14,
+    "kind": "scale",
+    "settings": {
+      "requested": "100",
+      "effective": "100",
+      "width": "1600",
+      "height": "720",
+      "allocation_bytes": "0",
+      "path": "direct"
+    }
+  },
+  {
+    "seconds_after_boot": 26.94,
+    "kind": "quality",
+    "settings": {
+      "tier": "ultra",
+      "requested_scale": "100",
+      "fps_cap": "60",
+      "shadow": "2048",
+      "clouds": "1",
+      "water": "1"
+    }
+  }
+]

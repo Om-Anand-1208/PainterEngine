@@ -1,0 +1,3 @@
+167eb99f616a04c61046b78c090d08bd651c825cffa12f19cf219124bd1de480  tools/mobile/soak_android.py
+cb4d51de77abd5472f8663344af21a3a1b20c1ae80f8676d686cc7f9bb2ba456  tools/mobile/soak_telemetry.py
+b661ab271b8760843348419012e0e18f8c546734583d782ae28425fc1cd54ac4  tools/mobile/test_soak_telemetry.py

@@ -6,6 +6,7 @@ or device errors. It restarts only PainterEngine at the beginning and background
 import argparse, hashlib, io, json, re, subprocess, time
 from pathlib import Path
 from PIL import Image
+from soak_telemetry import ConfigurationTracker, collect_windows
 
 p=argparse.ArgumentParser()
 p.add_argument('--adb',default='adb');p.add_argument('--output',required=True,type=Path)
@@ -43,14 +44,6 @@ def screenshot(name):
 def loglines():return adb('logcat','-d','-v','epoch','-s','PainterEngine:I','*:S').splitlines()
 samples=[]; windows=[]; seen=set()
 result={'requested_seconds':a.seconds,'samples':samples,'windows':windows,'completed':False,'requested_config':{'scene':a.scene,'style':a.style,'effects':a.effects,'explore':a.explore,'quality':a.quality,'render_scale':a.render_scale,'fps_cap':a.fps_cap}};start=None
-def collect_windows(lines,elapsed):
-    for line in lines:
-        if 'PAINTER_SUMMARY ' not in line or line in seen:continue
-        if float(line.split()[0])<boot_epoch:continue
-        f=dict(x.split('=',1) for x in line.split('PAINTER_SUMMARY ',1)[1].split() if '=' in x)
-        if f.get('kind') in ('wall','gpu','gpu_shadow','gpu_scene','gpu_composite','display','cpu_update','cpu_fence','cpu_acquire','cpu_record','cpu_submit','cpu_present'):
-            windows.append({'elapsed_s':round(elapsed,2),'kind':f['kind'],'n':int(f['n']),**{k:float(f[k]) for k in ('median','p95','p99','max','miss','mean')}})
-            seen.add(line)
 try:
     if not a.apk.is_file():raise RuntimeError('Local APK not found')
     local_hash=hashlib.sha256(a.apk.read_bytes()).hexdigest()
@@ -85,10 +78,10 @@ try:
     result['effect_config']=effectlines[-1].split('PAINTER_EFFECTS ',1)[1]
     qualities=[line.split('PAINTER_QUALITY ',1)[1] for line in lines[boots[-1]:] if 'PAINTER_QUALITY ' in line]
     scales=[line.split('PAINTER_SCALE ',1)[1] for line in lines[boots[-1]:] if 'PAINTER_SCALE requested=' in line]
+    quality=dict(x.split('=',1) for x in qualities[-1].split() if '=' in x) if qualities else {}
+    scale=dict(x.split('=',1) for x in scales[-1].split() if '=' in x) if scales else {}
     if a.quality or a.render_scale or a.fps_cap:
         if not qualities or not scales:raise RuntimeError('Missing applied quality/scale telemetry')
-        quality=dict(x.split('=',1) for x in qualities[-1].split() if '=' in x)
-        scale=dict(x.split('=',1) for x in scales[-1].split() if '=' in x)
         expected_scale=a.render_scale or {'low':65,'medium':80,'high':100,'ultra':100}.get(a.quality,100)
         expected_cap=a.fps_cap or (30 if a.quality else 0)
         if (a.quality and quality.get('tier')!=a.quality) or int(quality['fps_cap'])!=expected_cap or int(scale['effective'])!=expected_scale:raise RuntimeError('Applied quality settings mismatch')
@@ -97,6 +90,9 @@ try:
     existing=lines[boots[-1]:]
     seen.update(x for x in existing if 'PAINTER_SUMMARY ' in x)
     boot=lines[boots[-1]]; boot_epoch=float(boot.split()[0]); result['boot_epoch']=boot_epoch
+    tracker=ConfigurationTracker(boot_epoch,quality,scale)
+    tracker.seen.update(x for x in existing if 'PAINTER_QUALITY ' in x or 'PAINTER_SCALE requested=' in x)
+    result['configuration_changes']=tracker.events
     app_pid=adb('shell','pidof','org.painterengine.mobile').strip()
     if not app_pid:raise RuntimeError('Missing initial app process')
     start=time.monotonic(); next_sample=0; next_swipe=0; swipe_index=0; first=False
@@ -113,7 +109,7 @@ try:
             latest=loglines()
             if any('PAINTER_BOOT ' in line and line!=boot and float(line.split()[0])>boot_epoch for line in latest):raise RuntimeError('App restarted during sustained test')
             if adb('shell','pidof','org.painterengine.mobile').strip()!=app_pid:raise RuntimeError('App process changed during sustained test')
-            collect_windows(latest, elapsed)
+            collect_windows(latest, elapsed, boot_epoch, tracker, windows, seen)
             samples.append(sample)
             (a.output/'soak.json').write_text(json.dumps(result,indent=2)+'\n')
             print('soak',round(elapsed),'seconds; battery',sample['battery_c'],'C; thermal',sample['thermal_status'],flush=True)
@@ -134,8 +130,9 @@ try:
     if not m:raise RuntimeError('Missing final process memory telemetry')
     last['pss_kib']=int(m.group(1).replace(',','')); samples.append(last)
     if adb('shell','pidof','org.painterengine.mobile').strip()!=app_pid:raise RuntimeError('App process changed before completion')
-    collect_windows(loglines(),elapsed)
+    collect_windows(loglines(),elapsed,boot_epoch,tracker,windows,seen)
     screenshot('last.png'); result['completed']=True;result['elapsed_s']=elapsed
+    result['requested_settings_sustained']=bool(quality and scale and not tracker.events)
 except Exception as error:
     result['failure']=str(error); print('SOAK STOPPED:',error,flush=True)
 finally:
