@@ -18,6 +18,7 @@ public:
     void initialize(const MeshRegistry& registry, const Materials& materials, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, bool benchmark = false, bool painterly = false, bool hybrid = false, bool coverageMips = false, m8a::Config environment = {}, std::span<const DrawItem> shadowFitItems = {}, bool hud = false);
     bool draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items, std::span<const painter::explore::HudVertex> hud = {});
     int surfaceRotation() const { if (!swapchain_) return 0; auto t=swapchain_->transform(); return t==VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ? 90 : t==VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR ? 180 : t==VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR ? 270 : 0; }
+    void setEffects(m8b::Effects e) { effects_=m8b::validated(e); }
     void waitIdle();
     void reportTimings();
 
@@ -50,6 +51,7 @@ private:
     bool hud_{};
     LightConfig light_{};
     m8a::Config environment_{};
+    m8b::Effects effects_{};
     std::vector<DrawItem> shadowFitItems_;
     VkQueryPool queryPool_{};
     uint32_t timestampBits_{};

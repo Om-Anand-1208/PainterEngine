@@ -1,0 +1,29 @@
+PAINTER_SESSION generation=1 initialized
+PAINTER_SESSION generation=1 first_frame
+PAINTER_POSE event=first_frame view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_POSE event=reset view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000
+PAINTER_RECOVERY generation=1 result=-1000000000 stage=acquire swapchain image returned VkResult -1000000000
+PAINTER_POSE event=surface_loss view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_SESSION generation=2 initialized
+PAINTER_SESSION generation=2 first_frame
+PAINTER_POSE event=first_frame view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_RECOVERY generation=2 result=-1000000000 stage=acquire swapchain image returned VkResult -1000000000
+PAINTER_POSE event=surface_loss view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_SESSION generation=3 initialized
+PAINTER_SESSION generation=3 first_frame
+PAINTER_POSE event=first_frame view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_RECOVERY generation=3 result=-1000000000 stage=acquire swapchain image returned VkResult -1000000000
+PAINTER_POSE event=surface_loss view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_SESSION generation=4 initialized
+PAINTER_SESSION generation=4 first_frame
+PAINTER_POSE event=first_frame view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_RECOVERY generation=4 result=-1000000000 stage=acquire swapchain image returned VkResult -1000000000
+PAINTER_POSE event=surface_loss view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_SESSION generation=5 initialized
+PAINTER_SESSION generation=5 first_frame
+PAINTER_POSE event=first_frame view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_RECOVERY generation=5 result=-1000000000 stage=acquire swapchain image returned VkResult -1000000000
+PAINTER_POSE event=surface_loss view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000
+PAINTER_SESSION generation=6 initialized
+PAINTER_SESSION generation=6 first_frame
+PAINTER_POSE event=first_frame view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=1.00000 fov=52.00000

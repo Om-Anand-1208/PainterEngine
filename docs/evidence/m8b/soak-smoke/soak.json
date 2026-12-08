@@ -1,0 +1,77 @@
+{
+  "requested_seconds": 10,
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "battery_c": 27.0,
+      "thermal_status": 0,
+      "pss_kib": 105950
+    },
+    {
+      "elapsed_s": 10.17,
+      "battery_c": 27.0,
+      "thermal_status": 0,
+      "pss_kib": 105337
+    }
+  ],
+  "windows": [
+    {
+      "elapsed_s": 10.17,
+      "kind": "wall",
+      "n": 300,
+      "median": 16.6542,
+      "p95": 17.4367,
+      "p99": 18.5637,
+      "max": 19.3448,
+      "miss": 0.0,
+      "mean": 16.6534
+    },
+    {
+      "elapsed_s": 10.17,
+      "kind": "gpu",
+      "n": 300,
+      "median": 14.9794,
+      "p95": 15.2285,
+      "p99": 15.4372,
+      "max": 16.6729,
+      "miss": 0.0,
+      "mean": 14.8472
+    },
+    {
+      "elapsed_s": 10.17,
+      "kind": "wall",
+      "n": 300,
+      "median": 16.6672,
+      "p95": 17.4052,
+      "p99": 18.5003,
+      "max": 20.2831,
+      "miss": 0.0,
+      "mean": 16.6447
+    },
+    {
+      "elapsed_s": 10.17,
+      "kind": "gpu",
+      "n": 300,
+      "median": 14.8909,
+      "p95": 15.1082,
+      "p99": 15.4928,
+      "max": 15.8963,
+      "miss": 0.0,
+      "mean": 14.7788
+    }
+  ],
+  "completed": true,
+  "requested_config": {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "all",
+    "explore": "on"
+  },
+  "apk_sha256": "72177ebbe57b8e01ab7ef77606c2ea3cf3e11afb24ca78b7bce4ed8e6878fde1",
+  "installed_apk_sha256": "72177ebbe57b8e01ab7ef77606c2ea3cf3e11afb24ca78b7bce4ed8e6878fde1",
+  "version_name": "0.1-experimental",
+  "boot_config": "scene=pool lighting=shadow art=standard atmosphere=daylight shadow=512 run=interactive explore=on",
+  "effect_config": "mode=all style=anime phase=animated",
+  "boot_epoch": 1796702437.491,
+  "elapsed_s": 10.17
+}

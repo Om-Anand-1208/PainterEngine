@@ -1,12 +1,12 @@
 #include "platform/Window.hpp"
 #include "scene/Glb.hpp"
+#include "scene/WaterValidation.hpp"
 #include "render/Renderer.hpp"
 #ifdef __ANDROID__
 #include "platform/mobile/vulkan_capabilities.hpp"
 #include "platform/mobile/android_log.hpp"
 #include "platform/mobile/recovery.hpp"
 #include "platform/mobile/walk_ground.hpp"
-#include "platform/mobile/player_asset.hpp"
 #endif
 #include <SDL3/SDL_main.h>
 #include <glm/gtc/matrix_transform.hpp>
@@ -16,6 +16,9 @@
 #include <charconv>
 #include <iostream>
 #include <limits>
+#include <optional>
+#include <cstdlib>
+#include <cerrno>
 #include <string_view>
 #ifdef __ANDROID__
 #include <cerrno>
@@ -29,7 +32,6 @@ struct Options {
     std::filesystem::path asset;
 #ifdef __ANDROID__
     std::filesystem::path shaderDir;
-    std::filesystem::path mannequin;
     bool explore{};
 #endif
     bool lighting{};
@@ -50,6 +52,8 @@ struct Options {
     m8a::Config environment{};
     bool fogSpecified{};
     bool localShadowFit{};
+    bool animeDaylight{},clouds{},water{};
+    std::optional<float> fixedPhase;
 };
 
 Options parse(int argc, char** argv) {
@@ -57,7 +61,7 @@ Options parse(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         std::string_view flag(argv[i]);
 #ifdef __ANDROID__
-        if (flag == "--explore" && i + 1 < argc) { options.explore=true; options.mannequin=argv[++i]; continue; }
+        if (flag == "--explore") { options.explore=true; continue; }
         if (flag == "--shader-dir" && i + 1 < argc) {
             options.shaderDir = argv[++i];
             if (options.shaderDir.empty()) throw std::runtime_error("Empty shader directory");
@@ -70,6 +74,17 @@ Options parse(int argc, char** argv) {
             else if (value == "full") options.localShadowFit = false;
             else throw std::runtime_error("Shadow fit must be full or local");
             continue;
+        }
+        if (flag == "--daylight-style" && i + 1 < argc) {
+            std::string_view v(argv[++i]); if(v!="classic" && v!="anime") throw std::runtime_error("Invalid daylight style"); options.animeDaylight=v=="anime";continue;
+        }
+        if ((flag == "--clouds" || flag == "--water") && i + 1 < argc) {
+            std::string_view v(argv[++i]);if(v!="on"&&v!="off")throw std::runtime_error("Expected on or off");
+            (flag=="--clouds"?options.clouds:options.water)=v=="on";continue;
+        }
+        if (flag == "--effect-phase" && i+1<argc) {
+            char* end=nullptr;errno=0;const char* begin=argv[++i];float phase=std::strtof(begin,&end);
+            if(errno||end==begin||*end||!std::isfinite(phase)||phase<0||phase>m8b::tau)throw std::runtime_error("Invalid effect phase");options.fixedPhase=phase;continue;
         }
         if (flag == "--environment" && i + 1 < argc) {
             std::string_view value(argv[++i]);
@@ -165,7 +180,7 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--daylight-style classic|anime] [--clouds on|off] [--water on|off] [--effect-phase 0..2pi] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -173,7 +188,7 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--daylight-style classic|anime] [--clouds on|off] [--water on|off] [--effect-phase 0..2pi] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
     if (!options.foliageView.empty() && (options.asset.empty() || !options.courtyardView.empty())) throw std::runtime_error("Foliage view requires --asset and no courtyard view");
     if (!options.courtyardView.empty() && options.asset.empty()) throw std::runtime_error("Courtyard view requires --asset");
@@ -182,6 +197,9 @@ Options parse(int argc, char** argv) {
     if (options.artOverride>=0 && (!options.painterly || options.asset.empty())) throw std::runtime_error("--art-profile requires --art painterly and --asset");
     if (options.painterly && !options.lighting) throw std::runtime_error("Painterly art requires lit or shadow lighting");
     if (options.lightingScene && !options.asset.empty()) throw std::runtime_error("--scene conflicts with --asset");
+    if ((options.animeDaylight||options.clouds||options.water)&&!options.environment.enabled) throw std::runtime_error("M8B requires daylight environment");
+    if (options.water&&(options.painterly||options.hybrid||options.asset.empty())) throw std::runtime_error("M8B water requires standard lit/shadow and an asset");
+    if(options.animeDaylight){options.environment.horizon=m8b::horizon;options.environment.zenith=m8b::zenith;if(!options.fogSpecified)options.environment.density=.012f;}
     m8a::validated(options.environment);
     if (options.environment.enabled && !options.lighting) throw std::runtime_error("Environment requires lit or shadow lighting");
     if (options.fogSpecified && !options.environment.enabled) throw std::runtime_error("Fog density requires daylight environment");
@@ -232,6 +250,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             }
         }
         camera.fit(minimum, maximum);
+        if(options.asset.filename()=="pool-courtyard.glb") camera.setView({.2f,2.7f,7.9f},{0.f,.85f,-3.2f});
         if(options.foliageView=="close") camera.setView({3.2f,3.5f,5.f},{0.f,3.2f,0.f});
         else if(options.foliageView=="mid") camera.setView({6.f,5.f,9.f},{0.f,3.f,0.f});
         else if(options.foliageView=="far") camera.setView({13.f,7.f,20.f},{0.f,3.f,0.f});
@@ -259,6 +278,18 @@ void run(Options options, std::atomic_uint& validationErrors) {
         scene[i].art=makeArtPreset(preset,uint32_t((i*73u)&65535u));
     }
     std::cout << "Scene: " << scene.size() << " instances\n";
+    LightConfig sceneLight{};
+    if(options.animeDaylight){sceneLight.ambient={m8b::ambient[0],m8b::ambient[1],m8b::ambient[2]};sceneLight.direct={m8b::direct[0],m8b::direct[1],m8b::direct[2]};}
+    m8b::Effects effects{options.fixedPhase.value_or(0.f),options.clouds?1.f:0.f,options.water?1.f:0.f,0.f};
+    if(options.water){
+        unsigned count=0;
+        for(auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface"){
+            const auto& mat=materials.material(item.material);
+            validateWaterSurface(registry.at(item.mesh),item,mat);
+            item.water=true;++count;
+        }
+        if(count!=1)throw std::runtime_error("Expected exactly one authored water surface");
+    }
     std::vector<DrawItem> shadowFitItems;
     if (options.localShadowFit) {
         size_t terrainCount=0;
@@ -273,11 +304,11 @@ void run(Options options, std::atomic_uint& validationErrors) {
     using namespace painter::explore;
     std::vector<Triangle> walkable;
     std::vector<Box> obstacles;
-    std::optional<DrawItem> mannequin;
     Player player({0,0,4.5f});
     Hud hud(2.222222f);
     if (options.explore) {
-        if (options.asset.filename() != "valley-courtyard.glb") throw std::runtime_error("Exploration currently requires the valley courtyard");
+        const bool poolScene=options.asset.filename()=="pool-courtyard.glb";
+        if (!poolScene && options.asset.filename() != "valley-courtyard.glb") throw std::runtime_error("Exploration requires valley or pool courtyard");
         for (const auto& item : scene) {
             const auto& mesh=registry.at(item.mesh);
             if (mesh.name != "terrain" && mesh.name != "path" && mesh.name.rfind("floor",0)!=0) continue;
@@ -292,8 +323,10 @@ void run(Options options, std::atomic_uint& validationErrors) {
         obstacles={{{-5.83f,0,-4.75f},{-1.87f,2.3f,-4.15f}},{{1.87f,0,-4.75f},{5.83f,2.3f,-4.15f}},
                    {{-3.13f,0,-2.28f},{-2.37f,2.8f,-1.52f}},{{2.37f,0,-2.28f},{3.13f,2.8f,-1.52f}},
                    {{-2.9f,0,-.85f},{-2.2f,2.f,-.15f}},{{2.7f,0,-2.6f},{3.3f,2.f,-2.f}}};
-        mannequin=registerMannequin(options.mannequin,registry,materials);
-        scene.reserve(scene.size()+1);
+        if(poolScene) obstacles={{{-6,0,-6},{6,.38f,-5.7f}},{{-6,0,-5.7f},{-5.7f,.38f,6}},{{5.7f,0,-5.7f},{6,.38f,6}},
+            {{-5.36f,0,-5.16f},{-4.64f,2.8f,-4.44f}},{{-2.86f,0,-5.16f},{-2.14f,2.8f,-4.44f}},{{2.14f,0,-5.16f},{2.86f,2.8f,-4.44f}},{{4.64f,0,-5.16f},{5.36f,2.8f,-4.44f}},{{-1.73f,0,-5.12f},{-1.27f,2,-4.48f}},{{1.27f,0,-5.12f},{1.73f,2,-4.48f}},
+            {{-3.3f,-1,-2.3f},{3.3f,3,2.3f}}}; // no swimming in M8B; conservatively block basin
+
     }
 #endif
     Window window(!limit);
@@ -320,7 +353,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             return device;
         }, [&](Device& device) {
             auto renderer = std::make_unique<Renderer>(device, options.shaderDir);
-            renderer->initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, options.explore);
+            renderer->initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, options.explore);
             return renderer;
         });
         ++generation;
@@ -334,7 +367,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
     const auto initializationStart=std::chrono::steady_clock::now();
-    renderer.initialize(registry, materials, options.lighting, {}, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems);
+    renderer.initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems);
     if(options.benchmark) std::cout << "Renderer initialization CPU ms " << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-initializationStart).count() << "\n";
 #endif
     std::vector<double> cpuFrames;
@@ -400,13 +433,14 @@ void run(Options options, std::atomic_uint& validationErrors) {
                 __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=land feet_y=%.4f",player.feet().y);
             else if (previousVerticalVelocity>0 && player.verticalVelocity()<=0 && !player.grounded())
                 __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=apex height=%.4f feet_y=%.4f",player.jumpHeight(),player.feet().y);
-            auto pose=player.pose(obstacles);
-            if (controls.toggle || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=%s view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f", controls.reset ? "reset" : "toggle", player.view()==View::first ? "first" : "third",pose.feet.x,pose.feet.y,pose.feet.z,pose.eye.x,pose.eye.y,pose.eye.z,pose.yaw);
+            auto pose=player.pose();
+            if (controls.zoomLog != 0.f || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=%s view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f", controls.reset ? "reset" : "zoom", "first",pose.feet.x,pose.feet.y,pose.feet.z,pose.eye.x,pose.eye.y,pose.eye.z,pose.yaw);
             camera.setView({pose.eye.x,pose.eye.y,pose.eye.z},{pose.target.x,pose.target.y,pose.target.z});
-            if (pose.bodyVisible) scene.push_back(placeMannequin(*mannequin,pose));
+            camera.setVerticalFov(player.verticalFov());
+            if (controls.zoomLog != 0.f || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_ZOOM factor=%.5f fov=%.5f",player.zoom(),player.verticalFov());
             auto& touch=window.explorationTouch();
             hud.aspect=touch.layout().aspect; hud.rotation=session.renderer().surfaceRotation();
-            hud.build(touch,player.view()); hudVertices=hud.vertices;
+            hud.build(touch,player.zoom()); hudVertices=hud.vertices;
         } else
 #endif
         if (!limit) camera.update(input, seconds);
@@ -414,6 +448,12 @@ void run(Options options, std::atomic_uint& validationErrors) {
             const float t=std::min(float(presented)/float(std::max<uint64_t>(1,limit-1)),1.0f);
             camera.setView(glm::mix(glm::vec3(3.f,2.4f,5.3f),glm::vec3(10.4f,6.5f,18.f),t),{0,1,0});
         }
+        if(!options.fixedPhase && (options.clouds||options.water))effects.phase=m8b::advance(effects.phase,std::max(0.f,seconds));
+#ifdef __ANDROID__
+        session.renderer().setEffects(effects);
+#else
+        renderer.setEffects(effects);
+#endif
         const auto frameStart=std::chrono::steady_clock::now();
 #ifdef __ANDROID__
         bool drawn=false;
@@ -421,19 +461,17 @@ void run(Options options, std::atomic_uint& validationErrors) {
         catch (const VulkanError& e) {
             if (e.result != VK_ERROR_SURFACE_LOST_KHR) throw;
             __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY generation=%u result=%d stage=%s",generation,int(e.result),e.what());
-            if (options.explore) { auto p=player.pose(obstacles); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=surface_loss view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f",player.view()==View::first ? "first" : "third",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw); }
+            if (options.explore) { auto p=player.pose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=surface_loss view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
             window.cancelMobileInput(); mobileIntervals.resetClock(); mobileIntervals.clearSamples();
-            if (options.explore && !scene.empty() && scene.back().mesh == mannequin->mesh) scene.pop_back();
             session.reset(); stableFrames=0;
             retry.lost(std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count());
             if (retry.exhausted()) throw;
             previous=std::chrono::steady_clock::now();
             continue;
         }
-        if (options.explore && !scene.empty() && scene.back().mesh == mannequin->mesh) scene.pop_back();
         if (drawn && ++stableFrames == 1) {
             __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SESSION generation=%u first_frame",generation);
-            if (options.explore) { auto p=player.pose(obstacles); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=first_frame view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f",player.view()==View::first ? "first" : "third",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw); }
+            if (options.explore) { auto p=player.pose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=first_frame view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
         }
         if (stableFrames == 60) retry.stable();
         if (drawn) {

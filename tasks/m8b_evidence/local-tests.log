@@ -1,0 +1,5 @@
+PASS pinch, continuous optical FOV, multitouch, jump, HUD, collision and recovery
+PASS std140 effects, bounded phase, periodic ripples, Fresnel, palette and validation
+PASS pinch, continuous optical FOV, multitouch, jump, HUD, collision and recovery
+PASS std140 effects, bounded phase, periodic ripples, Fresnel, palette and validation
+PASS shader anchor transformation, fail-closed behavior, timing parser

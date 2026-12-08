@@ -1,0 +1,194 @@
+[
+  {
+    "repeat": 1,
+    "zoom": 1,
+    "start_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "end_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "windows": [
+      {
+        "kind": "gpu",
+        "median": 14.9822,
+        "p95": 15.2701,
+        "p99": 15.4935,
+        "max": 16.0388,
+        "miss": 0.0,
+        "mean": 14.9107
+      },
+      {
+        "kind": "wall",
+        "median": 16.6448,
+        "p95": 17.5693,
+        "p99": 18.2394,
+        "max": 19.1216,
+        "miss": 0.0,
+        "mean": 16.6507
+      }
+    ]
+  },
+  {
+    "repeat": 1,
+    "zoom": 3,
+    "start_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "end_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "windows": [
+      {
+        "kind": "gpu",
+        "median": 14.794,
+        "p95": 15.0639,
+        "p99": 15.3698,
+        "max": 16.4914,
+        "miss": 0.0,
+        "mean": 14.7867
+      },
+      {
+        "kind": "wall",
+        "median": 16.6558,
+        "p95": 17.2892,
+        "p99": 18.6927,
+        "max": 19.1218,
+        "miss": 0.0,
+        "mean": 16.6421
+      }
+    ]
+  },
+  {
+    "repeat": 2,
+    "zoom": 1,
+    "start_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "end_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "windows": [
+      {
+        "kind": "gpu",
+        "median": 15.0559,
+        "p95": 15.3908,
+        "p99": 15.6052,
+        "max": 18.0815,
+        "miss": 0.0,
+        "mean": 15.0025
+      },
+      {
+        "kind": "wall",
+        "median": 16.65,
+        "p95": 17.2052,
+        "p99": 18.5969,
+        "max": 20.8526,
+        "miss": 0.0,
+        "mean": 16.6489
+      }
+    ]
+  },
+  {
+    "repeat": 2,
+    "zoom": 3,
+    "start_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "end_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "windows": [
+      {
+        "kind": "gpu",
+        "median": 14.8495,
+        "p95": 15.1353,
+        "p99": 15.4581,
+        "max": 15.8456,
+        "miss": 0.0,
+        "mean": 14.7735
+      },
+      {
+        "kind": "wall",
+        "median": 16.6857,
+        "p95": 17.5031,
+        "p99": 18.0967,
+        "max": 18.239,
+        "miss": 0.0,
+        "mean": 16.6457
+      }
+    ]
+  },
+  {
+    "repeat": 3,
+    "zoom": 1,
+    "start_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "end_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "windows": [
+      {
+        "kind": "gpu",
+        "median": 15.0538,
+        "p95": 15.3098,
+        "p99": 15.5074,
+        "max": 16.76,
+        "miss": 0.0,
+        "mean": 14.9392
+      },
+      {
+        "kind": "wall",
+        "median": 16.6666,
+        "p95": 17.7366,
+        "p99": 18.8987,
+        "max": 19.2914,
+        "miss": 0.0,
+        "mean": 16.6492
+      }
+    ]
+  },
+  {
+    "repeat": 3,
+    "zoom": 3,
+    "start_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "end_thermal": {
+      "battery_c": 28.0,
+      "thermal_status": 0
+    },
+    "windows": [
+      {
+        "kind": "gpu",
+        "median": 14.9055,
+        "p95": 15.1172,
+        "p99": 15.5262,
+        "max": 16.1612,
+        "miss": 0.0,
+        "mean": 14.8145
+      },
+      {
+        "kind": "wall",
+        "median": 16.6878,
+        "p95": 17.6806,
+        "p99": 18.461,
+        "max": 19.2295,
+        "miss": 0.0,
+        "mean": 16.6463
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "factor": 2.0,
+  "roi_pixels": 183000,
+  "mean_absolute_channel_error": 6.527229508196721,
+  "median_absolute_channel_error": 1.0,
+  "pixel_fraction_all_channels_within_8": 0.8211530054644809,
+  "limitations": "Image resampling and the fixed-size HUD contribute to error; this is a screenshot consistency check, not exact GPU identity."
+}

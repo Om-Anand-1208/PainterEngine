@@ -1,0 +1,30 @@
+{
+  "captured": [
+    {
+      "mode": "off",
+      "phase": "0",
+      "image": "off"
+    },
+    {
+      "mode": "clouds",
+      "phase": "0",
+      "image": "clouds"
+    },
+    {
+      "mode": "water",
+      "phase": "0",
+      "image": "water"
+    },
+    {
+      "mode": "all",
+      "phase": "0",
+      "image": "all"
+    },
+    {
+      "mode": "all",
+      "phase": "0.2",
+      "image": "all-phase-02"
+    }
+  ],
+  "style": "anime"
+}

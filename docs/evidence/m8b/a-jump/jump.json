@@ -1,0 +1,16 @@
+{
+  "first_observed": [
+    "event=takeoff feet_y=0.0826",
+    "event=apex height=0.9600 feet_y=0.9600",
+    "event=land feet_y=0.0000"
+  ],
+  "first": {
+    "events": [
+      "event=takeoff feet_y=0.0826",
+      "event=apex height=0.9600 feet_y=0.9600",
+      "event=land feet_y=0.0000"
+    ],
+    "apex_height_m": 0.96
+  },
+  "passed": true
+}

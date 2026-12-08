@@ -1,3 +1,7 @@
+# Current checkpoint: M8B first-person and environment (experimental)
+
+First-person pinch, the pool courtyard and opt-in daylight, water and clouds run on the Galaxy M05. Automated gesture, GPU and regression results are in [M8B_REPORT.md](M8B_REPORT.md). Physical pinch review, both landscape orientations, final-build sustained testing and human artistic approval remain open. No M8C work has begun. Earlier checkpoints follow.
+
 # Current checkpoint: mobile jump control (experimental)
 
 A JUMP button and grounded jump/landing are available in the Android exploration build. The Galaxy M05 passed automated third- and first-person jump checks; see [MOBILE_JUMP_REPORT.md](MOBILE_JUMP_REPORT.md). No M8B work has begun. Earlier checkpoints follow.

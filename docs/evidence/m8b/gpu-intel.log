@@ -1,0 +1,46 @@
+UpdateCTestConfiguration  from :$PROJECT/build/debug/DartConfiguration.tcl
+Parse Config file:$PROJECT/build/debug/DartConfiguration.tcl
+Test project $PROJECT/build/debug
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 10
+    Start 10: m8b_gpu
+
+10: Test command: $USER_HOME/Projects/Game\ Project/PainterEngine-Starter/engine-starter/build/debug/m8b_gpu
+10: Working Directory: $PROJECT/build/debug
+10: Test timeout computed to be: 30
+10: Khronos validation enabled
+10: Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+10: Texture image allocation bytes: 65792
+10: Materials: 23
+10: Textures: 9 images, 23 texture combinations, 16 samplers
+10: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+10: Texture image allocation bytes: 65792
+10: Materials: 23
+10: Textures: 9 images, 23 texture combinations, 16 samplers
+10: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+10: Shadow maps: 512x512, format 126, allocation bytes 2367488
+10: Texture image allocation bytes: 65792
+10: Materials: 23
+10: Textures: 9 images, 23 texture combinations, 16 samplers
+10: Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+10: PASS clouds sky pixels=54, water fixed/animated/phase-wrap max=0, depth and shadow water RGB sums 564 -> 502
+10: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+10: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+10: Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+1/1 Test #10: m8b_gpu ..........................   Passed    0.20 sec
+
+The following tests passed:
+	m8b_gpu
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+display    =   0.20 sec*proc (1 test)
+vulkan     =   0.20 sec*proc (1 test)
+
+Total Test time (real) =   0.21 sec

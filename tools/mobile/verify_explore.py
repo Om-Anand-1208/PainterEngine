@@ -31,13 +31,12 @@ try:
  adb('shell','am','force-stop','org.painterengine.mobile')
  mark=time.time();adb('shell','am','start','-n','org.painterengine.mobile/.PainterActivity','--es','painter_scene','valley','--es','painter_run','interactive','--es','painter_explore','on')
  wait_for(lambda: foreground() and any('PAINTER_POSE event=first_frame' in x and float(x.split()[0])>=mark for x in current()))
- initial=[x for x in current() if 'PAINTER_POSE event=first_frame' in x and float(x.split()[0])>=mark][-1];result['initial_pose']=pose(initial);shot('third-person.png')
- tap(1424,166);shot('first-person.png'); toggle=[x for x in current() if 'PAINTER_POSE event=toggle' in x and float(x.split()[0])>=mark];result['first_view']=pose(toggle[-1]);
- if result['first_view']['view']!='first' or result['initial_pose']['feet']!=result['first_view']['feet']:raise RuntimeError('view switch did not preserve feet')
- tap(1424,166);adb('shell','input','swipe','208','547','208','460','900');tap(1424,166)
- toggle=[x for x in current() if 'PAINTER_POSE event=toggle' in x and float(x.split()[0])>=mark];result['after_move']=pose(toggle[-1]);shot('after-move.png')
- result['movement_changed_feet']=result['after_move']['feet']!=result['initial_pose']['feet']
- if not result['movement_changed_feet']:raise RuntimeError('injected joystick did not move')
+ initial=[x for x in current() if 'PAINTER_POSE event=first_frame' in x and float(x.split()[0])>=mark][-1];result['initial_pose']=pose(initial);shot('first-person.png')
+ adb('shell','input','swipe','208','547','208','460','900');shot('after-move.png')
+ tap(1152,166)
+ result['reset_pose']=pose([x for x in current() if 'PAINTER_POSE event=reset' in x and float(x.split()[0])>=mark][-1])
+ result['reset_restored_spawn']=result['reset_pose']['feet']==result['initial_pose']['feet']
+ if not result['reset_restored_spawn']:raise RuntimeError('RESET did not restore spawn')
  for i in range(5):
   pid=adb('shell','pidof','org.painterengine.mobile').strip(); t=time.time()
   adb('shell','input','keyevent','KEYCODE_HOME'); time.sleep(1.2)
@@ -48,7 +47,7 @@ try:
   before=[pose(x) for x in lines if 'PAINTER_POSE event=surface_loss' in x];after=[pose(x) for x in lines if 'PAINTER_POSE event=first_frame' in x]
   cycle={'same_process':bool(pid and pid==newpid),'no_background_summary':c1==c2,'surface_loss_reported':bool(before),'pose_preserved':bool(before and after and before[-1]==after[-1]),'resume_s':round(time.time()-t,2)}
   result['home_cycles'].append(cycle);print('cycle',i+1,cycle,flush=True)
- tap(1152,166);result['reset_pose']=pose([x for x in current() if 'PAINTER_POSE event=reset' in x and float(x.split()[0])>=mark][-1]);result['reset_restored_spawn']=result['reset_pose']['feet']==result['initial_pose']['feet'];shot('reset.png')
+ shot('after-recovery.png')
  (a.output/'recovery-events.log').write_text('\n'.join(re.sub(r'^.*?(PAINTER_(?:RECOVERY|SESSION|POSE))',r'\1',x) for x in current() if float(x.split()[0])>=mark and any(v in x for v in ('PAINTER_RECOVERY','PAINTER_SESSION','PAINTER_POSE')))+'\n')
 except Exception as e:result['failure']=str(e);print('FAILED',e,flush=True)
 finally:

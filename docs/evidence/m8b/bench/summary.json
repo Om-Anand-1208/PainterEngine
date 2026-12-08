@@ -1,0 +1,128 @@
+[
+  {
+    "scene": "pool",
+    "style": "classic",
+    "effects": "off",
+    "kind": "gpu",
+    "median_of_medians": 14.8601,
+    "p95_min": 15.1336,
+    "p95_max": 15.1849
+  },
+  {
+    "scene": "pool",
+    "style": "classic",
+    "effects": "off",
+    "kind": "wall",
+    "median_of_medians": 16.6703,
+    "p95_min": 17.611,
+    "p95_max": 17.7545
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "off",
+    "kind": "gpu",
+    "median_of_medians": 14.8772,
+    "p95_min": 15.1055,
+    "p95_max": 15.1556
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "off",
+    "kind": "wall",
+    "median_of_medians": 16.6597,
+    "p95_min": 17.5807,
+    "p95_max": 17.6359
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "clouds",
+    "kind": "gpu",
+    "median_of_medians": 14.5947,
+    "p95_min": 15.2422,
+    "p95_max": 15.279
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "clouds",
+    "kind": "wall",
+    "median_of_medians": 16.6775,
+    "p95_min": 17.5446,
+    "p95_max": 17.813
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "water",
+    "kind": "gpu",
+    "median_of_medians": 14.8234,
+    "p95_min": 15.0228,
+    "p95_max": 15.0997
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "water",
+    "kind": "wall",
+    "median_of_medians": 16.652,
+    "p95_min": 17.5413,
+    "p95_max": 17.6922
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "all",
+    "kind": "gpu",
+    "median_of_medians": 15.0048,
+    "p95_min": 15.2268,
+    "p95_max": 15.2492
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "all",
+    "kind": "wall",
+    "median_of_medians": 16.6763,
+    "p95_min": 17.5687,
+    "p95_max": 17.5908
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "off",
+    "kind": "gpu",
+    "median_of_medians": 14.8956,
+    "p95_min": 15.317,
+    "p95_max": 15.3782
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "off",
+    "kind": "wall",
+    "median_of_medians": 16.6958,
+    "p95_min": 17.5158,
+    "p95_max": 17.7735
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "clouds",
+    "kind": "gpu",
+    "median_of_medians": 15.0889,
+    "p95_min": 15.5972,
+    "p95_max": 15.8486
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "clouds",
+    "kind": "wall",
+    "median_of_medians": 16.6582,
+    "p95_min": 17.5655,
+    "p95_max": 17.6554
+  }
+]

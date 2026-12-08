@@ -123,11 +123,12 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     auto transform=swapchain_->transform();
     float angle=transform==VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ? 90.f : transform==VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR ? 180.f : transform==VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR ? 270.f : 0.f;
     auto preRotation=glm::rotate(glm::mat4(1),glm::radians(angle),glm::vec3(0,0,1));
-    auto uniform = makeFrameUniform(preRotation * Camera::projection(aspect) * camera.view(), light_);
+    auto uniform = makeFrameUniform(preRotation * camera.projectionForView(aspect) * camera.view(), light_);
 #else
-    auto uniform = makeFrameUniform(Camera::projection(aspect) * camera.view(), light_);
+    auto uniform = makeFrameUniform(camera.projectionForView(aspect) * camera.view(), light_);
 #endif
     uniform.lightViewProjection = lightViewProjection;
+    uniform.effects = effects_;
     if (environment_.enabled) {
         const auto inverse = glm::inverse(uniform.viewProjection);
         std::array<float,16> matrix{};

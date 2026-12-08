@@ -1,0 +1,18 @@
+{
+  "frames": 5,
+  "interval_ms": [
+    1193,
+    1125,
+    1130,
+    1139
+  ],
+  "adjacent_changed_pixels": [
+    125408,
+    124778,
+    124742,
+    125234
+  ],
+  "scene": "pool",
+  "effects": "all",
+  "phase": "animated"
+}

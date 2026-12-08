@@ -44,8 +44,14 @@ glm::mat4 Camera::view() const {
     return glm::lookAtRH(position_, position_ + forward(), glm::vec3(0, 1, 0));
 }
 
-glm::mat4 Camera::projection(float aspect) {
-    glm::mat4 matrix = glm::perspectiveRH_ZO(glm::radians(52.0f), aspect, 0.25f, 120.0f);
+void Camera::setVerticalFov(float degrees) {
+    if (!std::isfinite(degrees) || degrees < 10.f || degrees > 100.f) throw std::invalid_argument("Invalid camera FOV");
+    verticalFov_ = degrees;
+}
+
+glm::mat4 Camera::projection(float aspect, float verticalFovDegrees) {
+    if (!std::isfinite(verticalFovDegrees) || verticalFovDegrees < 10.f || verticalFovDegrees > 100.f) throw std::invalid_argument("Invalid camera FOV");
+    glm::mat4 matrix = glm::perspectiveRH_ZO(glm::radians(verticalFovDegrees), aspect, 0.25f, 120.0f);
     matrix[1][1] *= -1.0f;
     return matrix;
 }

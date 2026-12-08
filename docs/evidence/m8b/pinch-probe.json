@@ -1,0 +1,9 @@
+{
+  "factor": 2.0,
+  "fov": 27.41001,
+  "same_process": true,
+  "lost": "view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=2.00000 fov=27.41001",
+  "resumed": "view=first feet=0.0000,0.0000,4.5000 eye=0.0000,1.6500,4.5000 yaw=0.0000 zoom=2.00000 fov=27.41001",
+  "state_preserved": true,
+  "passed": true
+}

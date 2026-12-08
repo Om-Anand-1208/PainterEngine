@@ -27,7 +27,7 @@ int main() {
     p.update(jump,.02f,p.groundHeight()); require(!p.grounded(),"jump after landing");
     Controls reset{};reset.reset=true;p.update(reset,.02f,p.groundHeight());
     require(p.grounded() && p.jumpHeight()==0 && p.verticalVelocity()==0 && p.feet().y==2,"reset cancels jump");
-    Hud hud(l.aspect); hud.build(touch,View::third);
+    Hud hud(l.aspect); hud.build(touch,1);
     require(hud.vertices.size()<=4096 && hud.vertices.size()%3==0,"HUD fits per-frame buffer");
     for (auto v:hud.vertices) require(std::isfinite(v.x) && std::abs(v.x)<=1 && std::abs(v.y)<=1,"HUD on screen");
     std::cout << "PASS jump input, apex, air retrigger, ground step, landing, reset and HUD\n";

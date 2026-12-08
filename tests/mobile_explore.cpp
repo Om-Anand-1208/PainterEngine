@@ -1,10 +1,29 @@
 #include "explore.hpp"
 #include "hud.hpp"
-#include "recovery.hpp"
 #include "walk_ground.hpp"
+#include "recovery.hpp"
 #include <iostream>
 #include <stdexcept>
 using namespace painter::explore;
-void req(bool c){if(!c)throw std::runtime_error("test failed");}
+void req(bool x,const char* m){if(!x)throw std::runtime_error(m);}
+bool near(float a,float b,float e=1e-4f){return std::abs(a-b)<e;}
 struct D{std::vector<int>& a;~D(){a.push_back(2);}};struct R{std::vector<int>& a;~R(){a.push_back(1);}};
-int main(){Touch t;t.resize(2.2222f);auto l=t.layout();t.down(1,l.stick);t.motion(1,{l.stick.x+.04f,l.stick.y-.1f});t.down(2,{.65f,.45f});t.motion(2,{.70f,.45f});t.down(3,l.view);t.down(4,l.run);auto c=t.consume();req(c.toggle&&c.run&&c.right>0&&c.forward>0&&c.yaw>0);req(!t.consume().toggle);t.up(3);t.up(4);req(!t.consume().run);Player p;auto initial=p.pose();req(initial.bodyVisible);p.update(c,.05f,0);auto a=p.pose();req(!a.bodyVisible&&p.view()==View::first&&length(a.feet)>0);Controls toggle{};toggle.toggle=true;auto feet=p.feet();p.update(toggle,0,0);req(length(p.feet()-feet)==0&&p.pose().bodyVisible);t.cancel();req(t.consume().right==0&&t.consume().yaw==0);Hud h(2.2222f);h.build(t,p.view());req(h.vertices.size()>300&&h.vertices.size()%3==0);for(auto v:h.vertices)req(std::isfinite(v.x)&&std::abs(v.x)<=1&&std::abs(v.y)<=1);Hud h90(2.2222f,90);h90.build(t,p.view());req(h90.vertices[0].x==-h.vertices[0].y&&h90.vertices[0].y==h.vertices[0].x);auto k=hit({0,0,0},{0,0,5},{{-1,-1,2},{1,1,3}},0);req(k&&std::abs(*k-.4f)<1e-5f);req(!hit({3,0,0},{3,0,5},{{-1,-1,2},{1,1,3}},0));Triangle ground{{-1,0,-1},{1,0,-1},{-1,0,1}};req(floorAt({-.5f,0,-.5f},std::span(&ground,1),0).value()==0);req(!floorAt({2,0,2},std::span(&ground,1),0));Box wall{{-.5f,0,1},{.5f,2,2}};req(walkBlocked({0,0,0},{0,0,3},std::span(&wall,1)));req(!walkBlocked({2,0,0},{2,0,3},std::span(&wall,1)));std::vector<int> order;{Session<D,R> s;s.rebuild([&]{return std::unique_ptr<D>(new D{order});},[&](D&){return std::unique_ptr<R>(new R{order});});req(bool(s));s.reset();req((order==std::vector<int>{1,2}));try{s.rebuild([&]{return std::unique_ptr<D>(new D{order});},[](D&)->std::unique_ptr<R>{throw std::runtime_error("injected");});}catch(const std::runtime_error&){}req(!s&&order.back()==2);}Retry retry;retry.lost(1);req(!retry.ready(1.1,true)&&retry.ready(1.3,true)&&!retry.ready(2,false));for(int i=0;i<4;++i)retry.lost(2);req(retry.exhausted());retry.stable();req(retry.ready(0,true));std::cout<<"PASS touch, view toggle, movement, HUD rotation, obstruction, recovery ownership and retry\n";}
+int main(){
+    Touch t;t.resize(1600.f/720);auto l=t.layout();Player p({0,0,4.5f});auto initial=p.pose();
+    t.down(11,{.60f,.45f});t.down(12,{.70f,.45f});req(t.pinching(),"pinch ownership");
+    t.motion(12,{.80f,.45f});auto c=t.consume();req(near(c.zoomLog,std::log(2.f))&&c.yaw==0&&c.pitch==0,"spread zoom not look");
+    p.update(c,0,0);req(near(p.zoom(),2)&&near(p.verticalFov(),27.405f,.02f),"2x optical FOV");req(length(p.feet()-initial.feet)==0&&length(p.pose().eye-initial.eye)==0,"fixed eye");
+    t.motion(12,{.75f,.45f});p.update(t.consume(),0,0);req(near(p.zoom(),1.5f),"continuous zoom out");
+    t.motion(11,{.5f,.45f});p.update(t.consume(),0,0);req(near(p.zoom(),2.5f),"other finger motion");
+    t.up(11);req(!t.pinching(),"lift one");req(t.consume().yaw==0,"no handoff jump");t.motion(12,{.76f,.45f});req(t.consume().yaw>0,"look resumes");
+    t.cancel();t.down(1,l.stick);t.motion(1,{l.stick.x,l.stick.y-.1f});t.down(2,l.run);t.down(3,l.jump);t.down(4,{.60f,.45f});t.down(5,{.70f,.45f});t.motion(5,{.80f,.45f});c=t.consume();req(c.run&&c.jump&&c.forward>0&&c.zoomLog>0,"independent controls and pinch");p.update(c,.02f,0);req(p.zoom()==3&&!p.grounded(),"clamp and jump");req(!t.consume().jump,"edge triggered");
+    t.cancel();req(t.consume().zoomLog==0&&!t.consume().run&&t.consume().forward==0,"cancel");float peak=p.jumpHeight();for(int i=0;i<100&&!p.grounded();++i){p.update({},.02f,0);peak=std::max(peak,p.jumpHeight());}req(near(peak,.96f,.015f)&&p.grounded(),"jump unchanged");
+    t.down(1,{.60f,.45f});t.down(2,{.60001f,.45f});t.motion(2,{.60f,.45f});req(t.consume().zoomLog==0,"zero span safe");t.resize(1.f);req(!t.pinching(),"resize cancels");
+    Controls reset{};reset.reset=true;p.update(reset,0,0);req(p.zoom()==1&&length(p.feet()-initial.feet)==0,"reset");
+    for(float aspect:{1.f,1.33333f,2.22222f,4.f}){t.resize(aspect);for(int rot:{0,90,180,270}){Hud h(aspect,rot);h.build(t,2.37f);req(h.vertices.size()>300&&h.vertices.size()<=4096&&h.vertices.size()%3==0,"HUD budget");for(auto v:h.vertices)req(std::isfinite(v.x)&&std::abs(v.x)<=1&&std::abs(v.y)<=1,"HUD bounds");}}
+    t.resize(1600.f/720);Hud normal(t.layout().aspect,0),rotated(t.layout().aspect,90);normal.build(t,1);rotated.build(t,1);
+    req(rotated.vertices[0].x==-normal.vertices[0].y && rotated.vertices[0].y==normal.vertices[0].x,"HUD rotation preserves geometry");
+    auto k=hit({0,0,0},{0,0,5},{{-1,-1,2},{1,1,3}},0);req(k&&near(*k,.4f),"obstruction");Triangle ground{{-1,0,-1},{1,0,-1},{-1,0,1}};req(floorAt({-.5f,0,-.5f},std::span(&ground,1),0).value()==0,"floor");req(!floorAt({2,0,2},std::span(&ground,1),0),"outside floor");req(!hit({3,0,0},{3,0,5},{{-1,-1,2},{1,1,3}},0),"ray misses box");Box wall{{-.5f,0,1},{.5f,2,2}};req(walkBlocked({0,0,0},{0,0,3},std::span(&wall,1)),"walk block");req(!walkBlocked({2,0,0},{2,0,3},std::span(&wall,1)),"walk clear");
+    std::vector<int> order;{Session<D,R> s;s.rebuild([&]{return std::unique_ptr<D>(new D{order});},[&](D&){return std::unique_ptr<R>(new R{order});});s.reset();req(order==std::vector<int>{1,2},"recovery order");try{s.rebuild([&]{return std::unique_ptr<D>(new D{order});},[](D&)->std::unique_ptr<R>{throw std::runtime_error("injected");});}catch(const std::runtime_error&){}req(!s&&order.back()==2,"failed rebuild cleanup");}Retry retry;retry.lost(1);req(!retry.ready(1.1,true)&&retry.ready(1.3,true)&&!retry.ready(2,false),"retry");for(int i=0;i<4;++i)retry.lost(2);req(retry.exhausted(),"bounded retry");retry.stable();req(retry.ready(0,true),"retry reset");
+    std::cout<<"PASS pinch, continuous optical FOV, multitouch, jump, HUD, collision and recovery\n";
+}

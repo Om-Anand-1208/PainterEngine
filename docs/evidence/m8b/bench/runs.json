@@ -1,0 +1,779 @@
+[
+  {
+    "scene": "pool",
+    "style": "classic",
+    "effects": "off",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 48825,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6749,
+        "p95": 17.7545,
+        "p99": 19.0455,
+        "max": 21.0428,
+        "miss": 0.0,
+        "mean": 16.66
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8724,
+        "p95": 15.1849,
+        "p99": 15.5461,
+        "max": 17.9876,
+        "miss": 0.0,
+        "mean": 14.6233
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "off",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 86824,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.683,
+        "p95": 17.5807,
+        "p99": 18.1919,
+        "max": 19.3353,
+        "miss": 0.0,
+        "mean": 16.6574
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8173,
+        "p95": 15.1556,
+        "p99": 15.2741,
+        "max": 15.3514,
+        "miss": 0.0,
+        "mean": 14.4709
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "clouds",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 85361,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6648,
+        "p95": 17.6723,
+        "p99": 19.0739,
+        "max": 20.2535,
+        "miss": 0.0,
+        "mean": 16.6526
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.6131,
+        "p95": 15.2596,
+        "p99": 15.5338,
+        "max": 16.219,
+        "miss": 0.0,
+        "mean": 14.655
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "water",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 88849,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6521,
+        "p95": 17.5413,
+        "p99": 18.7812,
+        "max": 19.7584,
+        "miss": 0.0,
+        "mean": 16.6544
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8345,
+        "p95": 15.0228,
+        "p99": 15.2855,
+        "max": 16.3315,
+        "miss": 0.0,
+        "mean": 14.605
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "all",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 86105,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6763,
+        "p95": 17.5908,
+        "p99": 18.3203,
+        "max": 19.324,
+        "miss": 0.0,
+        "mean": 16.6526
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.9937,
+        "p95": 15.2492,
+        "p99": 15.5955,
+        "max": 15.6991,
+        "miss": 0.0,
+        "mean": 14.815
+      }
+    ]
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "off",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 99634,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6909,
+        "p95": 17.6988,
+        "p99": 18.6606,
+        "max": 18.8425,
+        "miss": 0.0,
+        "mean": 16.6543
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8815,
+        "p95": 15.3763,
+        "p99": 15.6058,
+        "max": 16.2725,
+        "miss": 0.0,
+        "mean": 14.8679
+      }
+    ]
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "clouds",
+    "repeat": 1,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 100778,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6582,
+        "p95": 17.6554,
+        "p99": 18.7967,
+        "max": 19.9954,
+        "miss": 0.0,
+        "mean": 16.6431
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 15.0722,
+        "p95": 15.7167,
+        "p99": 16.2889,
+        "max": 18.3206,
+        "miss": 0.0,
+        "mean": 15.11
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "classic",
+    "effects": "off",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 86908,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6615,
+        "p95": 17.611,
+        "p99": 18.8634,
+        "max": 20.6538,
+        "miss": 0.0,
+        "mean": 16.6576
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8571,
+        "p95": 15.1336,
+        "p99": 15.4394,
+        "max": 15.86,
+        "miss": 0.0,
+        "mean": 14.4355
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "off",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 90588,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6109,
+        "p95": 17.6145,
+        "p99": 18.8738,
+        "max": 19.6879,
+        "miss": 0.0,
+        "mean": 16.6575
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8772,
+        "p95": 15.1055,
+        "p99": 15.3173,
+        "max": 15.4609,
+        "miss": 0.0,
+        "mean": 14.4807
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "clouds",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 86176,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6775,
+        "p95": 17.813,
+        "p99": 18.9599,
+        "max": 20.0818,
+        "miss": 0.0,
+        "mean": 16.6533
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.5947,
+        "p95": 15.2422,
+        "p99": 15.4118,
+        "max": 17.6768,
+        "miss": 0.0,
+        "mean": 14.5519
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "water",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 87394,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.652,
+        "p95": 17.6922,
+        "p99": 18.9668,
+        "max": 19.6809,
+        "miss": 0.0,
+        "mean": 16.653
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8234,
+        "p95": 15.0997,
+        "p99": 15.421,
+        "max": 16.5187,
+        "miss": 0.0,
+        "mean": 14.5169
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "all",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 88619,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6763,
+        "p95": 17.5722,
+        "p99": 19.1329,
+        "max": 20.4372,
+        "miss": 0.0,
+        "mean": 16.656
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 15.0048,
+        "p95": 15.2307,
+        "p99": 15.5037,
+        "max": 15.7718,
+        "miss": 0.0,
+        "mean": 14.8209
+      }
+    ]
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "off",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 100180,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6958,
+        "p95": 17.5158,
+        "p99": 18.2308,
+        "max": 18.8523,
+        "miss": 0.0,
+        "mean": 16.6501
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8956,
+        "p95": 15.3782,
+        "p99": 15.5794,
+        "max": 16.6237,
+        "miss": 0.0,
+        "mean": 14.8779
+      }
+    ]
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "clouds",
+    "repeat": 2,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 71450,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6473,
+        "p95": 17.5655,
+        "p99": 18.5535,
+        "max": 21.4027,
+        "miss": 0.0,
+        "mean": 16.6481
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 15.0889,
+        "p95": 15.8486,
+        "p99": 16.8283,
+        "max": 19.5485,
+        "miss": 0.0,
+        "mean": 15.1361
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "classic",
+    "effects": "off",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 86648,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6703,
+        "p95": 17.7258,
+        "p99": 18.3597,
+        "max": 19.1528,
+        "miss": 0.0,
+        "mean": 16.6584
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8601,
+        "p95": 15.1355,
+        "p99": 15.3927,
+        "max": 15.9721,
+        "miss": 0.0,
+        "mean": 14.4949
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "off",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 86460,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6597,
+        "p95": 17.6359,
+        "p99": 18.8769,
+        "max": 20.3062,
+        "miss": 0.0,
+        "mean": 16.6586
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.8867,
+        "p95": 15.149,
+        "p99": 15.3216,
+        "max": 16.7052,
+        "miss": 0.0,
+        "mean": 14.5103
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "clouds",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "sampled_pss_kib": 85465,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.678,
+        "p95": 17.5446,
+        "p99": 18.0058,
+        "max": 19.1053,
+        "miss": 0.0,
+        "mean": 16.6501
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.5908,
+        "p95": 15.279,
+        "p99": 15.4849,
+        "max": 16.6474,
+        "miss": 0.0,
+        "mean": 14.6668
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "water",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 27.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 28.0
+    },
+    "sampled_pss_kib": 84625,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6481,
+        "p95": 17.6535,
+        "p99": 19.2042,
+        "max": 20.0356,
+        "miss": 0.0,
+        "mean": 16.6596
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 14.7757,
+        "p95": 15.0588,
+        "p99": 15.4528,
+        "max": 16.1298,
+        "miss": 0.0,
+        "mean": 14.4059
+      }
+    ]
+  },
+  {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "all",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 28.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 28.0
+    },
+    "sampled_pss_kib": 86790,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6622,
+        "p95": 17.5687,
+        "p99": 18.8545,
+        "max": 19.1772,
+        "miss": 0.0,
+        "mean": 16.6521
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 15.027,
+        "p95": 15.2268,
+        "p99": 15.5548,
+        "max": 16.0596,
+        "miss": 0.0,
+        "mean": 14.8999
+      }
+    ]
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "off",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 28.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 28.0
+    },
+    "sampled_pss_kib": 96987,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6983,
+        "p95": 17.7735,
+        "p99": 18.46,
+        "max": 19.0222,
+        "miss": 0.0,
+        "mean": 16.6486
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 15.0186,
+        "p95": 15.317,
+        "p99": 15.4926,
+        "max": 16.7237,
+        "miss": 0.0,
+        "mean": 14.9263
+      }
+    ]
+  },
+  {
+    "scene": "valley",
+    "style": "anime",
+    "effects": "clouds",
+    "repeat": 3,
+    "start_thermal": {
+      "thermal_status": 0,
+      "battery_c": 28.0
+    },
+    "end_thermal": {
+      "thermal_status": 0,
+      "battery_c": 28.0
+    },
+    "sampled_pss_kib": 99170,
+    "windows": [
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 16.6644,
+        "p95": 17.6135,
+        "p99": 18.5108,
+        "max": 19.0319,
+        "miss": 0.0,
+        "mean": 16.6401
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 15.0987,
+        "p95": 15.5972,
+        "p99": 16.2433,
+        "max": 17.0163,
+        "miss": 0.0,
+        "mean": 15.1144
+      }
+    ]
+  }
+]

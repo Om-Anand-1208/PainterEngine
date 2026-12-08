@@ -1,0 +1,52 @@
+{
+  "home_cycles": [
+    {
+      "same_process": true,
+      "no_background_summary": true,
+      "surface_loss_reported": true,
+      "pose_preserved": true,
+      "resume_s": 7.55
+    },
+    {
+      "same_process": true,
+      "no_background_summary": true,
+      "surface_loss_reported": true,
+      "pose_preserved": true,
+      "resume_s": 7.53
+    },
+    {
+      "same_process": true,
+      "no_background_summary": true,
+      "surface_loss_reported": true,
+      "pose_preserved": true,
+      "resume_s": 7.66
+    },
+    {
+      "same_process": true,
+      "no_background_summary": true,
+      "surface_loss_reported": true,
+      "pose_preserved": true,
+      "resume_s": 7.43
+    },
+    {
+      "same_process": true,
+      "no_background_summary": true,
+      "surface_loss_reported": true,
+      "pose_preserved": true,
+      "resume_s": 7.63
+    }
+  ],
+  "initial_pose": {
+    "view": "first",
+    "feet": "0.0000,0.0000,4.5000",
+    "eye": "0.0000,1.6500,4.5000",
+    "yaw": "0.0000"
+  },
+  "reset_pose": {
+    "view": "first",
+    "feet": "0.0000,0.0000,4.5000",
+    "eye": "0.0000,1.6500,4.5000",
+    "yaw": "0.0000"
+  },
+  "reset_restored_spawn": true
+}

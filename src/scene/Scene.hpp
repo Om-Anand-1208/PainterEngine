@@ -32,5 +32,6 @@ struct DrawItem {
     ObjectData object;
     uint32_t material{};
     ArtProfile art{};
+    bool water{}; // Explicit opt-in scene tag, not inferred from colour.
 };
 std::vector<DrawItem> makeScene();

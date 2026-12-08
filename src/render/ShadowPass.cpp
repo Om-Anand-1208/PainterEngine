@@ -105,6 +105,7 @@ void ShadowPass::record(VkCommandBuffer cmd,size_t frame,const glm::mat4& projec
     vkCmdSetViewport(cmd,0,1,&viewport); vkCmdSetScissor(cmd,0,1,&scissor);
     vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,pipeline_); meshes.bind(cmd);
     for(const auto& item:items) {
+        if(item.water) continue; // Opaque stylized water receives, does not cast.
         const auto& material=textures.material(item.material);
         if(material.alphaMode==AlphaMode::Mask) {
             vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,material.doubleSided ? maskDoublePipeline_ : maskPipeline_);

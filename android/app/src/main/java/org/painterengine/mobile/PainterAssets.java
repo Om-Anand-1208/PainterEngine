@@ -14,7 +14,7 @@ public final class PainterAssets {
         "shaders/art_lit.frag.spv","shaders/art_shadow.frag.spv",
         "shaders/hybrid_lit.frag.spv","shaders/hybrid_shadow.frag.spv",
         "shaders/sky.vert.spv","shaders/sky.frag.spv","shaders/hud.vert.spv","shaders/hud.frag.spv",
-        "scenes/mannequin.glb","scenes/arch.glb","scenes/tree.glb","scenes/valley-courtyard.glb","scenes/classical-temple.glb"));
+        "scenes/pool-courtyard.glb","scenes/arch.glb","scenes/tree.glb","scenes/valley-courtyard.glb","scenes/classical-temple.glb"));
     public static synchronized Path stage(Path root,Source source) throws IOException {
         Files.createDirectories(root);
         for(String name: REQUIRED) {
@@ -41,6 +41,8 @@ public final class PainterAssets {
                 }
             } finally {Files.deleteIfExists(temp);}
         }
+        // Remove only the retired asset inside this app-owned staging directory.
+        Files.deleteIfExists(root.resolve("scenes/mannequin.glb"));
         return root;
     }
 }

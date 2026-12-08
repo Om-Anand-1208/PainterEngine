@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <stdexcept>
 #include "scene/Atmosphere.hpp"
+#include "scene/Effects.hpp"
 
 struct LightConfig {
     glm::vec3 direction{-0.5f, 0.85f, 0.45f}; // surface towards light
@@ -30,10 +31,11 @@ struct alignas(16) FrameUniform {
     glm::vec4 direct{};
     glm::mat4 lightViewProjection{1};
     m8a::Tail environment{};
+    m8b::Effects effects{};
 };
-static_assert(alignof(FrameUniform)==16 && sizeof(FrameUniform)==304);
+static_assert(alignof(FrameUniform)==16 && sizeof(FrameUniform)==320);
 static_assert(offsetof(FrameUniform,lightDirection)==64 && offsetof(FrameUniform,ambient)==80 && offsetof(FrameUniform,direct)==96 && offsetof(FrameUniform,lightViewProjection)==112);
-static_assert(offsetof(FrameUniform,environment)==176);
+static_assert(offsetof(FrameUniform,environment)==176 && offsetof(FrameUniform,effects)==304);
 inline FrameUniform makeFrameUniform(const glm::mat4& matrix, LightConfig config) {
     auto light=validatedLight(config);
     return {matrix, glm::vec4(light.direction,0), glm::vec4(light.ambient,0), glm::vec4(light.direct,0)};

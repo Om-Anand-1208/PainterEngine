@@ -1,9 +1,9 @@
-"""Bounded active valley traversal; records allowlisted summaries and thermal samples.
+"""Bounded active exploration; records allowlisted summaries and thermal samples.
 
 Stops on severe Android thermal status, battery >=40 C, loss of foreground,
-or device errors. It backgrounds the app normally; it never force-stops it.
+or device errors. It restarts only PainterEngine at the beginning and backgrounds it at the end.
 """
-import argparse, io, json, re, subprocess, time
+import argparse, hashlib, io, json, re, subprocess, time
 from pathlib import Path
 from PIL import Image
 
@@ -11,8 +11,13 @@ p=argparse.ArgumentParser()
 p.add_argument('--adb',default='adb');p.add_argument('--output',required=True,type=Path)
 p.add_argument('--seconds',type=int,default=900)
 p.add_argument('--explore',choices=('on','off'),default='on')
+p.add_argument('--scene',choices=('valley','pool'),default='valley')
+p.add_argument('--style',choices=('classic','anime'),default='classic')
+p.add_argument('--effects',choices=('off','clouds','water','all'),default='off')
+p.add_argument('--apk',type=Path,default=Path.home()/'Downloads/PainterEngine-Mobile-Explore-debug.apk')
 a=p.parse_args()
 if not 10<=a.seconds<=900:raise SystemExit('seconds must be in [10,900]')
+if a.scene!='pool' and a.effects in ('water','all'):raise SystemExit('Water effects require the pool scene')
 a.output.mkdir(parents=True,exist_ok=True)
 def adb(*command,binary=False):
     p=subprocess.run([a.adb,*command],capture_output=True,timeout=30,check=True)
@@ -34,7 +39,7 @@ def screenshot(name):
     return True
 def loglines():return adb('logcat','-d','-v','epoch','-s','PainterEngine:I','*:S').splitlines()
 samples=[]; windows=[]; seen=set()
-result={'requested_seconds':a.seconds,'samples':samples,'windows':windows,'completed':False};start=None
+result={'requested_seconds':a.seconds,'samples':samples,'windows':windows,'completed':False,'requested_config':{'scene':a.scene,'style':a.style,'effects':a.effects,'explore':a.explore}};start=None
 def collect_windows(lines,elapsed):
     for line in lines:
         if 'PAINTER_SUMMARY ' not in line or line in seen:continue
@@ -44,20 +49,33 @@ def collect_windows(lines,elapsed):
             windows.append({'elapsed_s':round(elapsed,2),'kind':f['kind'],'n':int(f['n']),**{k:float(f[k]) for k in ('median','p95','p99','max','miss','mean')}})
             seen.add(line)
 try:
+    if not a.apk.is_file():raise RuntimeError('Local APK not found')
+    local_hash=hashlib.sha256(a.apk.read_bytes()).hexdigest()
+    paths=[line[8:] for line in adb('shell','pm','path','org.painterengine.mobile').splitlines() if line.startswith('package:') and line.endswith('/base.apk')]
+    if len(paths)!=1:raise RuntimeError('Could not identify installed base APK')
+    installed_hash=adb('shell','sha256sum',paths[0]).split()[0]
+    if not re.fullmatch(r'[a-f0-9]{64}',installed_hash) or local_hash!=installed_hash:raise RuntimeError('Installed APK does not match the selected local APK')
+    version=re.search(r'versionName=([^\s]+)',adb('shell','dumpsys','package','org.painterengine.mobile'))
+    if not version:raise RuntimeError('App version unavailable')
+    result.update(apk_sha256=local_hash,installed_apk_sha256=installed_hash,version_name=version[1])
     status(); old=[line for line in loglines() if 'PAINTER_BOOT ' in line];before=old[-1] if old else None
     adb('shell','am','force-stop','org.painterengine.mobile')
-    adb('shell','am','start','-n','org.painterengine.mobile/.PainterActivity','--es','painter_scene','valley','--es','painter_lighting','shadow','--es','painter_shadow_size','512','--es','painter_atmosphere','daylight','--es','painter_art','standard','--es','painter_run','interactive','--es','painter_explore',a.explore)
+    adb('shell','am','start','-n','org.painterengine.mobile/.PainterActivity','--es','painter_scene',a.scene,'--es','painter_lighting','shadow','--es','painter_shadow_size','512','--es','painter_atmosphere','daylight','--es','painter_art','standard','--es','painter_run','interactive','--es','painter_explore',a.explore,'--es','painter_daylight_style',a.style,'--es','painter_effects',a.effects)
     deadline=time.monotonic()+45
     while time.monotonic()<deadline:
         lines=loglines(); boots=[i for i,x in enumerate(lines) if 'PAINTER_BOOT ' in x]
         if boots and lines[boots[-1]]!=before and any('PAINTER_SURFACE ' in x for x in lines[boots[-1]:]) and foreground():break
         time.sleep(.5)
-    else:raise RuntimeError('Valley app did not start')
-    if 'scene=valley' not in lines[boots[-1]] or 'explore='+a.explore not in lines[boots[-1]]:raise RuntimeError('Unexpected app preset')
+    else:raise RuntimeError('Selected scene did not start')
+    if 'scene='+a.scene not in lines[boots[-1]] or 'explore='+a.explore not in lines[boots[-1]]:raise RuntimeError('Unexpected app preset')
+    effectlines=[line for line in lines[:boots[-1]] if 'PAINTER_EFFECTS ' in line]
+    if not effectlines or ('mode='+a.effects+' style='+a.style) not in effectlines[-1]:raise RuntimeError('Unexpected effects preset')
+    result['boot_config']=lines[boots[-1]].split('PAINTER_BOOT ',1)[1]
+    result['effect_config']=effectlines[-1].split('PAINTER_EFFECTS ',1)[1]
     # Exclude any summaries accumulated before this soak when reusing an interactive app.
     existing=lines[boots[-1]:]
     seen.update(x for x in existing if 'PAINTER_SUMMARY ' in x)
-    boot=lines[boots[-1]]; boot_epoch=float(boot.split()[0])
+    boot=lines[boots[-1]]; boot_epoch=float(boot.split()[0]); result['boot_epoch']=boot_epoch
     app_pid=adb('shell','pidof','org.painterengine.mobile').strip()
     if not app_pid:raise RuntimeError('Missing initial app process')
     start=time.monotonic(); next_sample=0; next_swipe=0; swipe_index=0; first=False

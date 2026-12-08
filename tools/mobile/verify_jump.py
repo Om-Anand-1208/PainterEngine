@@ -26,19 +26,16 @@ try:
  adb('shell','am','start','-n','org.painterengine.mobile/.PainterActivity','--es','painter_scene','valley','--es','painter_run','interactive','--es','painter_explore','on')
  wait(lambda:foreground() and any('PAINTER_POSE event=first_frame' in x for x in after(started)))
  shot('jump-button.png')
- for view in ('third','first'):
-  if view=='first':
-   adb('shell','input','tap','1424','166')
-   wait(lambda:any('PAINTER_POSE event=toggle view=first' in x for x in after(started)))
-  prior=set(x for x in lines() if 'PAINTER_JUMP ' in x)
-  adb('shell','input','tap','1200','547')
-  wait(lambda:any('PAINTER_JUMP event=land' in x and x not in prior for x in lines()))
-  events=[x.split('PAINTER_JUMP ',1)[1] for x in lines() if 'PAINTER_JUMP ' in x and x not in prior]
-  result[view+'_observed']=events
-  if not all(any('event='+k in x for x in events) for k in ('takeoff','apex','land')):raise RuntimeError('incomplete jump events: '+view)
-  apex=float(re.search(r'height=([\d.]+)',next(x for x in events if 'event=apex' in x))[1]);
-  if not .8<apex<1.1:raise RuntimeError('unexpected apex: '+str(apex))
-  result[view]={'events':events,'apex_height_m':apex}
+ view='first'
+ prior=set(x for x in lines() if 'PAINTER_JUMP ' in x)
+ adb('shell','input','tap','1200','547')
+ wait(lambda:any('PAINTER_JUMP event=land' in x and x not in prior for x in lines()))
+ events=[x.split('PAINTER_JUMP ',1)[1] for x in lines() if 'PAINTER_JUMP ' in x and x not in prior]
+ result[view+'_observed']=events
+ if not all(any('event='+k in x for x in events) for k in ('takeoff','apex','land')):raise RuntimeError('incomplete jump events')
+ apex=float(re.search(r'height=([\d.]+)',next(x for x in events if 'event=apex' in x))[1])
+ if not .8<apex<1.1:raise RuntimeError('unexpected apex: '+str(apex))
+ result[view]={'events':events,'apex_height_m':apex}
  result['passed']=True
 except Exception as error:
  result['failure']=str(error); print('FAILED:',error,flush=True)
@@ -47,4 +44,4 @@ finally:
  except Exception:pass
  (a.output/'jump.json').write_text(json.dumps(result,indent=2)+'\n')
 if not result.get('passed'):raise SystemExit(1)
-print('PASS: actual TPS and FPS jump takeoff, apex and landing')
+print('PASS: actual first-person jump takeoff, apex and landing')
