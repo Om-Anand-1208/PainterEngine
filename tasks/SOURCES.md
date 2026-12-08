@@ -1,0 +1,7 @@
+# M8Q research references (checked 2026-12-08)
+- Khronos render-pass attachments: https://docs.vulkan.org/samples/latest/samples/performance/render_passes/README.html — avoid separate blit then LOAD for native HUD; prefer composite and HUD in one native output pass; discard unused depth.
+- Khronos timestamp sample: https://docs.vulkan.org/samples/latest/samples/api/timestamp_queries/README.html — separate pass timing; query availability and valid bits; stage selection matters.
+- Android Frame Pacing: https://developer.android.com/games/sdk/frame-pacing/ — investigate Swappy, optional dependency, not required for native initial implementation.
+- Android Vulkan frame pacing extensions: https://developer.android.com/games/develop/vulkan/frame-pacing-extensions — check device-supported extension before use. Android 17 extension is not assumed supported on API 36 M05.
+- Android slow sessions: https://developer.android.com/games/optimize/vitals/slow-session — distinction between actual displayed cadence and render timing, ADPF.
+- Upstream sample repository: https://github.com/KhronosGroup/Vulkan-Samples — study relevant samples; check exact license and pinned revision before copying. No third-party code copied into this package; original helper drafts written here. No dependency install without user permission. Later investigate meshoptimizer, KTX-Software, ASTC encoder, VMA; not part of M8Q acceptance.

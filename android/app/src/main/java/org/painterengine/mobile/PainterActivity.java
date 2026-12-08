@@ -43,7 +43,7 @@ public final class PainterActivity extends SDLActivity {
             String lighting=preset("painter_lighting","shadow","lit","shadow");
             String art=preset("painter_art","standard","standard","hybrid","painterly");
             String atmosphere=preset("painter_atmosphere","daylight","off","daylight");
-            String shadow=preset("painter_shadow_size","512","512","1024");
+            String shadow=preset("painter_shadow_size","512","512","1024","2048");
             String run=preset("painter_run","interactive","interactive","short");
             String explore=preset("painter_explore", run.equals("interactive") && (scene.equals("valley")||scene.equals("pool")) ? "on" : "off", "on", "off");
             String name=scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : "valley-courtyard.glb";
@@ -61,7 +61,16 @@ public final class PainterActivity extends SDLActivity {
                 args.addAll(Arrays.asList("--effect-phase",phase));
             }
             Log.i("PainterEngine","PAINTER_EFFECTS mode="+effects+" style="+style+" phase="+(phase==null ? "animated" : phase));
-            if(lighting.equals("shadow")) args.addAll(Arrays.asList("--shadow-size",shadow));
+            String quality=getIntent().getStringExtra("painter_quality");
+            if(quality!=null) {
+                if(!Arrays.asList("low","medium","high","ultra").contains(quality))throw new IllegalArgumentException("Invalid painter_quality");
+                args.addAll(Arrays.asList("--quality",quality));
+            }
+            String scale=getIntent().getStringExtra("painter_render_scale");
+            if(scale!=null)args.addAll(Arrays.asList("--render-scale",scale));
+            String cap=getIntent().getStringExtra("painter_fps_cap");
+            if(cap!=null)args.addAll(Arrays.asList("--fps-cap",cap));
+            if(lighting.equals("shadow") && (quality==null || getIntent().getStringExtra("painter_shadow_size")!=null)) args.addAll(Arrays.asList("--shadow-size",shadow));
             if(run.equals("short")) args.addAll(Arrays.asList("--frames","360"));
             if(scene.equals("tree")) args.addAll(Arrays.asList("--foliage-view","mid"));
             else if(scene.equals("temple")) args.addAll(Arrays.asList("--courtyard-view","overview"));

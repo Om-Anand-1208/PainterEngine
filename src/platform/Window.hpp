@@ -9,6 +9,8 @@
 #ifdef __ANDROID__
 #include "platform/mobile/mobile_input.hpp"
 #include "platform/mobile/explore.hpp"
+#include "render/quality/quality.hpp"
+#include <unordered_set>
 #include <atomic>
 #include <optional>
 #include <stdexcept>
@@ -31,6 +33,9 @@ public:
     void cancelMobileInput() { touch_.cancel(); exploreTouch_.cancel(); touchDevice_.reset(); }
     void setExploration(bool enabled) { exploration_=enabled; cancelMobileInput(); }
     painter::explore::Touch& explorationTouch() { return exploreTouch_; }
+    void enableQualityMenu(bool enabled) { qualityEnabled_=enabled; }
+    bool qualityMenuOpen() const { return qualityOpen_; }
+    painter::quality::Action takeQualityAction() { auto action=qualityAction_;qualityAction_=painter::quality::Action::none;return action; }
 #endif
 
 private:
@@ -44,6 +49,9 @@ private:
     painter::mobile::Touch touch_;
     painter::explore::Touch exploreTouch_;
     bool exploration_{};
+    bool qualityEnabled_{},qualityOpen_{};
+    painter::quality::Action qualityAction_{painter::quality::Action::none};
+    std::unordered_set<std::int64_t> menuFingers_;
     float exploreAspect_{};
     std::optional<SDL_TouchID> touchDevice_;
 #endif

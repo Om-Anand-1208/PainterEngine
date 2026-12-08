@@ -5,6 +5,7 @@
 #include <iostream>
 #include <algorithm>
 #include <vector>
+#include <chrono>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/gtc/matrix_inverse.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -12,12 +13,14 @@
 #include "platform/mobile/android_log.hpp"
 #endif
 
-void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems, bool hud) {
+void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems, bool hud, unsigned scale, bool forceComposite) {
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     environment_ = m8a::validated(environment);
     if (environment_.enabled && !lighting) throw std::invalid_argument("Environment requires lit or shadow lighting");
     if (!shadowFitItems.empty() && !shadowSize) throw std::invalid_argument("Local shadow fit requires shadows");
     shadowFitItems_.assign(shadowFitItems.begin(),shadowFitItems.end());
+    if(scale<50||scale>100)throw std::invalid_argument("Render scale must be 50..100");
+    scale_=scale;forceComposite_=forceComposite;shadowSize_=shadowSize;
     hud_ = hud;
     painterly_ = painterly;
     hybrid_ = hybrid;
@@ -38,9 +41,13 @@ void Renderer::initialize(const MeshRegistry& registry, const Materials& materia
         VkPhysicalDeviceProperties gpu{}; vkGetPhysicalDeviceProperties(device_.physical,&gpu);
         timestampPeriod_=gpu.limits.timestampPeriod;
         if (timestampBits_) {
-            VkQueryPoolCreateInfo query{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO}; query.queryType=VK_QUERY_TYPE_TIMESTAMP; query.queryCount=4;
+            VkQueryPoolCreateInfo query{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO}; query.queryType=VK_QUERY_TYPE_TIMESTAMP; query.queryCount=8;
             check(vkCreateQueryPool(device_.logical,&query,nullptr,&queryPool_),"create timestamp query pool");
             timings_.reserve(4096);
+            for(auto& samples:passTimings_)samples.reserve(300);
+#ifdef __ANDROID__
+            for(auto& samples:hostTimings_)samples.reserve(300);
+#endif
         } else std::cout << "GPU timestamps unsupported by selected queue\n";
     }
     if (shadowSize) {
@@ -67,7 +74,7 @@ void Renderer::initialize(const MeshRegistry& registry, const Materials& materia
     check(vkCreateDescriptorPool(device_.logical, &descriptors, nullptr, &descriptorPool_), "create descriptor pool");
 
     for (auto& frame : frames_) {
-        if (hud_) frame.hudBuffer.create(device_, 4096 * sizeof(painter::explore::HudVertex), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
+        if (hud_) frame.hudBuffer.create(device_, 8192 * sizeof(painter::explore::HudVertex), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
         frame.cameraBuffer.create(device_, sizeof(FrameUniform), VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,
                                   VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
         VkDescriptorSetAllocateInfo sets{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
@@ -109,7 +116,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
             swapchain_.reset();
         }
         auto replacement = std::make_unique<Swapchain>(device_);
-        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled, hud_)) {
+        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled, hud_, scale_, forceComposite_)) {
             recreate_ = true;
             return false;
         }
@@ -137,16 +144,29 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
         uniform.environment = m8a::makeTail(environment_, {eye.x, eye.y, eye.z}, matrix);
     }
     auto& frame = frames_[nextFrame_];
+#ifdef __ANDROID__
+    using HostClock=std::chrono::steady_clock;
+    auto hostStart=HostClock::now();
+#endif
     check(vkWaitForFences(device_.logical, 1, &frame.submitted, VK_TRUE, UINT64_MAX), "wait for frame slot");
+#ifdef __ANDROID__
+    auto fenceDone=HostClock::now();
+#endif
     collectTiming(nextFrame_);
     if (!hud.empty()) {
-        if (!hud_ || hud.size()>4096) throw std::runtime_error("Invalid HUD vertices");
+        if (!hud_ || hud.size()>8192) throw std::runtime_error("Invalid HUD vertices");
         frame.hudBuffer.write(std::as_bytes(hud));
     }
     uint32_t image{};
     // A finite timeout lets SDL process close/minimize events when presentation stalls.
+#ifdef __ANDROID__
+    auto acquireStart=HostClock::now();
+#endif
     auto acquired = vkAcquireNextImageKHR(device_.logical, swapchain_->handle(), 50'000'000,
         frame.acquired, VK_NULL_HANDLE, &image);
+#ifdef __ANDROID__
+    auto acquireDone=HostClock::now();
+#endif
     if (acquired == VK_TIMEOUT || acquired == VK_NOT_READY) return false;
     if (acquired == VK_ERROR_OUT_OF_DATE_KHR) {
         recreate_ = true;
@@ -154,16 +174,23 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     }
     if (acquired != VK_SUBOPTIMAL_KHR) check(acquired, "acquire swapchain image");
 
+#ifdef __ANDROID__
+    auto recordStart=HostClock::now();
+#endif
     check(vkResetCommandBuffer(frame.cmd, 0), "reset command buffer");
     VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
     begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
     check(vkBeginCommandBuffer(frame.cmd, &begin), "begin command buffer");
-    if (queryPool_) { vkCmdResetQueryPool(frame.cmd,queryPool_,uint32_t(nextFrame_*2),2); vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,queryPool_,uint32_t(nextFrame_*2)); }
+    const uint32_t queryBase=uint32_t(nextFrame_*4);
+    if (queryPool_) { vkCmdResetQueryPool(frame.cmd,queryPool_,queryBase,4); vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,queryPool_,queryBase); }
     frame.cameraBuffer.write(std::as_bytes(std::span(&uniform, 1)));
     if (shadow_) shadow_->record(frame.cmd, nextFrame_, lightViewProjection, meshes_, items, textures_);
-    swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE, hud.empty() ? VK_NULL_HANDLE : frame.hudBuffer.handle(), static_cast<uint32_t>(hud.size())});
-    if (queryPool_) vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,queryPool_,uint32_t(nextFrame_*2+1));
+    if(queryPool_)vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,queryPool_,queryBase+1);
+    swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE, hud.empty() ? VK_NULL_HANDLE : frame.hudBuffer.handle(), static_cast<uint32_t>(hud.size())}, nextFrame_, queryPool_,queryBase);
     check(vkEndCommandBuffer(frame.cmd), "end command buffer");
+#ifdef __ANDROID__
+    auto recordDone=HostClock::now();
+#endif
 
     auto finished = swapchain_->renderFinished(image);
     VkPipelineStageFlags waitStage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT
@@ -183,9 +210,27 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     submit.pSignalSemaphores = &finished;
     // Every early return above leaves the slot fence signaled.
     check(vkResetFences(device_.logical, 1, &frame.submitted), "reset submission fence");
+#ifdef __ANDROID__
+    auto submitStart=HostClock::now();
+#endif
     check(vkQueueSubmit(device_.graphics, 1, &submit, frame.submitted), "submit scene");
+#ifdef __ANDROID__
+    auto submitDone=HostClock::now();
+#endif
     if (queryPool_) frame.timestampPending=true;
+#ifdef __ANDROID__
+    auto presentStart=HostClock::now();
+#endif
     auto presented = swapchain_->present(image);
+#ifdef __ANDROID__
+    auto presentDone=HostClock::now();
+    if(queryPool_ && timingCount_>=30) {
+        auto ms=[](auto a,auto b){return std::chrono::duration<double,std::milli>(b-a).count();};
+        const double values[]{ms(hostStart,fenceDone),ms(acquireStart,acquireDone),ms(recordStart,recordDone),ms(submitStart,submitDone),ms(presentStart,presentDone)};
+        const char* names[]{"cpu_fence","cpu_acquire","cpu_record","cpu_submit","cpu_present"};
+        for(size_t i=0;i<hostTimings_.size();++i){auto& samples=hostTimings_[i];samples.push_back(values[i]);if(samples.size()>=300){painter::mobile::logFrameSummary(names[i],painter::mobile::summarize(samples,fpsCap_?1000.0/fpsCap_:1000.0/30));samples.clear();}}
+    }
+#endif
     if (presented != VK_SUBOPTIMAL_KHR && presented != VK_ERROR_OUT_OF_DATE_KHR)
         check(presented, "present image");
     recreate_ = acquired == VK_SUBOPTIMAL_KHR || presented != VK_SUCCESS;
@@ -196,14 +241,23 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
 void Renderer::collectTiming(size_t slot) {
     auto& frame=frames_[slot];
     if (!queryPool_ || !frame.timestampPending) return;
-    uint64_t values[2]{};
-    check(vkGetQueryPoolResults(device_.logical,queryPool_,uint32_t(slot*2),2,sizeof(values),values,sizeof(uint64_t),VK_QUERY_RESULT_64_BIT|VK_QUERY_RESULT_WAIT_BIT),"read GPU timestamps");
+    uint64_t values[8]{};
+    const auto status=vkGetQueryPoolResults(device_.logical,queryPool_,uint32_t(slot*4),4,sizeof(values),values,2*sizeof(uint64_t),VK_QUERY_RESULT_64_BIT|VK_QUERY_RESULT_WITH_AVAILABILITY_BIT);
+    if(status!=VK_SUCCESS && status!=VK_NOT_READY)check(status,"read GPU timestamps");
+    if(status==VK_NOT_READY || !values[1] || !values[3] || !values[5] || !values[7]) { frame.timestampPending=false;return; }
     uint64_t mask=timestampBits_>=64 ? UINT64_MAX : ((uint64_t(1)<<timestampBits_)-1);
-    auto ticks=(values[1]-values[0])&mask;
-    if (timingCount_++ >= 30 && timings_.size()<timings_.capacity()) timings_.push_back(double(ticks)*timestampPeriod_/1e6);
+    auto duration=[&](size_t a,size_t b){return double((values[b*2]-values[a*2])&mask)*timestampPeriod_/1e6;};
+    lastGpuMs_=duration(0,3);
+    if (timingCount_++ >= 30 && timings_.size()<timings_.capacity()) {
+        timings_.push_back(lastGpuMs_);
+        for(size_t i=0;i<3;++i)passTimings_[i].push_back(duration(i,i+1));
+    }
 #ifdef __ANDROID__
     if (timings_.size() >= 300) {
-        painter::mobile::logFrameSummary("gpu",painter::mobile::summarize(timings_,1000.0/30.0));
+        double budget=fpsCap_?1000.0/fpsCap_:1000.0/30;
+        painter::mobile::logFrameSummary("gpu",painter::mobile::summarize(timings_,budget));
+        const char* names[]{"gpu_shadow","gpu_scene","gpu_composite"};
+        for(size_t i=0;i<3;++i){painter::mobile::logFrameSummary(names[i],painter::mobile::summarize(passTimings_[i],budget));passTimings_[i].clear();}
         timings_.clear();
     }
 #endif
@@ -219,6 +273,30 @@ void Renderer::reportTimings() {
     std::sort(timings_.begin(),timings_.end());
     std::cout << "GPU timing: warmup 30, samples " << timings_.size() << ", median ms " << timings_[timings_.size()/2]
               << ", p95 ms " << timings_[(timings_.size()-1)*95/100] << ", valid bits " << timestampBits_ << ", period ns " << timestampPeriod_ << '\n';
+}
+void Renderer::setScale(unsigned percent) {
+    if(percent<50||percent>100)throw std::invalid_argument("Render scale must be 50..100");
+    if(percent!=scale_){scale_=percent;recreate_=true;resetTimingWindows();}
+}
+void Renderer::resetTimingWindows() {
+    timingCount_=0;lastGpuMs_=-1;timings_.clear();
+    if(swapchain_)swapchain_->resetDisplayTiming();
+    for(auto& samples:passTimings_)samples.clear();
+#ifdef __ANDROID__
+    for(auto& samples:hostTimings_)samples.clear();
+#endif
+    for(auto& frame:frames_)frame.timestampPending=false;
+}
+void Renderer::setFpsCap(unsigned cap) {
+    if(cap!=0 && cap!=30 && cap!=60)throw std::invalid_argument("Invalid FPS cap");
+    if(cap!=fpsCap_){fpsCap_=cap;resetTimingWindows();}
+}
+void Renderer::setShadowSize(uint32_t size) {
+    if(size==shadowSize_)return;
+    if(size!=0 && size!=512 && size!=1024 && size!=2048)throw std::invalid_argument("Invalid shadow size");
+    std::unique_ptr<ShadowPass> replacement;
+    if(size){replacement=std::make_unique<ShadowPass>(device_);replacement->initialize(size,shaderDir_);}
+    waitIdle();swapchain_.reset();shadow_.swap(replacement);shadowSize_=size;recreate_=true;resetTimingWindows();
 }
 void Renderer::waitIdle() {
     check(vkDeviceWaitIdle(device_.logical), "drain device");

@@ -1,0 +1,13 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 65792
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+PASS 17 injected target and composite failures
+PASS target 10x10 slot isolation, color, native HUD
+PASS target 13x13 slot isolation, color, native HUD
+100% max channel error 0
+PASS target 16x16 slot isolation, color, native HUD
+PASS target 13x9 slot isolation, color, native HUD
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

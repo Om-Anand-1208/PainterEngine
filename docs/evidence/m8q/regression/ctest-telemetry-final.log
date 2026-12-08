@@ -1,0 +1,13 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+    Start  2: mobile_explore
+1/2 Test  #2: mobile_explore ...................   Passed    0.01 sec
+    Start 10: m8q_gpu
+2/2 Test #10: m8q_gpu ..........................   Passed    0.28 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+display    =   0.28 sec*proc (1 test)
+vulkan     =   0.28 sec*proc (1 test)
+
+Total Test time (real) =   0.29 sec

@@ -1,0 +1,422 @@
+[
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 100,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "high",
+    "scale": 100,
+    "shadow": 1024,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "low",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "off",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "low",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "off",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "ultra",
+    "scale": 100,
+    "shadow": 2048,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "medium",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 100,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "medium",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "high",
+    "scale": 100,
+    "shadow": 1024,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "pool",
+    "quality": "ultra",
+    "scale": 100,
+    "shadow": 2048,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 1,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "ultra",
+    "scale": 100,
+    "shadow": 2048,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "high",
+    "scale": 100,
+    "shadow": 1024,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "medium",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "high",
+    "scale": 100,
+    "shadow": 1024,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 100,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "pool",
+    "quality": "ultra",
+    "scale": 100,
+    "shadow": 2048,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "pool",
+    "quality": "low",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "off",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 100,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "pool",
+    "quality": "medium",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "low",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "off",
+    "cap": 60,
+    "repeat": 2,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "low",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "off",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "high",
+    "scale": 100,
+    "shadow": 1024,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "high",
+    "scale": 100,
+    "shadow": 1024,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 100,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "custom",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "ultra",
+    "scale": 100,
+    "shadow": 2048,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  },
+  {
+    "scene": "valley",
+    "quality": "low",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "off",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 100,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "pool",
+    "quality": "custom",
+    "scale": 65,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "scale-only"
+  },
+  {
+    "scene": "valley",
+    "quality": "medium",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "clouds",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "medium",
+    "scale": 80,
+    "shadow": 512,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  },
+  {
+    "scene": "pool",
+    "quality": "ultra",
+    "scale": 100,
+    "shadow": 2048,
+    "effects": "all",
+    "cap": 60,
+    "repeat": 3,
+    "kind": "preset"
+  }
+]

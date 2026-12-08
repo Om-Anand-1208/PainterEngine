@@ -1,0 +1,50 @@
+[
+  {
+    "scene": "pool",
+    "quality": "low",
+    "image": "pool-low.png",
+    "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite"
+  },
+  {
+    "scene": "pool",
+    "quality": "medium",
+    "image": "pool-medium.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  },
+  {
+    "scene": "pool",
+    "quality": "high",
+    "image": "pool-high.png",
+    "scale": "requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct"
+  },
+  {
+    "scene": "pool",
+    "quality": "ultra",
+    "image": "pool-ultra.png",
+    "scale": "requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct"
+  },
+  {
+    "scene": "valley",
+    "quality": "low",
+    "image": "valley-low.png",
+    "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite"
+  },
+  {
+    "scene": "valley",
+    "quality": "medium",
+    "image": "valley-medium.png",
+    "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite"
+  },
+  {
+    "scene": "valley",
+    "quality": "high",
+    "image": "valley-high.png",
+    "scale": "requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct"
+  },
+  {
+    "scene": "valley",
+    "quality": "ultra",
+    "image": "valley-ultra.png",
+    "scale": "requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct"
+  }
+]

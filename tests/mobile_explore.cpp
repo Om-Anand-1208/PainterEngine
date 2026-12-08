@@ -2,6 +2,7 @@
 #include "hud.hpp"
 #include "walk_ground.hpp"
 #include "recovery.hpp"
+#include "../src/render/quality/menu_adapter.hpp"
 #include <iostream>
 #include <stdexcept>
 using namespace painter::explore;
@@ -21,6 +22,13 @@ int main(){
     t.down(1,{.60f,.45f});t.down(2,{.60001f,.45f});t.motion(2,{.60f,.45f});req(t.consume().zoomLog==0,"zero span safe");t.resize(1.f);req(!t.pinching(),"resize cancels");
     Controls reset{};reset.reset=true;p.update(reset,0,0);req(p.zoom()==1&&length(p.feet()-initial.feet)==0,"reset");
     for(float aspect:{1.f,1.33333f,2.22222f,4.f}){t.resize(aspect);for(int rot:{0,90,180,270}){Hud h(aspect,rot);h.build(t,2.37f);req(h.vertices.size()>300&&h.vertices.size()<=4096&&h.vertices.size()%3==0,"HUD budget");for(auto v:h.vertices)req(std::isfinite(v.x)&&std::abs(v.x)<=1&&std::abs(v.y)<=1,"HUD bounds");}}
+    for(float aspect:{1.f,2.22222f,4.f})for(int rot:{0,90,180,270}){
+        t.resize(aspect);Hud h(aspect,rot);h.build(t,3);painter::quality::overlay(h,100,60,99.9,99.9,60);
+        req(h.vertices.size()<=8192,"quality overlay vertex capacity");
+        painter::quality::Settings s;for(auto tier:{painter::quality::Tier::low,painter::quality::Tier::medium,painter::quality::Tier::high,painter::quality::Tier::ultra}){
+            s.tier=tier;painter::quality::menu(h,s,true,true,100,99.9,99.9,60);req(h.vertices.size()<=8192&&h.vertices.size()%3==0,"quality menu vertex capacity");
+        }
+    }
     t.resize(1600.f/720);Hud normal(t.layout().aspect,0),rotated(t.layout().aspect,90);normal.build(t,1);rotated.build(t,1);
     req(rotated.vertices[0].x==-normal.vertices[0].y && rotated.vertices[0].y==normal.vertices[0].x,"HUD rotation preserves geometry");
     auto k=hit({0,0,0},{0,0,5},{{-1,-1,2},{1,1,3}},0);req(k&&near(*k,.4f),"obstruction");Triangle ground{{-1,0,-1},{1,0,-1},{-1,0,1}};req(floorAt({-.5f,0,-.5f},std::span(&ground,1),0).value()==0,"floor");req(!floorAt({2,0,2},std::span(&ground,1),0),"outside floor");req(!hit({3,0,0},{3,0,5},{{-1,-1,2},{1,1,3}},0),"ray misses box");Box wall{{-.5f,0,1},{.5f,2,2}};req(walkBlocked({0,0,0},{0,0,3},std::span(&wall,1)),"walk block");req(!walkBlocked({2,0,0},{2,0,3},std::span(&wall,1)),"walk clear");

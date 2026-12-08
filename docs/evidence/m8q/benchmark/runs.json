@@ -1,0 +1,19 @@
+[
+  {
+    "case": {
+      "scene": "valley",
+      "quality": "custom",
+      "scale": 100,
+      "shadow": 512,
+      "effects": "clouds",
+      "cap": 60,
+      "repeat": 1,
+      "kind": "scale-only"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 27.0
+    },
+    "failure": "Interrupted after PainterEngine lost foreground; no complete measurement"
+  }
+]

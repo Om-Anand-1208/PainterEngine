@@ -1,4 +1,8 @@
-# Current checkpoint: M8B first-person and environment (experimental)
+# Current checkpoint: M8Q graphics quality (experimental; acceptance incomplete)
+
+Four quality presets, native HUD controls, actual scaled offscreen scene rendering, separate timing instrumentation and a 30/60 cap are implemented and exercised on Linux and the Galaxy M05. The 14-case comparison, screenshots, synthetic pinch/recovery, and a 60-second 30 FPS run are recorded in [M8Q_REPORT.md](M8Q_REPORT.md). A 900-second run, current-build physical gestures and remaining rendering/failure-path acceptance tests are pending; adaptive resolution is unavailable. M8C has not begun.
+
+# Previous checkpoint: M8B first-person and environment (experimental)
 
 First-person pinch, the pool courtyard and opt-in daylight, water and clouds run on the Galaxy M05. Automated gesture, GPU and regression results are in [M8B_REPORT.md](M8B_REPORT.md). Physical pinch review, both landscape orientations, final-build sustained testing and human artistic approval remain open. No M8C work has begun. Earlier checkpoints follow.
 

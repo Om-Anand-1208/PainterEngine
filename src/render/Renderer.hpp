@@ -15,10 +15,18 @@ public:
     Renderer(const Renderer&) = delete;
     Renderer& operator=(const Renderer&) = delete;
 
-    void initialize(const MeshRegistry& registry, const Materials& materials, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, bool benchmark = false, bool painterly = false, bool hybrid = false, bool coverageMips = false, m8a::Config environment = {}, std::span<const DrawItem> shadowFitItems = {}, bool hud = false);
+    void initialize(const MeshRegistry& registry, const Materials& materials, bool lighting = false, LightConfig light = {}, uint32_t shadowSize = 0, bool benchmark = false, bool painterly = false, bool hybrid = false, bool coverageMips = false, m8a::Config environment = {}, std::span<const DrawItem> shadowFitItems = {}, bool hud = false, unsigned scale = 100, bool forceComposite = false);
     bool draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items, std::span<const painter::explore::HudVertex> hud = {});
     int surfaceRotation() const { if (!swapchain_) return 0; auto t=swapchain_->transform(); return t==VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ? 90 : t==VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR ? 180 : t==VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR ? 270 : 0; }
     void setEffects(m8b::Effects e) { effects_=m8b::validated(e); }
+    void setScale(unsigned percent);
+    void setFpsCap(unsigned cap);
+    double lastGpuMs() const { return lastGpuMs_; }
+    double displayHz() const { return swapchain_ ? swapchain_->displayHz() : -1; }
+    void setShadowSize(uint32_t size);
+    void resetTimingWindows();
+    VkExtent2D sceneExtent() const { return swapchain_ ? swapchain_->sceneExtent() : VkExtent2D{}; }
+    unsigned effectiveScale() const { return swapchain_ ? swapchain_->effectiveScale() : scale_; }
     void waitIdle();
     void reportTimings();
 
@@ -49,6 +57,11 @@ private:
     bool painterly_{};
     bool hybrid_{};
     bool hud_{};
+    unsigned scale_{100};
+    bool forceComposite_{};
+    uint32_t shadowSize_{};
+    unsigned fpsCap_{};
+    double lastGpuMs_{-1};
     LightConfig light_{};
     m8a::Config environment_{};
     m8b::Effects effects_{};
@@ -58,5 +71,9 @@ private:
     float timestampPeriod_{};
     size_t timingCount_{};
     std::vector<double> timings_;
+    std::array<std::vector<double>,3> passTimings_;
+#ifdef __ANDROID__
+    std::array<std::vector<double>,5> hostTimings_;
+#endif
     void collectTiming(size_t frame);
 };

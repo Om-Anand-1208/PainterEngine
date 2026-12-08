@@ -1,0 +1,36 @@
+{
+  "initial": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400",
+  "quality": [
+    "tier=medium requested_scale=80 fps_cap=30 shadow=512 clouds=1 water=1",
+    "tier=low requested_scale=65 fps_cap=30 shadow=512 clouds=0 water=0"
+  ],
+  "scales": [
+    "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400",
+    "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632"
+  ],
+  "summaries": [
+    "kind=cpu_update n=300 median=0.1885 p95=0.5732 p99=0.6680 max=0.9618 miss=0.00000 mean=0.3058",
+    "kind=cpu_fence n=300 median=0.0098 p95=0.0142 p99=0.0148 max=0.0185 miss=0.00000 mean=0.0106",
+    "kind=cpu_acquire n=300 median=0.2707 p95=0.5074 p99=0.5822 max=0.6185 miss=0.00000 mean=0.3203",
+    "kind=cpu_record n=300 median=0.4140 p95=0.9779 p99=1.1173 max=1.5742 miss=0.00000 mean=0.5654",
+    "kind=cpu_submit n=300 median=0.2377 p95=0.5532 p99=0.6295 max=1.1847 miss=0.00000 mean=0.3184",
+    "kind=cpu_present n=300 median=2.8312 p95=4.8695 p99=5.6624 max=8.1665 miss=0.00000 mean=3.2458",
+    "kind=gpu n=300 median=9.2148 p95=16.6443 p99=16.9649 max=17.1004 miss=0.00000 mean=12.0317",
+    "kind=gpu_shadow n=300 median=0.6375 p95=0.9326 p99=1.2046 max=2.3515 miss=0.00000 mean=0.6745",
+    "kind=gpu_scene n=300 median=6.4252 p95=14.1265 p99=14.3277 max=14.4659 miss=0.00000 mean=9.7851",
+    "kind=gpu_composite n=300 median=1.6440 p95=2.1154 p99=2.2245 max=2.3326 miss=0.00000 mean=1.5721",
+    "kind=wall n=300 median=33.4004 p95=35.0963 p99=36.8935 max=37.3133 miss=0.54333 mean=33.3602",
+    "kind=cpu_update n=300 median=0.4986 p95=0.5775 p99=0.6283 max=0.6471 miss=0.00000 mean=0.4696",
+    "kind=cpu_fence n=300 median=0.0138 p95=0.0150 p99=0.0182 max=0.1012 miss=0.00000 mean=0.0146",
+    "kind=cpu_acquire n=300 median=0.4449 p95=0.5696 p99=0.6187 max=0.6385 miss=0.00000 mean=0.4584",
+    "kind=cpu_record n=300 median=0.8687 p95=1.0504 p99=1.1287 max=1.2384 miss=0.00000 mean=0.8983",
+    "kind=cpu_submit n=300 median=0.4659 p95=0.6080 p99=0.6533 max=1.1265 miss=0.00000 mean=0.4829",
+    "kind=cpu_present n=300 median=4.5847 p95=5.1505 p99=6.0453 max=6.1828 miss=0.00000 mean=4.4920",
+    "kind=gpu n=300 median=7.8247 p95=8.3240 p99=8.5982 max=10.4073 miss=0.00000 mean=7.8568",
+    "kind=gpu_shadow n=300 median=0.6957 p95=1.0195 p99=1.2222 max=3.0565 miss=0.00000 mean=0.7430",
+    "kind=gpu_scene n=300 median=5.9497 p95=6.3606 p99=6.5748 max=6.9427 miss=0.00000 mean=5.9715",
+    "kind=gpu_composite n=300 median=1.1586 p95=1.3852 p99=1.6286 max=1.6954 miss=0.00000 mean=1.1422"
+  ],
+  "low_observed": true,
+  "passed": true
+}

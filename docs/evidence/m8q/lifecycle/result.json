@@ -1,0 +1,37 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true
+    },
+    {
+      "cycle": 2,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true
+    },
+    {
+      "cycle": 3,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true
+    },
+    {
+      "cycle": 4,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true
+    },
+    {
+      "cycle": 5,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true
+    }
+  ],
+  "synthetic_zoom": "factor=2.00000 fov=27.41001",
+  "selected_scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+  "passed": true
+}

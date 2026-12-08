@@ -1,0 +1,260 @@
+Test project /home/om-anand/Projects/Game Project/PainterEngine-Starter/engine-starter/build/final-clang
+      Start  1: mobile_cpu
+Test not available without configuration.  (Missing "-C <config>"?)
+ 1/63 Test  #1: mobile_cpu .......................***Not Run   0.00 sec
+      Start  2: mobile_explore
+Test not available without configuration.  (Missing "-C <config>"?)
+ 2/63 Test  #2: mobile_explore ...................***Not Run   0.00 sec
+      Start  3: mobile_jump
+Test not available without configuration.  (Missing "-C <config>"?)
+ 3/63 Test  #3: mobile_jump ......................***Not Run   0.00 sec
+      Start  4: mobile_projection
+Test not available without configuration.  (Missing "-C <config>"?)
+ 4/63 Test  #4: mobile_projection ................***Not Run   0.00 sec
+      Start  5: m8b_cpu
+Test not available without configuration.  (Missing "-C <config>"?)
+ 5/63 Test  #5: m8b_cpu ..........................***Not Run   0.00 sec
+      Start  6: m8a_motion_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+ 6/63 Test  #6: m8a_motion_gpu ...................***Not Run   0.00 sec
+      Start  7: m8a_shadow_fit
+Test not available without configuration.  (Missing "-C <config>"?)
+ 7/63 Test  #7: m8a_shadow_fit ...................***Not Run   0.00 sec
+      Start  8: m8a_cpu
+Test not available without configuration.  (Missing "-C <config>"?)
+ 8/63 Test  #8: m8a_cpu ..........................***Not Run   0.00 sec
+      Start  9: m8a_assets
+Test not available without configuration.  (Missing "-C <config>"?)
+ 9/63 Test  #9: m8a_assets .......................***Not Run   0.00 sec
+      Start 10: m8q_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+10/63 Test #10: m8q_gpu ..........................***Not Run   0.00 sec
+      Start 11: m8b_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+11/63 Test #11: m8b_gpu ..........................***Not Run   0.00 sec
+      Start 12: m8a_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+12/63 Test #12: m8a_gpu ..........................***Not Run   0.00 sec
+      Start 13: art_cpu
+Test not available without configuration.  (Missing "-C <config>"?)
+13/63 Test #13: art_cpu ..........................***Not Run   0.00 sec
+      Start 14: hybrid_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+14/63 Test #14: hybrid_gpu .......................***Not Run   0.00 sec
+      Start 15: art_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+15/63 Test #15: art_gpu ..........................***Not Run   0.00 sec
+      Start 16: shadow_projection
+Test not available without configuration.  (Missing "-C <config>"?)
+16/63 Test #16: shadow_projection ................***Not Run   0.00 sec
+      Start 17: draw_validation
+Test not available without configuration.  (Missing "-C <config>"?)
+17/63 Test #17: draw_validation ..................***Not Run   0.00 sec
+      Start 18: renderer_validation
+Test not available without configuration.  (Missing "-C <config>"?)
+18/63 Test #18: renderer_validation ..............***Not Run   0.00 sec
+      Start 19: lighting_cpu
+Test not available without configuration.  (Missing "-C <config>"?)
+19/63 Test #19: lighting_cpu .....................***Not Run   0.00 sec
+      Start 20: shadow_failures
+Test not available without configuration.  (Missing "-C <config>"?)
+20/63 Test #20: shadow_failures ..................***Not Run   0.00 sec
+      Start 21: shadow_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+21/63 Test #21: shadow_gpu .......................***Not Run   0.00 sec
+      Start 22: lighting_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+22/63 Test #22: lighting_gpu .....................***Not Run   0.00 sec
+      Start 23: m8a_terrain
+Test not available without configuration.  (Missing "-C <config>"?)
+23/63 Test #23: m8a_terrain ......................***Not Run   0.00 sec
+      Start 24: mask_fixture_checks
+Test not available without configuration.  (Missing "-C <config>"?)
+24/63 Test #24: mask_fixture_checks ..............***Not Run   0.00 sec
+      Start 25: m7b_v6_assets
+Test not available without configuration.  (Missing "-C <config>"?)
+25/63 Test #25: m7b_v6_assets ....................***Not Run   0.00 sec
+      Start 26: m7b_growth_assets
+Test not available without configuration.  (Missing "-C <config>"?)
+26/63 Test #26: m7b_growth_assets ................***Not Run   0.00 sec
+      Start 27: m7b_refined_assets
+Test not available without configuration.  (Missing "-C <config>"?)
+27/63 Test #27: m7b_refined_assets ...............***Not Run   0.00 sec
+      Start 28: m7b_foliage_assets
+Test not available without configuration.  (Missing "-C <config>"?)
+28/63 Test #28: m7b_foliage_assets ...............***Not Run   0.00 sec
+      Start 29: m7b_assets
+Test not available without configuration.  (Missing "-C <config>"?)
+29/63 Test #29: m7b_assets .......................***Not Run   0.00 sec
+      Start 30: m7a_assets
+Test not available without configuration.  (Missing "-C <config>"?)
+30/63 Test #30: m7a_assets .......................***Not Run   0.00 sec
+      Start 31: glb_rejections
+Test not available without configuration.  (Missing "-C <config>"?)
+31/63 Test #31: glb_rejections ...................***Not Run   0.00 sec
+      Start 32: glb_mutation
+Test not available without configuration.  (Missing "-C <config>"?)
+32/63 Test #32: glb_mutation .....................***Not Run   0.00 sec
+      Start 33: glb_index_cap
+Test not available without configuration.  (Missing "-C <config>"?)
+33/63 Test #33: glb_index_cap ....................***Not Run   0.00 sec
+      Start 34: glb_vertex_cap
+Test not available without configuration.  (Missing "-C <config>"?)
+34/63 Test #34: glb_vertex_cap ...................***Not Run   0.00 sec
+      Start 35: glb_work_cap
+Test not available without configuration.  (Missing "-C <config>"?)
+35/63 Test #35: glb_work_cap .....................***Not Run   0.00 sec
+      Start 36: glb_numerical
+Test not available without configuration.  (Missing "-C <config>"?)
+36/63 Test #36: glb_numerical ....................***Not Run   0.00 sec
+      Start 37: glb_synthetic
+Test not available without configuration.  (Missing "-C <config>"?)
+37/63 Test #37: glb_synthetic ....................***Not Run   0.00 sec
+      Start 38: gpu_failures
+Test not available without configuration.  (Missing "-C <config>"?)
+38/63 Test #38: gpu_failures .....................***Not Run   0.00 sec
+      Start 39: mask_shadow_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+39/63 Test #39: mask_shadow_gpu ..................***Not Run   0.00 sec
+      Start 40: mask_a3_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+40/63 Test #40: mask_a3_gpu ......................***Not Run   0.00 sec
+      Start 41: mask_a1_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+41/63 Test #41: mask_a1_gpu ......................***Not Run   0.00 sec
+      Start 42: m7a_gpu_order
+Test not available without configuration.  (Missing "-C <config>"?)
+42/63 Test #42: m7a_gpu_order ....................***Not Run   0.00 sec
+      Start 43: gpu_arch
+Test not available without configuration.  (Missing "-C <config>"?)
+43/63 Test #43: gpu_arch .........................***Not Run   0.00 sec
+      Start 44: m7b_v6_reference_verify
+Test not available without configuration.  (Missing "-C <config>"?)
+44/63 Test #44: m7b_v6_reference_verify ..........***Not Run   0.00 sec
+      Start 45: m7b_v6_shadow_reference_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+45/63 Test #45: m7b_v6_shadow_reference_gpu ......***Not Run   0.00 sec
+      Start 46: m7b_v6_sampler_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+46/63 Test #46: m7b_v6_sampler_gpu ...............***Not Run   0.00 sec
+      Start 47: m7b_v6_color_pair
+Test not available without configuration.  (Missing "-C <config>"?)
+47/63 Test #47: m7b_v6_color_pair ................***Not Run   0.00 sec
+      Start 48: m7b_v6_receiver_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+48/63 Test #48: m7b_v6_receiver_gpu ..............***Not Run   0.00 sec
+      Start 49: m7b_v6_reference_pair
+Test not available without configuration.  (Missing "-C <config>"?)
+49/63 Test #49: m7b_v6_reference_pair ............***Not Run   0.00 sec
+      Start 50: m7b_growth_receiver_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+50/63 Test #50: m7b_growth_receiver_gpu ..........***Not Run   0.00 sec
+      Start 51: m7b_growth_motion_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+51/63 Test #51: m7b_growth_motion_gpu ............***Not Run   0.00 sec
+      Start 52: coverage_mips_cpu
+Test not available without configuration.  (Missing "-C <config>"?)
+52/63 Test #52: coverage_mips_cpu ................***Not Run   0.00 sec
+      Start 53: coverage_mips_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+53/63 Test #53: coverage_mips_gpu ................***Not Run   0.00 sec
+      Start 54: foliage_mips_gpu
+Test not available without configuration.  (Missing "-C <config>"?)
+54/63 Test #54: foliage_mips_gpu .................***Not Run   0.00 sec
+      Start 55: gpu_readback
+Test not available without configuration.  (Missing "-C <config>"?)
+55/63 Test #55: gpu_readback .....................***Not Run   0.00 sec
+      Start 56: png_policy
+Test not available without configuration.  (Missing "-C <config>"?)
+56/63 Test #56: png_policy .......................***Not Run   0.00 sec
+      Start 57: material_rejections
+Test not available without configuration.  (Missing "-C <config>"?)
+57/63 Test #57: material_rejections ..............***Not Run   0.00 sec
+      Start 58: materials
+Test not available without configuration.  (Missing "-C <config>"?)
+58/63 Test #58: materials ........................***Not Run   0.00 sec
+      Start 59: present_textured
+Test not available without configuration.  (Missing "-C <config>"?)
+59/63 Test #59: present_textured .................***Not Run   0.00 sec
+      Start 60: glb_fixture
+Test not available without configuration.  (Missing "-C <config>"?)
+60/63 Test #60: glb_fixture ......................***Not Run   0.00 sec
+      Start 61: present_asset
+Test not available without configuration.  (Missing "-C <config>"?)
+61/63 Test #61: present_asset ....................***Not Run   0.00 sec
+      Start 62: scene_math
+Test not available without configuration.  (Missing "-C <config>"?)
+62/63 Test #62: scene_math .......................***Not Run   0.00 sec
+      Start 63: present_scene
+Test not available without configuration.  (Missing "-C <config>"?)
+63/63 Test #63: present_scene ....................***Not Run   0.00 sec
+
+0% tests passed, 63 tests failed out of 63
+
+Total Test time (real) =   0.00 sec
+
+The following tests FAILED:
+	  1 - mobile_cpu (Not Run)
+	  2 - mobile_explore (Not Run)
+	  3 - mobile_jump (Not Run)
+	  4 - mobile_projection (Not Run)
+	  5 - m8b_cpu (Not Run)
+	  6 - m8a_motion_gpu (Not Run)
+	  7 - m8a_shadow_fit (Not Run)
+	  8 - m8a_cpu (Not Run)
+	  9 - m8a_assets (Not Run)
+	 10 - m8q_gpu (Not Run)
+	 11 - m8b_gpu (Not Run)
+	 12 - m8a_gpu (Not Run)
+	 13 - art_cpu (Not Run)
+	 14 - hybrid_gpu (Not Run)
+	 15 - art_gpu (Not Run)
+	 16 - shadow_projection (Not Run)
+	 17 - draw_validation (Not Run)
+	 18 - renderer_validation (Not Run)
+	 19 - lighting_cpu (Not Run)
+	 20 - shadow_failures (Not Run)
+	 21 - shadow_gpu (Not Run)
+	 22 - lighting_gpu (Not Run)
+	 23 - m8a_terrain (Not Run)
+	 24 - mask_fixture_checks (Not Run)
+	 25 - m7b_v6_assets (Not Run)
+	 26 - m7b_growth_assets (Not Run)
+	 27 - m7b_refined_assets (Not Run)
+	 28 - m7b_foliage_assets (Not Run)
+	 29 - m7b_assets (Not Run)
+	 30 - m7a_assets (Not Run)
+	 31 - glb_rejections (Not Run)
+	 32 - glb_mutation (Not Run)
+	 33 - glb_index_cap (Not Run)
+	 34 - glb_vertex_cap (Not Run)
+	 35 - glb_work_cap (Not Run)
+	 36 - glb_numerical (Not Run)
+	 37 - glb_synthetic (Not Run)
+	 38 - gpu_failures (Not Run)
+	 39 - mask_shadow_gpu (Not Run)
+	 40 - mask_a3_gpu (Not Run)
+	 41 - mask_a1_gpu (Not Run)
+	 42 - m7a_gpu_order (Not Run)
+	 43 - gpu_arch (Not Run)
+	 44 - m7b_v6_reference_verify (Not Run)
+	 45 - m7b_v6_shadow_reference_gpu (Not Run)
+	 46 - m7b_v6_sampler_gpu (Not Run)
+	 47 - m7b_v6_color_pair (Not Run)
+	 48 - m7b_v6_receiver_gpu (Not Run)
+	 49 - m7b_v6_reference_pair (Not Run)
+	 50 - m7b_growth_receiver_gpu (Not Run)
+	 51 - m7b_growth_motion_gpu (Not Run)
+	 52 - coverage_mips_cpu (Not Run)
+	 53 - coverage_mips_gpu (Not Run)
+	 54 - foliage_mips_gpu (Not Run)
+	 55 - gpu_readback (Not Run)
+	 56 - png_policy (Not Run)
+	 57 - material_rejections (Not Run)
+	 58 - materials (Not Run)
+	 59 - present_textured (Not Run)
+	 60 - glb_fixture (Not Run)
+	 61 - present_asset (Not Run)
+	 62 - scene_math (Not Run)
+	 63 - present_scene (Not Run)
+Errors while running CTest

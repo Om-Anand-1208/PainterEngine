@@ -18,7 +18,7 @@ python3 - "$stage/assets" <<'PYCODE'
 import json, hashlib, shutil, sys
 from pathlib import Path
 root=Path(sys.argv[1]); manifest=root/'asset-manifest.json'; d=json.loads(manifest.read_text())
-for name, source in [('shaders/hud.vert.spv','build/android-arm64/shaders/hud.vert.spv'),('shaders/hud.frag.spv','build/android-arm64/shaders/hud.frag.spv'),('scenes/pool-courtyard.glb','assets/demo/m8b/pool-courtyard.glb')]:
+for name, source in [('shaders/hud.vert.spv','build/android-arm64/shaders/hud.vert.spv'),('shaders/hud.frag.spv','build/android-arm64/shaders/hud.frag.spv'),('shaders/composite.vert.spv','build/android-arm64/shaders/composite.vert.spv'),('shaders/composite.frag.spv','build/android-arm64/shaders/composite.frag.spv'),('scenes/pool-courtyard.glb','assets/demo/m8b/pool-courtyard.glb')]:
     dest=root/name; shutil.copyfile(source,dest); data=dest.read_bytes()
     d['files'].append({'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
 d['files'].sort(key=lambda x:x['path']); manifest.write_text(json.dumps(d,indent=2)+'\n')
@@ -52,7 +52,7 @@ python3 tasks/m8_mobile_code/apk_audit.py "$out/PainterEngine-mobile-debug.apk"
 python3 - "$out/PainterEngine-mobile-debug.apk" <<'PYCODE'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as z:
-    for path in ('assets/shaders/hud.vert.spv','assets/shaders/hud.frag.spv','assets/scenes/pool-courtyard.glb'):
+    for path in ('assets/shaders/hud.vert.spv','assets/shaders/hud.frag.spv','assets/shaders/composite.vert.spv','assets/shaders/composite.frag.spv','assets/scenes/pool-courtyard.glb'):
         if path not in z.namelist() or not z.read(path): raise SystemExit('Missing exploration asset: '+path)
     if 'assets/scenes/mannequin.glb' in z.namelist(): raise SystemExit('Unexpected retired mannequin')
 print('FPS exploration APK assets present; mannequin absent')

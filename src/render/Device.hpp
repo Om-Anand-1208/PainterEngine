@@ -21,6 +21,8 @@ public:
     uint32_t graphicsFamily{}, presentFamily{};
     VkQueue graphics{}, present{};
     bool presentFences{};
+    bool displayTiming{};
+    PFN_vkGetPastPresentationTimingGOOGLE getPastPresentationTiming{};
 
 private:
     VkDebugUtilsMessengerEXT messenger_{};

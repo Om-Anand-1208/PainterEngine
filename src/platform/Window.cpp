@@ -85,6 +85,17 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
         switch (event.type) {
 #ifdef __ANDROID__
         case SDL_EVENT_FINGER_DOWN:
+            if (qualityEnabled_ && !appSuspended_.load()) {
+                const auto id=static_cast<std::int64_t>(event.tfinger.fingerID);
+                auto action=painter::quality::hit(event.tfinger.x,event.tfinger.y,qualityOpen_);
+                if(qualityOpen_ || action==painter::quality::Action::open) {
+                    if(menuFingers_.size()<32)menuFingers_.insert(id);
+                    if(action==painter::quality::Action::open){cancelMobileInput();qualityOpen_=true;}
+                    else if(action==painter::quality::Action::close){cancelMobileInput();qualityOpen_=false;}
+                    else if(action!=painter::quality::Action::none)qualityAction_=action;
+                    break;
+                }
+            }
             if (!appSuspended_.load() && (!touchDevice_ || *touchDevice_ == event.tfinger.touchID)) {
                 touchDevice_=event.tfinger.touchID;
                 if (exploration_) exploreTouch_.down(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
@@ -92,12 +103,14 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
             }
             break;
         case SDL_EVENT_FINGER_MOTION:
+            if (qualityOpen_ || menuFingers_.contains(static_cast<std::int64_t>(event.tfinger.fingerID))) break;
             if (!appSuspended_.load() && touchDevice_ && *touchDevice_ == event.tfinger.touchID) {
                 if (exploration_) exploreTouch_.motion(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
                 else touch_.motion(static_cast<std::int64_t>(event.tfinger.fingerID),{event.tfinger.x,event.tfinger.y});
             }
             break;
         case SDL_EVENT_FINGER_UP:
+            if(menuFingers_.erase(static_cast<std::int64_t>(event.tfinger.fingerID)) || qualityOpen_) break;
             if (touchDevice_ && *touchDevice_ == event.tfinger.touchID) {
                 if (exploration_) exploreTouch_.up(static_cast<std::int64_t>(event.tfinger.fingerID));
                 else touch_.up(static_cast<std::int64_t>(event.tfinger.fingerID));
@@ -106,7 +119,7 @@ bool Window::poll(bool& resized, bool suspended, CameraInput& input) {
         case SDL_EVENT_FINGER_CANCELED:
         case SDL_EVENT_WILL_ENTER_BACKGROUND:
         case SDL_EVENT_DID_ENTER_BACKGROUND:
-            cancelMobileInput(); break;
+            cancelMobileInput(); menuFingers_.clear(); break;
         case SDL_EVENT_DID_ENTER_FOREGROUND:
             cancelMobileInput(); resized=true; break;
 #endif

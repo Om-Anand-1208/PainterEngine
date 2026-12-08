@@ -132,6 +132,9 @@ void Device::initialize(const Window& window, [[maybe_unused]] std::atomic_uint&
         graphicsFamily = queues->graphics;
         presentFamily = queues->present;
         presentFences = surfaceMaintenance && hasExtension(supported, VK_EXT_SWAPCHAIN_MAINTENANCE_1_EXTENSION_NAME);
+#ifdef __ANDROID__
+        displayTiming=hasExtension(supported,VK_GOOGLE_DISPLAY_TIMING_EXTENSION_NAME);
+#endif
     }
     if (!physical) throw std::runtime_error("No Vulkan 1.1 device with graphics, presentation and a usable swapchain");
 
@@ -147,6 +150,7 @@ void Device::initialize(const Window& window, [[maybe_unused]] std::atomic_uint&
     }
 
     std::vector<const char*> required{VK_KHR_SWAPCHAIN_EXTENSION_NAME};
+    if(displayTiming)required.push_back(VK_GOOGLE_DISPLAY_TIMING_EXTENSION_NAME);
     VkDeviceCreateInfo info{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
     VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT maintenance{
         VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_EXT};
@@ -165,6 +169,10 @@ void Device::initialize(const Window& window, [[maybe_unused]] std::atomic_uint&
     info.enabledExtensionCount = static_cast<uint32_t>(required.size());
     info.ppEnabledExtensionNames = required.data();
     check(vkCreateDevice(physical, &info, nullptr, &logical), "create logical device");
+    if(displayTiming){
+        getPastPresentationTiming=reinterpret_cast<PFN_vkGetPastPresentationTimingGOOGLE>(vkGetDeviceProcAddr(logical,"vkGetPastPresentationTimingGOOGLE"));
+        if(!getPastPresentationTiming)displayTiming=false;
+    }
     vkGetDeviceQueue(logical, graphicsFamily, 0, &graphics);
     vkGetDeviceQueue(logical, presentFamily, 0, &present);
     VkPhysicalDeviceProperties props;

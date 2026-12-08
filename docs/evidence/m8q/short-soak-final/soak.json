@@ -1,0 +1,21 @@
+{
+  "requested_seconds": 60,
+  "samples": [],
+  "windows": [],
+  "completed": false,
+  "requested_config": {
+    "scene": "pool",
+    "style": "anime",
+    "effects": "all",
+    "explore": "on",
+    "quality": "medium",
+    "render_scale": null,
+    "fps_cap": 30
+  },
+  "apk_sha256": "b99732fc5e796b23f920533157640d5e5b9ab4e55c8cbebdcb248dbbc06d6183",
+  "installed_apk_sha256": "b99732fc5e796b23f920533157640d5e5b9ab4e55c8cbebdcb248dbbc06d6183",
+  "version_name": "0.1-experimental",
+  "boot_config": "scene=pool lighting=shadow art=standard atmosphere=daylight shadow=512 run=interactive explore=on",
+  "effect_config": "mode=all style=anime phase=animated",
+  "failure": "Missing applied quality/scale telemetry"
+}

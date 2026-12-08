@@ -2,6 +2,8 @@
 #include "scene/Glb.hpp"
 #include "scene/WaterValidation.hpp"
 #include "render/Renderer.hpp"
+#include "render/quality/quality.hpp"
+#include "render/quality/menu_adapter.hpp"
 #ifdef __ANDROID__
 #include "platform/mobile/vulkan_capabilities.hpp"
 #include "platform/mobile/android_log.hpp"
@@ -20,6 +22,7 @@
 #include <cstdlib>
 #include <cerrno>
 #include <string_view>
+#include <fstream>
 #ifdef __ANDROID__
 #include <cerrno>
 #include <cstdlib>
@@ -54,7 +57,20 @@ struct Options {
     bool localShadowFit{};
     bool animeDaylight{},clouds{},water{};
     std::optional<float> fixedPhase;
+    std::optional<painter::quality::Tier> quality;
+    std::optional<unsigned> scaleOverride, capOverride;
+    unsigned renderScale{100}, fpsCap{};
+    bool shadowSpecified{},forceComposite{},showOverlay{true};
 };
+
+void applyQuality(Options& options,painter::quality::Tier tier) {
+    if(options.painterly||options.hybrid)throw std::runtime_error("Quality presets require standard art mode");
+    auto preset=painter::quality::get(tier);options.quality=tier;options.renderScale=preset.scalePercent;
+    if(!options.shadowSpecified)options.shadowSize=preset.shadowSize;
+    options.clouds=options.environment.enabled && preset.clouds;
+    options.water=options.environment.enabled && preset.water && options.asset.filename()=="pool-courtyard.glb";
+    options.fpsCap=30;
+}
 
 Options parse(int argc, char** argv) {
     Options options;
@@ -68,6 +84,16 @@ Options parse(int argc, char** argv) {
             continue;
         }
 #endif
+        if (flag == "--quality" && i+1<argc) { options.quality=painter::quality::parse(argv[++i]); continue; }
+        if ((flag=="--render-scale" || flag=="--fps-cap") && i+1<argc) {
+            std::string_view value(argv[++i]);unsigned n{};
+            auto [end,error]=std::from_chars(value.data(),value.data()+value.size(),n);
+            if(error!=std::errc{}||end!=value.data()+value.size())throw std::runtime_error("Invalid quality number");
+            if(flag=="--render-scale"){if(n<50||n>100)throw std::runtime_error("Render scale must be 50..100");options.scaleOverride=n;}
+            else {if(n!=30&&n!=60)throw std::runtime_error("FPS cap must be 30 or 60");options.capOverride=n;}
+            continue;
+        }
+        if(flag=="--force-composite"){options.forceComposite=true;continue;}
         if (flag == "--shadow-fit" && i + 1 < argc) {
             std::string_view value(argv[++i]);
             if (value == "local") options.localShadowFit = true;
@@ -170,6 +196,7 @@ Options parse(int argc, char** argv) {
             std::string_view value(argv[++i]);
             auto [end,error]=std::from_chars(value.data(),value.data()+value.size(),options.shadowSize);
             if (error != std::errc{} || end != value.data()+value.size() || (options.shadowSize!=512 && options.shadowSize!=1024 && options.shadowSize!=2048)) throw std::runtime_error("Shadow size must be 512, 1024 or 2048");
+            options.shadowSpecified=true;
             continue;
         }
         if (flag == "--scene" && i + 1 < argc) {
@@ -180,7 +207,7 @@ Options parse(int argc, char** argv) {
             continue;
         }
         if (flag == "--help") {
-            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--daylight-style classic|anime] [--clouds on|off] [--water on|off] [--effect-phase 0..2pi] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
+            std::cout << "Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--quality low|medium|high|ultra] [--render-scale 50..100] [--fps-cap 30|60] [--environment off|daylight] [--daylight-style classic|anime] [--clouds on|off] [--water on|off] [--effect-phase 0..2pi] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]\n";
             std::exit(0);
         }
         if (flag == "--frames" && i + 1 < argc) {
@@ -188,8 +215,11 @@ Options parse(int argc, char** argv) {
             auto [end, error] = std::from_chars(value.data(), value.data() + value.size(), options.frames);
             if (error == std::errc{} && end == value.data() + value.size() && options.frames) continue;
         }
-        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--environment off|daylight] [--daylight-style classic|anime] [--clouds on|off] [--water on|off] [--effect-phase 0..2pi] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
+        throw std::runtime_error("Usage: painter_engine [--frames positive-integer] [--reverse-draw-order] [--asset PATH] [--courtyard-view overview|close|grazing|eye] [--foliage-view close|mid|far|grazing|front|side|back] [--foliage-mips ordinary|coverage] [--scene lighting|art] [--lighting legacy|lit|shadow] [--quality low|medium|high|ultra] [--render-scale 50..100] [--fps-cap 30|60] [--environment off|daylight] [--daylight-style classic|anime] [--clouds on|off] [--water on|off] [--effect-phase 0..2pi] [--fog-density 0..1] [--shadow-fit full|local] [--shadow-size 512|1024|2048] [--art standard|painterly|hybrid] [--art-profile neutral|stone|foliage|wood] [--art-view close|mid|far|grazing] [--art-sweep]");
     }
+    if(options.quality)applyQuality(options,*options.quality);
+    if(options.scaleOverride)options.renderScale=*options.scaleOverride;
+    if(options.capOverride)options.fpsCap=*options.capOverride;
     if (!options.foliageView.empty() && (options.asset.empty() || !options.courtyardView.empty())) throw std::runtime_error("Foliage view requires --asset and no courtyard view");
     if (!options.courtyardView.empty() && options.asset.empty()) throw std::runtime_error("Courtyard view requires --asset");
     if ((options.artViewSpecified || options.artSweep) && !options.artScene) throw std::runtime_error("Art view and sweep require --scene art");
@@ -208,6 +238,17 @@ Options parse(int argc, char** argv) {
 }
 
 void run(Options options, std::atomic_uint& validationErrors) {
+#ifdef __ANDROID__
+    const auto qualityFile=options.shaderDir.parent_path()/"quality.cfg";
+    if(options.explore && !options.quality && !options.scaleOverride && !options.capOverride && !options.painterly) {
+        std::ifstream f(qualityFile);std::string version,name;unsigned cap{},overlay{};
+        if(f>>version>>name>>cap>>overlay) {
+            try { if(version!="m8q1" || (cap!=30 && cap!=60) || overlay>1)throw std::invalid_argument("invalid saved quality");
+                applyQuality(options,painter::quality::parse(name));options.fpsCap=cap;options.showOverlay=overlay;
+            } catch(const std::exception&) { __android_log_write(ANDROID_LOG_WARN,"PainterEngine","Ignoring invalid saved quality settings"); }
+        }
+    }
+#endif
     const auto limit = options.frames;
     Camera camera;
     MeshRegistry registry;
@@ -332,12 +373,31 @@ void run(Options options, std::atomic_uint& validationErrors) {
     Window window(!limit);
 #ifdef __ANDROID__
     window.setExploration(options.explore);
+    window.enableQualityMenu(options.explore);
 #endif
     if (options.reverseDrawOrder) std::ranges::reverse(scene);
     std::cout << "SDL video driver: " << SDL_GetCurrentVideoDriver() << '\n';
 #ifdef __ANDROID__
     if (options.shaderDir.empty()) throw std::runtime_error("Missing APK shader directory");
     painter::mobile::PresentIntervals mobileIntervals(600);
+    painter::quality::Settings qualitySettings;
+    if(options.quality)qualitySettings.tier=*options.quality;
+    qualitySettings.fps=options.fpsCap ? options.fpsCap : 30;
+    qualitySettings.overlay=options.showOverlay;
+    double lastRenderMedian=-1;
+    std::vector<double> updateTimings;updateTimings.reserve(300);
+    auto logQuality=[&] {
+        auto name=options.quality ? painter::quality::names[static_cast<unsigned>(*options.quality)].data() : "custom";
+        __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_QUALITY tier=%s requested_scale=%u fps_cap=%u shadow=%u clouds=%d water=%d",name,options.renderScale,options.fpsCap,options.shadows?options.shadowSize:0,int(options.clouds),int(options.water));
+    };
+    auto saveQuality=[&] {
+        if(!options.quality)return;
+        auto temp=qualityFile;temp+=".tmp";
+        {std::ofstream f(temp,std::ios::trunc);if(!f)return;f<<"m8q1 "<<painter::quality::names[static_cast<unsigned>(*options.quality)]<<' '<<options.fpsCap<<' '<<int(qualitySettings.overlay)<<'\n';if(!f)return;}
+        std::error_code ec;std::filesystem::rename(temp,qualityFile,ec);
+        if(ec)__android_log_write(ANDROID_LOG_WARN,"PainterEngine","Failed to save quality settings");
+    };
+    logQuality();
     painter::explore::Session<Device,Renderer> session;
     painter::explore::Retry retry;
     unsigned generation=0, stableFrames=0;
@@ -353,7 +413,8 @@ void run(Options options, std::atomic_uint& validationErrors) {
             return device;
         }, [&](Device& device) {
             auto renderer = std::make_unique<Renderer>(device, options.shaderDir);
-            renderer->initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, options.explore);
+            renderer->initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, options.explore, options.renderScale, options.forceComposite);
+            renderer->setFpsCap(options.fpsCap);
             return renderer;
         });
         ++generation;
@@ -367,7 +428,8 @@ void run(Options options, std::atomic_uint& validationErrors) {
     if (!base) throw std::runtime_error(std::string("SDL_GetBasePath: ") + SDL_GetError());
     Renderer renderer(device, std::filesystem::path(base) / "shaders");
     const auto initializationStart=std::chrono::steady_clock::now();
-    renderer.initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems);
+    renderer.initialize(registry, materials, options.lighting, sceneLight, options.shadows ? options.shadowSize : 0, options.benchmark, options.painterly, options.hybrid, options.coverageMips, options.environment, shadowFitItems, false, options.renderScale, options.forceComposite);
+    renderer.setFpsCap(options.fpsCap);
     if(options.benchmark) std::cout << "Renderer initialization CPU ms " << std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-initializationStart).count() << "\n";
 #endif
     std::vector<double> cpuFrames;
@@ -375,19 +437,19 @@ void run(Options options, std::atomic_uint& validationErrors) {
     uint64_t presented = 0;
     bool suspended = false;
     auto previous = std::chrono::steady_clock::now();
+    std::chrono::steady_clock::time_point nextDeadline{};
     while (!limit || presented < limit) {
         bool resized = false;
         CameraInput input;
         if (!window.poll(resized, suspended, input)) break;
         const auto now = std::chrono::steady_clock::now();
-        const float seconds = suspended ? 0.0f : std::chrono::duration<float>(now - previous).count();
-        previous = now;
         auto pixels = window.drawableSize();
         bool zeroSize = !pixels.width || !pixels.height;
         if (zeroSize != suspended) std::cout << (zeroSize ? "Presentation suspended\n" : "Presentation resumed\n");
         resized = resized || suspended;
         suspended = zeroSize;
         if (suspended) {
+            nextDeadline={}; previous=now;
 #ifdef __ANDROID__
             mobileIntervals.resetClock();
 #endif
@@ -395,6 +457,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
         }
 #ifdef __ANDROID__
         if (!session) {
+            nextDeadline={};
             const double t=std::chrono::duration<double>(now.time_since_epoch()).count();
             if (!retry.ready(t,true)) { SDL_Delay(25); continue; }
             try { initializeSession(); }
@@ -414,7 +477,44 @@ void run(Options options, std::atomic_uint& validationErrors) {
             continue;
         }
 #endif
+        if(options.fpsCap && nextDeadline.time_since_epoch().count() && now<nextDeadline) {
+            auto ms=std::chrono::duration_cast<std::chrono::milliseconds>(nextDeadline-now).count();
+            SDL_Delay(static_cast<Uint32>(std::clamp<int64_t>(ms,1,8)));continue;
+        }
+        const float seconds=std::chrono::duration<float>(now-previous).count();previous=now;
 #ifdef __ANDROID__
+        const auto updateStart=std::chrono::steady_clock::now();
+        if(options.explore) {
+            auto action=window.takeQualityAction();
+            using painter::quality::Action;
+            if(action!=Action::none){
+                try {
+                    if(action==Action::automatic) {
+                        __android_log_write(ANDROID_LOG_INFO,"PainterEngine","Adaptive resolution unavailable until reliable work-timing validation");
+                    } else if(action==Action::overlay) {
+                        qualitySettings.overlay=!qualitySettings.overlay;options.showOverlay=qualitySettings.overlay;saveQuality();
+                    } else if(action==Action::fps30 || action==Action::fps60) {
+                        qualitySettings.fps=action==Action::fps30?30:60;options.fpsCap=qualitySettings.fps;session.renderer().setFpsCap(options.fpsCap);nextDeadline={};mobileIntervals.resetClock();mobileIntervals.clearSamples();updateTimings.clear();lastRenderMedian=-1;saveQuality();logQuality();
+                    } else if(action>=Action::low && action<=Action::ultra) {
+                        auto tier=static_cast<painter::quality::Tier>(static_cast<unsigned>(action)-static_cast<unsigned>(Action::low));
+                        auto preset=painter::quality::get(tier);
+                        if(options.painterly||options.hybrid)throw std::runtime_error("Quality menu requires standard art mode");
+                        bool water=options.environment.enabled && preset.water && options.asset.filename()=="pool-courtyard.glb";
+                        unsigned waterCount=0;
+                        if(water)for(const auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface") {validateWaterSurface(registry.at(item.mesh),item,materials.material(item.material));++waterCount;}
+                        if(water && waterCount!=1)throw std::runtime_error("Expected exactly one valid water surface");
+                        session.renderer().setShadowSize(options.shadows?preset.shadowSize:0);
+                        session.renderer().setScale(preset.scalePercent);
+                        for(auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface")item.water=water;
+                        options.quality=tier;qualitySettings.tier=tier;options.renderScale=preset.scalePercent;
+                        options.shadowSize=preset.shadowSize;options.clouds=options.environment.enabled&&preset.clouds;options.water=water;
+                        effects.clouds=options.clouds?1.f:0.f;effects.water=water?1.f:0.f;
+                        if(!options.fpsCap)options.fpsCap=30;qualitySettings.fps=options.fpsCap;session.renderer().setFpsCap(options.fpsCap);
+                        nextDeadline={};mobileIntervals.resetClock();mobileIntervals.clearSamples();updateTimings.clear();lastRenderMedian=-1;saveQuality();logQuality();
+                    }
+                } catch(const std::exception& e) { __android_log_print(ANDROID_LOG_ERROR,"PainterEngine","Quality change rejected: %s",e.what()); }
+            }
+        }
         std::span<const painter::explore::HudVertex> hudVertices;
         if (options.explore) {
             auto before=player.feet(); auto controls=window.explorationTouch().consume();
@@ -440,7 +540,13 @@ void run(Options options, std::atomic_uint& validationErrors) {
             if (controls.zoomLog != 0.f || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_ZOOM factor=%.5f fov=%.5f",player.zoom(),player.verticalFov());
             auto& touch=window.explorationTouch();
             hud.aspect=touch.layout().aspect; hud.rotation=session.renderer().surfaceRotation();
-            hud.build(touch,player.zoom()); hudVertices=hud.vertices;
+            if(window.qualityMenuOpen()) painter::quality::menu(hud,qualitySettings,options.quality.has_value(),options.fpsCap!=0,session.renderer().effectiveScale(),lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz());
+            else {
+                hud.build(touch,player.zoom());
+                hud.rect(.61f,.15f,.07f,.10f,{.035f,.045f,.06f,.72f});hud.text({.645f,.20f},"SET",.008f);
+                if(qualitySettings.overlay)painter::quality::overlay(hud,session.renderer().effectiveScale(),options.fpsCap,lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz());
+            }
+            hudVertices=hud.vertices;
         } else
 #endif
         if (!limit) camera.update(input, seconds);
@@ -453,6 +559,12 @@ void run(Options options, std::atomic_uint& validationErrors) {
         session.renderer().setEffects(effects);
 #else
         renderer.setEffects(effects);
+#endif
+#ifdef __ANDROID__
+        if(options.benchmark) {
+            double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-updateStart).count();updateTimings.push_back(ms);
+            if(updateTimings.size()>=300){painter::mobile::logFrameSummary("cpu_update",painter::mobile::summarize(updateTimings,options.fpsCap?1000.0/options.fpsCap:1000.0/30));updateTimings.clear();}
+        }
 #endif
         const auto frameStart=std::chrono::steady_clock::now();
 #ifdef __ANDROID__
@@ -479,12 +591,19 @@ void run(Options options, std::atomic_uint& validationErrors) {
         if (renderer.draw(pixels, resized, camera, scene)) {
 #endif
             ++presented;
+            if(options.fpsCap){
+                auto t=std::chrono::steady_clock::now();
+                auto period=std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::duration<double>(1.0/options.fpsCap));
+                if(nextDeadline.time_since_epoch().count()==0 || t>nextDeadline+period) nextDeadline=t;
+                nextDeadline+=period;
+            }
 #ifdef __ANDROID__
             if (presented > 30) {
                 using Millis=std::chrono::duration<double,std::milli>;
                 mobileIntervals.presented(Millis(std::chrono::steady_clock::now().time_since_epoch()).count());
                 if (mobileIntervals.samples().size()>=300) {
-                    painter::mobile::logFrameSummary("wall",painter::mobile::summarize(mobileIntervals.samples(),1000.0/30.0));
+                    auto summary=painter::mobile::summarize(mobileIntervals.samples(),options.fpsCap?1000.0/options.fpsCap:1000.0/30.0);
+                    lastRenderMedian=summary.median;painter::mobile::logFrameSummary("wall",summary);
                     mobileIntervals.clearSamples();
                 }
             }
