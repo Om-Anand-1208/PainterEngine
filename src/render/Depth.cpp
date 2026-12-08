@@ -1,5 +1,6 @@
 #include "render/Depth.hpp"
 #include "render/Buffer.hpp"
+#include "render/quality/scaled_target.hpp"
 
 VkFormat selectDepthFormat(VkPhysicalDevice gpu) {
     for (auto format : {VK_FORMAT_D32_SFLOAT, VK_FORMAT_D16_UNORM}) {
@@ -39,24 +40,31 @@ void DepthAttachment::create(const Device& device, VkExtent2D extent, VkFormat f
     info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
     info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
     check(vkCreateImage(device.logical, &info, nullptr, &image), "create depth image");
+    painter::quality::failStep();
 
     VkMemoryRequirements req;
     vkGetImageMemoryRequirements(device.logical, image, &req);
+    bytes=req.size;
     VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
     alloc.allocationSize = req.size;
-    alloc.memoryTypeIndex = memoryType(device, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+    try { alloc.memoryTypeIndex = memoryType(device, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT); }
+    catch(const std::runtime_error& e) { throw painter::quality::QualityUnavailable(e.what()); }
     check(vkAllocateMemory(device.logical, &alloc, nullptr, &memory), "allocate depth memory");
+    painter::quality::failStep();
     check(vkBindImageMemory(device.logical, image, memory, 0), "bind depth image");
+    painter::quality::failStep();
     VkImageViewCreateInfo viewInfo{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
     viewInfo.image = image;
     viewInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
     viewInfo.format = format;
     viewInfo.subresourceRange = {VK_IMAGE_ASPECT_DEPTH_BIT, 0, 1, 0, 1};
     check(vkCreateImageView(device.logical, &viewInfo, nullptr, &view), "create depth view");
+    painter::quality::failStep();
 }
 
 void DepthAttachment::destroy(VkDevice device) {
     vkDestroyImageView(device, view, nullptr);
     vkDestroyImage(device, image, nullptr);
     vkFreeMemory(device, memory, nullptr);
+    view={};image={};memory={};bytes=0;
 }

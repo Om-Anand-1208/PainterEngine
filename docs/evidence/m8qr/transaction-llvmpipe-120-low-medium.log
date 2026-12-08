@@ -1,0 +1,18 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Texture image allocation bytes: 256
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+WSI generation 1
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+PASS production depth winner, order and native HUD pixel
+Candidate scaled scene: 1040x585, requested image allocation bytes 9784320
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+Candidate scaled scene: 1040x585, requested image allocation bytes 9784320
+low->medium failpoint=1 retained_frames=120 readback=identical retry=pass wsi=1
+low->medium failure_stages=1
+PASS production failures=1 retained_frames_each=120 WSI=1
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates

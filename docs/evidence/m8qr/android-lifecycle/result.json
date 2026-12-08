@@ -1,0 +1,9 @@
+{
+  "cycles": [],
+  "initial_thermal": {
+    "thermal_status": 0,
+    "battery_c": 26.0
+  },
+  "synthetic_zoom": "factor=2.00000 fov=27.41001",
+  "failure": "Quality change replaced WSI or did not commit"
+}

@@ -12,6 +12,7 @@ public:
     void record(VkCommandBuffer cmd,size_t frame,const glm::mat4& projection,const MeshBuffers& meshes,std::span<const DrawItem> items,const Textures& textures) const;
     VkDescriptorSetLayout descriptorLayout() const { return descriptorLayout_; }
     VkDescriptorSet descriptor(size_t frame) const { return sets_.at(frame); }
+    VkDeviceSize allocationBytes() const { return maps_.allocationBytes(); }
 #ifdef PAINTER_TESTS
     VkImage diagnosticImage(size_t frame) const { return maps_.image(frame); }
     VkFormat diagnosticFormat() const { return maps_.format(); }

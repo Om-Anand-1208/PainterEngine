@@ -1,0 +1,134 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Texture image allocation bytes: 4112
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+WSI generation 1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=25 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=26 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=27 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=28 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=29 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=30 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=31 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=32 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=33 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=34 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=35 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=36 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=37 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=38 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=39 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=40 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=41 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=42 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=43 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=44 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=45 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=46 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=47 retained_frames=120 retry=pass wsi=1
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+ultra->low failpoint=48 retained_frames=120 retry=pass wsi=1
+ultra->low failure_stages=24
+PASS production failures=24 retained_frames_each=120 WSI=1
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates

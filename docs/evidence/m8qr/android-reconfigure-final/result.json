@@ -1,0 +1,35 @@
+{
+  "transitions": [
+    {
+      "tier": "ultra",
+      "wsi_generation": 1,
+      "host_touch_to_observed_commit_ms": 1198.98,
+      "pss_before_kib": 89564,
+      "pss_after_kib": 156222
+    },
+    {
+      "tier": "low",
+      "wsi_generation": 1,
+      "host_touch_to_observed_commit_ms": 1147.11,
+      "pss_before_kib": 156578,
+      "pss_after_kib": 114034
+    },
+    {
+      "tier": "medium",
+      "wsi_generation": 1,
+      "host_touch_to_observed_commit_ms": 1168.85,
+      "pss_before_kib": 113990,
+      "pss_after_kib": 110122
+    }
+  ],
+  "start_thermal": {
+    "status": 0,
+    "battery_c": 28.0
+  },
+  "end_thermal": {
+    "status": 0,
+    "battery_c": 28.0
+  },
+  "passed": true,
+  "preference_restored": true
+}

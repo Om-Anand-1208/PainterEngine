@@ -19,6 +19,17 @@ public:
     bool draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items, std::span<const painter::explore::HudVertex> hud = {});
     int surfaceRotation() const { if (!swapchain_) return 0; auto t=swapchain_->transform(); return t==VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ? 90 : t==VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR ? 180 : t==VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR ? 270 : 0; }
     void setEffects(m8b::Effects e) { effects_=m8b::validated(e); }
+    void applyRenderQuality(unsigned percent, uint32_t shadowSize);
+    bool qualityChangeReady() const { return swapchain_ && !recreate_; }
+    uint64_t wsiGeneration() const { return swapchain_ ? swapchain_->generation() : 0; }
+    unsigned requestedScale() const { return scale_; }
+    uint32_t shadowSize() const { return shadowSize_; }
+    double lastQualityMs() const { return lastQualityMs_; }
+    VkDeviceSize lastQualityImagePeakBytes() const { return lastQualityImagePeakBytes_; }
+#ifdef PAINTER_TESTS
+    void requestDiagnosticCapture() { captureRequested_=true; }
+    std::vector<uint8_t> readDiagnosticCapture();
+#endif
     void setScale(unsigned percent);
     void setFpsCap(unsigned cap);
     double lastGpuMs() const { return lastGpuMs_; }
@@ -39,6 +50,10 @@ private:
         Buffer hudBuffer;
         VkDescriptorSet cameraSet{};
         bool timestampPending{};
+#ifdef PAINTER_TESTS
+        std::unique_ptr<Buffer> capture;
+        size_t captureBytes{};
+#endif
     };
     const Device& device_;
     std::filesystem::path shaderDir_;
@@ -60,6 +75,8 @@ private:
     unsigned scale_{100};
     bool forceComposite_{};
     uint32_t shadowSize_{};
+    double lastQualityMs_{};
+    VkDeviceSize lastQualityImagePeakBytes_{};
     unsigned fpsCap_{};
     double lastGpuMs_{-1};
     LightConfig light_{};
@@ -76,4 +93,8 @@ private:
     std::array<std::vector<double>,5> hostTimings_;
 #endif
     void collectTiming(size_t frame);
+#ifdef PAINTER_TESTS
+    bool captureRequested_{};
+    size_t capturedSlot_{static_cast<size_t>(-1)};
+#endif
 };

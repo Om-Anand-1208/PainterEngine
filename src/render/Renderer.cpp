@@ -110,7 +110,9 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     }
     glm::mat4 lightViewProjection(1);
     if (shadow_) lightViewProjection=shadowProjection(*registry_, shadowFitItems_.empty() ? items : std::span<const DrawItem>(shadowFitItems_), light_.direction);
-    if (resized || recreate_) {
+    if (!swapchain_ || resized || recreate_) {
+        // A failed replacement must leave the next frame in the recreation path.
+        recreate_ = true;
         if (swapchain_) {
             waitIdle();
             swapchain_.reset();
@@ -153,6 +155,17 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     auto fenceDone=HostClock::now();
 #endif
     collectTiming(nextFrame_);
+#ifdef PAINTER_TESTS
+    if(captureRequested_) {
+        if(!swapchain_->supportsReadback())throw std::runtime_error("Swapchain readback unavailable");
+        const size_t bytes=size_t(extent.width)*extent.height*4;
+        if(!frame.capture || frame.captureBytes!=bytes){
+            frame.capture=std::make_unique<Buffer>();
+            frame.capture->create(device_,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT);
+            frame.captureBytes=bytes;
+        }
+    }
+#endif
     if (!hud.empty()) {
         if (!hud_ || hud.size()>8192) throw std::runtime_error("Invalid HUD vertices");
         frame.hudBuffer.write(std::as_bytes(hud));
@@ -187,6 +200,9 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     if (shadow_) shadow_->record(frame.cmd, nextFrame_, lightViewProjection, meshes_, items, textures_);
     if(queryPool_)vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,queryPool_,queryBase+1);
     swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE, hud.empty() ? VK_NULL_HANDLE : frame.hudBuffer.handle(), static_cast<uint32_t>(hud.size())}, nextFrame_, queryPool_,queryBase);
+#ifdef PAINTER_TESTS
+    if(captureRequested_)swapchain_->copyForReadback(frame.cmd,image,frame.capture->handle());
+#endif
     check(vkEndCommandBuffer(frame.cmd), "end command buffer");
 #ifdef __ANDROID__
     auto recordDone=HostClock::now();
@@ -214,6 +230,9 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     auto submitStart=HostClock::now();
 #endif
     check(vkQueueSubmit(device_.graphics, 1, &submit, frame.submitted), "submit scene");
+#ifdef PAINTER_TESTS
+    if(captureRequested_){capturedSlot_=nextFrame_;captureRequested_=false;}
+#endif
 #ifdef __ANDROID__
     auto submitDone=HostClock::now();
 #endif
@@ -237,6 +256,18 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     nextFrame_ = (nextFrame_ + 1) % frames_.size();
     return presented != VK_ERROR_OUT_OF_DATE_KHR;
 }
+
+#ifdef PAINTER_TESTS
+std::vector<uint8_t> Renderer::readDiagnosticCapture() {
+    if(capturedSlot_>=frames_.size())throw std::logic_error("No diagnostic capture");
+    auto& frame=frames_[capturedSlot_];
+    check(vkWaitForFences(device_.logical,1,&frame.submitted,VK_TRUE,UINT64_MAX),"wait for capture");
+    std::vector<uint8_t> bytes(frame.captureBytes);
+    frame.capture->read(std::as_writable_bytes(std::span(bytes)));
+    capturedSlot_=static_cast<size_t>(-1);
+    return bytes;
+}
+#endif
 
 void Renderer::collectTiming(size_t slot) {
     auto& frame=frames_[slot];
@@ -274,10 +305,32 @@ void Renderer::reportTimings() {
     std::cout << "GPU timing: warmup 30, samples " << timings_.size() << ", median ms " << timings_[timings_.size()/2]
               << ", p95 ms " << timings_[(timings_.size()-1)*95/100] << ", valid bits " << timestampBits_ << ", period ns " << timestampPeriod_ << '\n';
 }
-void Renderer::setScale(unsigned percent) {
+void Renderer::applyRenderQuality(unsigned percent,uint32_t size) {
+    const auto started=std::chrono::steady_clock::now();
     if(percent<50||percent>100)throw std::invalid_argument("Render scale must be 50..100");
-    if(percent!=scale_){scale_=percent;recreate_=true;resetTimingWindows();}
+    if(size!=0 && size!=512 && size!=1024 && size!=2048)throw std::invalid_argument("Invalid shadow size");
+    if(size && selectShadowFormat(device_.physical,size)==VK_FORMAT_UNDEFINED)throw std::invalid_argument("Requested shadow format unsupported");
+    if(percent==scale_ && size==shadowSize_){lastQualityMs_=0;lastQualityImagePeakBytes_=0;return;}
+    if(!swapchain_ || recreate_)throw painter::quality::QualityUnavailable("Quality change unavailable during surface recreation");
+    const bool changeShadow=size!=shadowSize_;
+    std::unique_ptr<ShadowPass> candidate;
+    if(changeShadow && size){candidate=std::make_unique<ShadowPass>(device_);candidate->initialize(size,shaderDir_);}
+    const auto oldShadowBytes=shadow_?shadow_->allocationBytes():0;
+    const auto candidateShadowBytes=candidate?candidate->allocationBytes():0;
+    const auto* selected=changeShadow?candidate.get():shadow_.get();
+    // No acquired image or frame recording at this call site. Do not retire WSI.
+    waitIdle();
+    swapchain_->reconfigure(cameraLayout_,textures_.layout(),shaderDir_,lighting_,
+        selected?selected->descriptorLayout():VK_NULL_HANDLE,painterly_,hybrid_,environment_.enabled,hud_,percent,forceComposite_);
+    const auto peakImageBytes=swapchain_->lastPeakRenderBytes()+oldShadowBytes+candidateShadowBytes;
+    // Old render resources have already been destroyed; only now release old shadow.
+    if(changeShadow)shadow_.swap(candidate);
+    scale_=percent;shadowSize_=size;
+    resetTimingWindows();
+    lastQualityImagePeakBytes_=peakImageBytes;
+    lastQualityMs_=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-started).count();
 }
+void Renderer::setScale(unsigned percent) { applyRenderQuality(percent,shadowSize_); }
 void Renderer::resetTimingWindows() {
     timingCount_=0;lastGpuMs_=-1;timings_.clear();
     if(swapchain_)swapchain_->resetDisplayTiming();
@@ -291,13 +344,7 @@ void Renderer::setFpsCap(unsigned cap) {
     if(cap!=0 && cap!=30 && cap!=60)throw std::invalid_argument("Invalid FPS cap");
     if(cap!=fpsCap_){fpsCap_=cap;resetTimingWindows();}
 }
-void Renderer::setShadowSize(uint32_t size) {
-    if(size==shadowSize_)return;
-    if(size!=0 && size!=512 && size!=1024 && size!=2048)throw std::invalid_argument("Invalid shadow size");
-    std::unique_ptr<ShadowPass> replacement;
-    if(size){replacement=std::make_unique<ShadowPass>(device_);replacement->initialize(size,shaderDir_);}
-    waitIdle();swapchain_.reset();shadow_.swap(replacement);shadowSize_=size;recreate_=true;resetTimingWindows();
-}
+void Renderer::setShadowSize(uint32_t size) { applyRenderQuality(scale_,size); }
 void Renderer::waitIdle() {
     check(vkDeviceWaitIdle(device_.logical), "drain device");
     if (swapchain_) swapchain_->waitForPresents();

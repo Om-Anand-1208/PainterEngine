@@ -1,0 +1,87 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Texture image allocation bytes: 4112
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+WSI generation 1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=25 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=26 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=27 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=28 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=29 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=30 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=31 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=32 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=33 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=34 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=35 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=36 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=37 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=38 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=39 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=40 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=41 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=42 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=43 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=44 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=45 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=46 retained_frames=120 readback=identical retry=pass wsi=1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Candidate scaled scene: 1040x585, requested image allocation bytes 11518944
+low->medium failpoint=47 retained_frames=120 readback=identical retry=pass wsi=1
+low->medium failure_stages=23
+PASS production failures=23 retained_frames_each=120 WSI=1
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates

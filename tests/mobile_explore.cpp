@@ -26,7 +26,7 @@ int main(){
         t.resize(aspect);Hud h(aspect,rot);h.build(t,3);painter::quality::overlay(h,100,60,99.9,99.9,60);
         req(h.vertices.size()<=8192,"quality overlay vertex capacity");
         painter::quality::Settings s;for(auto tier:{painter::quality::Tier::low,painter::quality::Tier::medium,painter::quality::Tier::high,painter::quality::Tier::ultra}){
-            s.tier=tier;painter::quality::menu(h,s,true,true,100,99.9,99.9,60);req(h.vertices.size()<=8192&&h.vertices.size()%3==0,"quality menu vertex capacity");
+            s.tier=tier;painter::quality::menu(h,s,true,true,100,99.9,99.9,60,"CHANGE FAILED");req(h.vertices.size()<=8192&&h.vertices.size()%3==0,"quality menu vertex capacity");
         }
     }
     t.resize(1600.f/720);Hud normal(t.layout().aspect,0),rotated(t.layout().aspect,90);normal.build(t,1);rotated.build(t,1);

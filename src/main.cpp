@@ -384,18 +384,22 @@ void run(Options options, std::atomic_uint& validationErrors) {
     if(options.quality)qualitySettings.tier=*options.quality;
     qualitySettings.fps=options.fpsCap ? options.fpsCap : 30;
     qualitySettings.overlay=options.showOverlay;
+    const char* qualityNotice=nullptr;
     double lastRenderMedian=-1;
     std::vector<double> updateTimings;updateTimings.reserve(300);
     auto logQuality=[&] {
         auto name=options.quality ? painter::quality::names[static_cast<unsigned>(*options.quality)].data() : "custom";
         __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_QUALITY tier=%s requested_scale=%u fps_cap=%u shadow=%u clouds=%d water=%d",name,options.renderScale,options.fpsCap,options.shadows?options.shadowSize:0,int(options.clouds),int(options.water));
     };
-    auto saveQuality=[&] {
-        if(!options.quality)return;
+    auto saveQuality=[&]() noexcept {
+      try {
+        if(!options.quality)return true;
         auto temp=qualityFile;temp+=".tmp";
-        {std::ofstream f(temp,std::ios::trunc);if(!f)return;f<<"m8q1 "<<painter::quality::names[static_cast<unsigned>(*options.quality)]<<' '<<options.fpsCap<<' '<<int(qualitySettings.overlay)<<'\n';if(!f)return;}
+        {std::ofstream f(temp,std::ios::trunc);if(!f)return false;f<<"m8q1 "<<painter::quality::names[static_cast<unsigned>(*options.quality)]<<' '<<options.fpsCap<<' '<<int(qualitySettings.overlay)<<'\n';f.flush();if(!f)return false;}
         std::error_code ec;std::filesystem::rename(temp,qualityFile,ec);
         if(ec)__android_log_write(ANDROID_LOG_WARN,"PainterEngine","Failed to save quality settings");
+        return !ec;
+      } catch(...) { __android_log_write(ANDROID_LOG_WARN,"PainterEngine","Failed to save quality settings");return false; }
     };
     logQuality();
     painter::explore::Session<Device,Renderer> session;
@@ -435,9 +439,22 @@ void run(Options options, std::atomic_uint& validationErrors) {
     std::vector<double> cpuFrames;
 
     uint64_t presented = 0;
+    unsigned wsiAllocationRetries=0;
     bool suspended = false;
     auto previous = std::chrono::steady_clock::now();
     std::chrono::steady_clock::time_point nextDeadline{};
+#ifdef __ANDROID__
+    auto recoverSurface=[&](const VulkanError& e) {
+        __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY generation=%u result=%d stage=%s",generation,int(e.result),e.what());
+        __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_PHASE event=surface_loss value=%.6f",effects.phase);
+        if (options.explore) { auto p=player.pose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=surface_loss view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
+        window.cancelMobileInput();mobileIntervals.resetClock();mobileIntervals.clearSamples();
+        session.reset();stableFrames=0;
+        retry.lost(std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count());
+        if(retry.exhausted())throw std::runtime_error("Surface recovery retries exhausted");
+        previous=std::chrono::steady_clock::now();nextDeadline={};
+    };
+#endif
     while (!limit || presented < limit) {
         bool resized = false;
         CameraInput input;
@@ -492,27 +509,38 @@ void run(Options options, std::atomic_uint& validationErrors) {
                     if(action==Action::automatic) {
                         __android_log_write(ANDROID_LOG_INFO,"PainterEngine","Adaptive resolution unavailable until reliable work-timing validation");
                     } else if(action==Action::overlay) {
-                        qualitySettings.overlay=!qualitySettings.overlay;options.showOverlay=qualitySettings.overlay;saveQuality();
+                        qualitySettings.overlay=!qualitySettings.overlay;options.showOverlay=qualitySettings.overlay;qualityNotice=saveQuality()?nullptr:"SAVE FAILED";
                     } else if(action==Action::fps30 || action==Action::fps60) {
-                        qualitySettings.fps=action==Action::fps30?30:60;options.fpsCap=qualitySettings.fps;session.renderer().setFpsCap(options.fpsCap);nextDeadline={};mobileIntervals.resetClock();mobileIntervals.clearSamples();updateTimings.clear();lastRenderMedian=-1;saveQuality();logQuality();
+                        qualitySettings.fps=action==Action::fps30?30:60;options.fpsCap=qualitySettings.fps;session.renderer().setFpsCap(options.fpsCap);nextDeadline={};mobileIntervals.resetClock();mobileIntervals.clearSamples();updateTimings.clear();lastRenderMedian=-1;qualityNotice=saveQuality()?nullptr:"SAVE FAILED";logQuality();
                     } else if(action>=Action::low && action<=Action::ultra) {
                         auto tier=static_cast<painter::quality::Tier>(static_cast<unsigned>(action)-static_cast<unsigned>(Action::low));
                         auto preset=painter::quality::get(tier);
-                        if(options.painterly||options.hybrid)throw std::runtime_error("Quality menu requires standard art mode");
+                        if(options.painterly||options.hybrid)throw std::invalid_argument("Quality menu requires standard art mode");
+                        if(resized || !session.renderer().qualityChangeReady())throw std::invalid_argument("Quality change deferred during surface recreation");
                         bool water=options.environment.enabled && preset.water && options.asset.filename()=="pool-courtyard.glb";
                         unsigned waterCount=0;
                         if(water)for(const auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface") {validateWaterSurface(registry.at(item.mesh),item,materials.material(item.material));++waterCount;}
-                        if(water && waterCount!=1)throw std::runtime_error("Expected exactly one valid water surface");
-                        session.renderer().setShadowSize(options.shadows?preset.shadowSize:0);
-                        session.renderer().setScale(preset.scalePercent);
+                        if(water && waterCount!=1)throw std::invalid_argument("Expected exactly one valid water surface");
+                        session.renderer().applyRenderQuality(preset.scalePercent,options.shadows?preset.shadowSize:0);
                         for(auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface")item.water=water;
                         options.quality=tier;qualitySettings.tier=tier;options.renderScale=preset.scalePercent;
                         options.shadowSize=preset.shadowSize;options.clouds=options.environment.enabled&&preset.clouds;options.water=water;
                         effects.clouds=options.clouds?1.f:0.f;effects.water=water?1.f:0.f;
                         if(!options.fpsCap)options.fpsCap=30;qualitySettings.fps=options.fpsCap;session.renderer().setFpsCap(options.fpsCap);
-                        nextDeadline={};mobileIntervals.resetClock();mobileIntervals.clearSamples();updateTimings.clear();lastRenderMedian=-1;saveQuality();logQuality();
+                        nextDeadline={};mobileIntervals.resetClock();mobileIntervals.clearSamples();updateTimings.clear();lastRenderMedian=-1;qualityNotice=saveQuality()?nullptr:"SAVE FAILED";logQuality();
+                        __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_QUALITY_COMMIT wsi=%llu cpu_ms=%.3f image_peak_bytes=%llu",static_cast<unsigned long long>(session.renderer().wsiGeneration()),session.renderer().lastQualityMs(),static_cast<unsigned long long>(session.renderer().lastQualityImagePeakBytes()));
                     }
-                } catch(const std::exception& e) { __android_log_print(ANDROID_LOG_ERROR,"PainterEngine","Quality change rejected: %s",e.what()); }
+                } catch(const VulkanError& e) {
+                    if(e.result==VK_ERROR_SURFACE_LOST_KHR){recoverSurface(e);continue;}
+                    if(e.result!=VK_ERROR_OUT_OF_HOST_MEMORY && e.result!=VK_ERROR_OUT_OF_DEVICE_MEMORY && e.result!=VK_ERROR_OUT_OF_POOL_MEMORY && e.result!=VK_ERROR_FRAGMENTED_POOL && e.result!=VK_ERROR_FORMAT_NOT_SUPPORTED && e.result!=VK_ERROR_TOO_MANY_OBJECTS)throw;
+                    qualityNotice="CHANGE FAILED";__android_log_print(ANDROID_LOG_ERROR,"PainterEngine","Quality change rejected: %s",e.what());
+                } catch(const std::bad_alloc& e) {
+                    qualityNotice="CHANGE FAILED";__android_log_print(ANDROID_LOG_ERROR,"PainterEngine","Quality change rejected: %s",e.what());
+                } catch(const painter::quality::QualityUnavailable& e) {
+                    qualityNotice="CHANGE FAILED";__android_log_print(ANDROID_LOG_WARN,"PainterEngine","Quality change rejected: %s",e.what());
+                } catch(const std::invalid_argument& e) {
+                    qualityNotice="CHANGE FAILED";__android_log_print(ANDROID_LOG_WARN,"PainterEngine","Quality change rejected: %s",e.what());
+                }
             }
         }
         std::span<const painter::explore::HudVertex> hudVertices;
@@ -540,7 +568,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             if (controls.zoomLog != 0.f || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_ZOOM factor=%.5f fov=%.5f",player.zoom(),player.verticalFov());
             auto& touch=window.explorationTouch();
             hud.aspect=touch.layout().aspect; hud.rotation=session.renderer().surfaceRotation();
-            if(window.qualityMenuOpen()) painter::quality::menu(hud,qualitySettings,options.quality.has_value(),options.fpsCap!=0,session.renderer().effectiveScale(),lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz());
+            if(window.qualityMenuOpen()) painter::quality::menu(hud,qualitySettings,options.quality.has_value(),options.fpsCap!=0,session.renderer().effectiveScale(),lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz(),qualityNotice);
             else {
                 hud.build(touch,player.zoom());
                 hud.rect(.61f,.15f,.07f,.10f,{.035f,.045f,.06f,.72f});hud.text({.645f,.20f},"SET",.008f);
@@ -571,24 +599,46 @@ void run(Options options, std::atomic_uint& validationErrors) {
         bool drawn=false;
         try { drawn=session.renderer().draw(pixels,resized,camera,scene,hudVertices); }
         catch (const VulkanError& e) {
+            if((e.result==VK_ERROR_OUT_OF_HOST_MEMORY || e.result==VK_ERROR_OUT_OF_DEVICE_MEMORY) && !session.renderer().wsiGeneration() && ++wsiAllocationRetries<=4) {
+                __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY stage=wsi_allocation attempt=%u result=%d",wsiAllocationRetries,int(e.result));
+                previous=std::chrono::steady_clock::now();nextDeadline={};SDL_Delay(150);continue;
+            }
             if (e.result != VK_ERROR_SURFACE_LOST_KHR) throw;
-            __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY generation=%u result=%d stage=%s",generation,int(e.result),e.what());
-            if (options.explore) { auto p=player.pose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=surface_loss view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
-            window.cancelMobileInput(); mobileIntervals.resetClock(); mobileIntervals.clearSamples();
-            session.reset(); stableFrames=0;
-            retry.lost(std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count());
-            if (retry.exhausted()) throw;
-            previous=std::chrono::steady_clock::now();
+            recoverSurface(e);
             continue;
+        } catch(const std::bad_alloc&) {
+            if(!session.renderer().wsiGeneration() && ++wsiAllocationRetries<=4) {
+                __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY stage=wsi_host_allocation attempt=%u",wsiAllocationRetries);
+                previous=std::chrono::steady_clock::now();nextDeadline={};SDL_Delay(150);continue;
+            }
+            throw;
         }
         if (drawn && ++stableFrames == 1) {
             __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SESSION generation=%u first_frame",generation);
+            __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_PHASE event=first_frame value=%.6f",effects.phase);
             if (options.explore) { auto p=player.pose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=first_frame view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
         }
         if (stableFrames == 60) retry.stable();
         if (drawn) {
+            wsiAllocationRetries=0;
 #else
-        if (renderer.draw(pixels, resized, camera, scene)) {
+        bool drawn=false;
+        try { drawn=renderer.draw(pixels, resized, camera, scene); }
+        catch(const VulkanError& e) {
+            if((e.result==VK_ERROR_OUT_OF_HOST_MEMORY || e.result==VK_ERROR_OUT_OF_DEVICE_MEMORY) && !renderer.wsiGeneration() && ++wsiAllocationRetries<=4) {
+                std::cerr << "WSI allocation retry " << wsiAllocationRetries << ": " << e.what() << '\n';
+                previous=std::chrono::steady_clock::now();nextDeadline={};SDL_Delay(150);continue;
+            }
+            throw;
+        } catch(const std::bad_alloc&) {
+            if(!renderer.wsiGeneration() && ++wsiAllocationRetries<=4) {
+                std::cerr << "WSI host allocation retry " << wsiAllocationRetries << '\n';
+                previous=std::chrono::steady_clock::now();nextDeadline={};SDL_Delay(150);continue;
+            }
+            throw;
+        }
+        if (drawn) {
+            wsiAllocationRetries=0;
 #endif
             ++presented;
             if(options.fpsCap){

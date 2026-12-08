@@ -5,6 +5,7 @@
 #include <memory>
 #include "render/Vulkan.hpp"
 namespace painter::quality {
+struct QualityUnavailable : std::runtime_error { using std::runtime_error::runtime_error; };
 #ifdef PAINTER_TESTS
 inline int diagnosticFailpoint=0;
 inline void failStep(){if(diagnosticFailpoint>0 && --diagnosticFailpoint==0)throw std::runtime_error("Injected quality resource failure");}
@@ -12,7 +13,7 @@ inline void failStep(){if(diagnosticFailpoint>0 && --diagnosticFailpoint==0)thro
 inline void failStep(){}
 #endif
 inline void vkcheck(VkResult r,const char* message){check(r,message);}
-inline uint32_t memoryType(VkPhysicalDevice physical,uint32_t bits,VkMemoryPropertyFlags flags){VkPhysicalDeviceMemoryProperties p{};vkGetPhysicalDeviceMemoryProperties(physical,&p);for(uint32_t i=0;i<p.memoryTypeCount;++i)if((bits&(1u<<i))&&(p.memoryTypes[i].propertyFlags&flags)==flags)return i;throw std::runtime_error("no memory type for scaled image");}
+inline uint32_t memoryType(VkPhysicalDevice physical,uint32_t bits,VkMemoryPropertyFlags flags){VkPhysicalDeviceMemoryProperties p{};vkGetPhysicalDeviceMemoryProperties(physical,&p);for(uint32_t i=0;i<p.memoryTypeCount;++i)if((bits&(1u<<i))&&(p.memoryTypes[i].propertyFlags&flags)==flags)return i;throw QualityUnavailable("no memory type for scaled image");}
 inline bool canSample(VkPhysicalDevice physical,VkFormat format){VkFormatProperties p{};vkGetPhysicalDeviceFormatProperties(physical,format,&p);constexpr VkFormatFeatureFlags need=VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT|VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT|VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;return (p.optimalTilingFeatures&need)==need;}
 struct Image {
  VkDevice device{};VkImage image{};VkDeviceMemory memory{};VkImageView view{};VkDeviceSize bytes{};
@@ -30,10 +31,10 @@ struct Target {
  explicit Target(VkDevice d):device(d),colour(d),depth(d){}Target(const Target&)=delete;Target& operator=(const Target&)=delete;
  ~Target(){if(framebuffer)vkDestroyFramebuffer(device,framebuffer,nullptr);}
  static std::unique_ptr<Target> make(VkPhysicalDevice physical,VkDevice device,VkExtent2D e,VkFormat c,VkFormat d,VkRenderPass pass){
-  if(!e.width||!e.height||!canSample(physical,c))throw std::runtime_error("unsupported scaled target");
+  if(!e.width||!e.height||!canSample(physical,c))throw QualityUnavailable("unsupported scaled target");
   VkImageFormatProperties properties{};
   vkcheck(vkGetPhysicalDeviceImageFormatProperties(physical,c,VK_IMAGE_TYPE_2D,VK_IMAGE_TILING_OPTIMAL,VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT|VK_IMAGE_USAGE_SAMPLED_BIT,0,&properties),"query scaled image format");
-  if(e.width>properties.maxExtent.width||e.height>properties.maxExtent.height)throw std::runtime_error("scaled extent exceeds image limits");
+  if(e.width>properties.maxExtent.width||e.height>properties.maxExtent.height)throw QualityUnavailable("scaled extent exceeds image limits");
   auto t=std::make_unique<Target>(device);t->extent=e;
   t->colour.create(physical,e,c,VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT|VK_IMAGE_USAGE_SAMPLED_BIT,VK_IMAGE_ASPECT_COLOR_BIT);t->depth.create(physical,e,d,VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT,VK_IMAGE_ASPECT_DEPTH_BIT);
   VkImageView views[]{t->colour.view,t->depth.view};VkFramebufferCreateInfo fb{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};fb.renderPass=pass;fb.attachmentCount=2;fb.pAttachments=views;fb.width=e.width;fb.height=e.height;fb.layers=1;vkcheck(vkCreateFramebuffer(device,&fb,nullptr,&t->framebuffer),"scaled framebuffer");failStep();return t;

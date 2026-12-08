@@ -1,0 +1,68 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "pose_unchanged": true,
+      "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite",
+      "same_process": true,
+      "phase_before": 0.821966,
+      "phase_after": 0.821967,
+      "phase_delta": 1.0000000000287557e-06
+    },
+    {
+      "cycle": 2,
+      "pose_unchanged": true,
+      "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite",
+      "same_process": true,
+      "phase_before": 0.916265,
+      "phase_after": 0.916266,
+      "phase_delta": 1.0000000000287557e-06
+    },
+    {
+      "cycle": 3,
+      "pose_unchanged": true,
+      "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite",
+      "same_process": true,
+      "phase_before": 0.994798,
+      "phase_after": 0.994799,
+      "phase_delta": 1.0000000000287557e-06
+    },
+    {
+      "cycle": 4,
+      "pose_unchanged": true,
+      "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite",
+      "same_process": true,
+      "phase_before": 1.064659,
+      "phase_after": 1.06466,
+      "phase_delta": 9.999999999177334e-07
+    },
+    {
+      "cycle": 5,
+      "pose_unchanged": true,
+      "scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite",
+      "same_process": true,
+      "phase_before": 1.213024,
+      "phase_after": 1.213026,
+      "phase_delta": 1.9999999998354667e-06
+    }
+  ],
+  "initial_thermal": {
+    "thermal_status": 0,
+    "battery_c": 29.0
+  },
+  "synthetic_zoom": "factor=2.00000 fov=27.41001",
+  "quality_commits": [
+    "wsi=1 cpu_ms=256.610 image_peak_bytes=75543680",
+    "wsi=1 cpu_ms=252.995 image_peak_bytes=71798912",
+    "wsi=1 cpu_ms=197.209 image_peak_bytes=25117952"
+  ],
+  "wsi_before": "1",
+  "saved_quality": "m8q1 medium 30 1",
+  "selected_scale": "requested=80 effective=80 width=1280 height=576 allocation_bytes=13366400 path=composite",
+  "no_render_summaries_during_background": true,
+  "final_thermal": {
+    "thermal_status": 0,
+    "battery_c": 29.0
+  },
+  "passed": true
+}

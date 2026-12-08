@@ -1,0 +1,43 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Texture image allocation bytes: 4112
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+WSI generation 1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+medium->ultra failpoint=59 retained_frames=120 retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+medium->ultra failpoint=60 retained_frames=120 retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+medium->ultra failpoint=61 retained_frames=120 retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+medium->ultra failpoint=62 retained_frames=120 retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+medium->ultra failpoint=63 retained_frames=120 retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+medium->ultra failpoint=64 retained_frames=120 retry=pass wsi=1
+medium->ultra failure_stages=6
+PASS production failures=6 retained_frames_each=120 WSI=1
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates

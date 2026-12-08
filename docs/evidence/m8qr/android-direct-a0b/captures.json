@@ -1,0 +1,8 @@
+[
+  {
+    "scene": "pool",
+    "quality": "historical",
+    "image": "pool-historical.png",
+    "scale": "requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct"
+  }
+]

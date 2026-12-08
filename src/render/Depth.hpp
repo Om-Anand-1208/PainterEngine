@@ -11,4 +11,5 @@ struct DepthAttachment {
     VkImage image{};
     VkDeviceMemory memory{};
     VkImageView view{};
+    VkDeviceSize bytes{};
 };

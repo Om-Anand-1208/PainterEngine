@@ -1,5 +1,7 @@
 # M8Q — native quality and frame pacing
 
+**Recovery update:** The quality-switch rollback blocker reported below was addressed in the subsequent [M8Q recovery work](M8Q_RECOVERY_REPORT.md), with remaining acceptance limits documented there. The measurements and 900-second run in this report remain historical evidence for their recorded APK hashes.
+
 **Status: experimental; acceptance incomplete.** The installed debug APK and `~/Downloads/PainterEngine-Mobile-Explore-debug.apk` have SHA-256 `b99732fc5e796b23f920533157640d5e5b9ab4e55c8cbebdcb248dbbc06d6183`. This is not a release build. Current branch is `m7b-cutout-foliage`; baseline was `d3364ad`. No M8C work was started. A 900-second mixed-settings run was completed, mainly at Ultra/60 FPS; physical pinch/visual approval and the additional checks below remain open. The earlier M8B physical acceptance is not substituted for current-build testing.
 
 ## Implementation

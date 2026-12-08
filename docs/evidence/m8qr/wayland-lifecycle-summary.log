@@ -1,0 +1,10 @@
+error: fuse init failed: Can't mount path /run/user/1000/doc
+WSI generation 1
+Swapchain: 1280x720, 4 images, format 50, depth 126, FIFO
+WSI generation 2
+Swapchain: 1280x648, 4 images, format 50, depth 126, FIFO
+WSI generation 3
+Swapchain: 900x473, 4 images, format 50, depth 126, FIFO
+Presented 66 frames
+Texture lifetime totals: 5 image uploads, 5 descriptor allocations, 5 descriptor updates
+GNOME Shell-Message: 17:42:38.172: Wayland compositor resize/minimize/restore/close sequence passed

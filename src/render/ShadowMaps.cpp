@@ -1,12 +1,13 @@
 #include "render/ShadowMaps.hpp"
 #include "render/Depth.hpp"
 #include "render/Buffer.hpp"
+#include "render/quality/scaled_target.hpp"
 #include <stdexcept>
 
 #ifdef PAINTER_TESTS
 namespace { thread_local int shadowFailpoint = 0; }
 void setShadowFailpoint(int point) { shadowFailpoint = point; }
-void shadowDiagnosticStep() { if (shadowFailpoint > 0 && --shadowFailpoint == 0) throw std::runtime_error("Injected shadow ownership failure"); }
+void shadowDiagnosticStep() { painter::quality::failStep(); if (shadowFailpoint > 0 && --shadowFailpoint == 0) throw std::runtime_error("Injected shadow ownership failure"); }
 #endif
 
 void ShadowMaps::initialize(uint32_t size) {
@@ -29,7 +30,9 @@ void ShadowMaps::initialize(uint32_t size) {
         shadowDiagnosticStep();
         VkMemoryRequirements req{}; vkGetImageMemoryRequirements(device_.logical,frame.image,&req);
         VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
-        alloc.allocationSize=req.size; alloc.memoryTypeIndex=memoryType(device_,req.memoryTypeBits,VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+        alloc.allocationSize=req.size;
+        try { alloc.memoryTypeIndex=memoryType(device_,req.memoryTypeBits,VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT); }
+        catch(const std::runtime_error& e) { throw painter::quality::QualityUnavailable(e.what()); }
         check(vkAllocateMemory(device_.logical,&alloc,nullptr,&frame.memory),"allocate shadow image memory");
         shadowDiagnosticStep();
         allocationBytes_+=req.size;

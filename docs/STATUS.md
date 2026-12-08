@@ -1,4 +1,8 @@
-# Current checkpoint: M8Q graphics quality (experimental; acceptance incomplete)
+# Current checkpoint: M8Q recovery (experimental; acceptance incomplete)
+
+Ordinary quality changes now replace scene and shadow resources transactionally without replacing the native swapchain. Intel and llvmpipe failure injection, GPU readback, Android lifecycle and saved preferences were exercised on the final APK; the user confirmed pinch, movement, RUN/JUMP, preset changes while zoomed, and lock/unlock on the final build; the earlier build also received a two-orientation physical check. Android injection of a candidate allocation failure, rotated numerical readbacks and final-APK sustained tests remain open. See [M8Q_RECOVERY_REPORT.md](M8Q_RECOVERY_REPORT.md). AUTO remains unavailable; M8C has not started.
+
+# Previous checkpoint: M8Q graphics quality (experimental; acceptance incomplete)
 
 Four quality presets, native HUD controls, actual scaled offscreen scene rendering, separate timing instrumentation and a 30/60 cap are implemented and exercised on Linux and the Galaxy M05. The 14-case comparison, screenshots, synthetic pinch/recovery, a 60-second Medium/30 FPS run and a user-run 900-second test (mostly Ultra/60 FPS) are recorded in [M8Q_REPORT.md](M8Q_REPORT.md). Current-build physical gestures and remaining rendering/failure-path acceptance tests are pending; adaptive resolution is unavailable. M8C has not begun.
 

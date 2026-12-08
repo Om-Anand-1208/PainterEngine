@@ -1,0 +1,23 @@
+Khronos validation enabled
+Device: Intel(R) Iris(R) Xe Graphics (ADL GT2) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Texture image allocation bytes: 4112
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+WSI generation 1
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+Shadow maps: 2048x2048, format 126, allocation bytes 37879808
+[Vulkan validation] vkQueuePresentKHR(): pPresentInfo->pNext<VkSwapchainPresentFenceInfoKHR>.pFences[0] (VkFence 0x470000000047) submitted in SIGNALED state. Fences must be reset before being submitted.
+The Vulkan spec states: Each element of pFences that is not VK_NULL_HANDLE must be unsignaled (https://docs.vulkan.org/spec/latest/chapters/VK_KHR_surface/wsi.html#VUID-VkSwapchainPresentFenceInfoKHR-pFences-07758)
+[Vulkan validation] vkQueuePresentKHR(): pPresentInfo->pNext<VkSwapchainPresentFenceInfoKHR>.pFences[0] (VkFence 0x4a000000004a) submitted in SIGNALED state. Fences must be reset before being submitted.
+The Vulkan spec states: Each element of pFences that is not VK_NULL_HANDLE must be unsignaled (https://docs.vulkan.org/spec/latest/chapters/VK_KHR_surface/wsi.html#VUID-VkSwapchainPresentFenceInfoKHR-pFences-07758)
+Shadow maps: 512x512, format 126, allocation bytes 2367488
+Candidate scaled scene: 1280x720, requested image allocation bytes 16115200
+[Vulkan validation] vkQueuePresentKHR(): pPresentInfo->pNext<VkSwapchainPresentFenceInfoKHR>.pFences[0] (VkFence 0x410000000041) submitted in SIGNALED state. Fences must be reset before being submitted.
+The Vulkan spec states: Each element of pFences that is not VK_NULL_HANDLE must be unsignaled (https://docs.vulkan.org/spec/latest/chapters/VK_KHR_surface/wsi.html#VUID-VkSwapchainPresentFenceInfoKHR-pFences-07758)
+[Vulkan validation] vkQueuePresentKHR(): pPresentInfo->pNext<VkSwapchainPresentFenceInfoKHR>.pFences[0] (VkFence 0x440000000044) submitted in SIGNALED state. Fences must be reset before being submitted.
+The Vulkan spec states: Each element of pFences that is not VK_NULL_HANDLE must be unsignaled (https://docs.vulkan.org/spec/latest/chapters/VK_KHR_surface/wsi.html#VUID-VkSwapchainPresentFenceInfoKHR-pFences-07758)
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates
+validation warning during transaction

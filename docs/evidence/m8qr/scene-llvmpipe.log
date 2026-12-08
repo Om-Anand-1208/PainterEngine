@@ -1,0 +1,20 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Geometry: 7 meshes, 800 vertices, 1260 indices, 40240 bytes
+Texture image allocation bytes: 1140480
+Materials: 7
+Textures: 6 images, 6 texture combinations, 2 samplers
+WSI generation 1
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+Swapchain: 1600x900, 4 images, format 50, depth 126, FIFO
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 1280x720, requested image allocation bytes 14745600
+PASS production rollback scene: cloud pixels=271958 water pixels=105224 cutout pixels=15116 shadow pixels=24653; readbacks identical; WSI=1
+Texture lifetime totals: 6 image uploads, 6 descriptor allocations, 6 descriptor updates

@@ -1,0 +1,67 @@
+{
+  "cycles": [
+    {
+      "cycle": 1,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true,
+      "phase_before": 0.45384,
+      "phase_after": 0.45384,
+      "phase_delta": 0.0
+    },
+    {
+      "cycle": 2,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true,
+      "phase_before": 0.45384,
+      "phase_after": 0.45384,
+      "phase_delta": 0.0
+    },
+    {
+      "cycle": 3,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true,
+      "phase_before": 0.45384,
+      "phase_after": 0.45384,
+      "phase_delta": 0.0
+    },
+    {
+      "cycle": 4,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true,
+      "phase_before": 0.45384,
+      "phase_after": 0.45384,
+      "phase_delta": 0.0
+    },
+    {
+      "cycle": 5,
+      "pose_unchanged": true,
+      "scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+      "same_process": true,
+      "phase_before": 0.45384,
+      "phase_after": 0.45384,
+      "phase_delta": 0.0
+    }
+  ],
+  "initial_thermal": {
+    "thermal_status": 0,
+    "battery_c": 29.0
+  },
+  "synthetic_zoom": "factor=2.00000 fov=27.41001",
+  "quality_commits": [
+    "wsi=1 cpu_ms=262.324 image_peak_bytes=75543680",
+    "wsi=1 cpu_ms=262.519 image_peak_bytes=71798912"
+  ],
+  "wsi_before": "1",
+  "saved_quality": "m8q1 low 30 1",
+  "selected_scale": "requested=65 effective=65 width=1040 height=468 allocation_bytes=9621632 path=composite",
+  "no_render_summaries_during_background": true,
+  "final_thermal": {
+    "thermal_status": 0,
+    "battery_c": 29.0
+  },
+  "passed": true
+}

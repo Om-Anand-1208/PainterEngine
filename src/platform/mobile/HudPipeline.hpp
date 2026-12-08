@@ -10,12 +10,13 @@
 #include <array>
 #include <cstddef>
 #include "hud.hpp"
+#include "render/quality/scaled_target.hpp"
 namespace painter::explore {
 class HudPipeline {
     VkDevice device_{};
     VkPipelineLayout layout_{};
     VkPipeline pipeline_{};
-    static void check(VkResult r,const char* msg){if(r!=VK_SUCCESS)throw std::runtime_error(msg);}
+    static void check(VkResult r,const char* msg){::check(r,msg);}
     struct Module {
         VkDevice device; VkShaderModule handle{};
         explicit Module(VkDevice d,const std::filesystem::path& path):device(d){
@@ -35,8 +36,10 @@ public:
     void initialize(VkRenderPass pass,const std::filesystem::path& shaders){
         if(pipeline_||layout_)throw std::logic_error("hud already initialized");
         try{
-            Module vert(device_,shaders/"hud.vert.spv"),frag(device_,shaders/"hud.frag.spv");
+            Module vert(device_,shaders/"hud.vert.spv");painter::quality::failStep();
+            Module frag(device_,shaders/"hud.frag.spv");painter::quality::failStep();
             VkPipelineLayoutCreateInfo li{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};check(vkCreatePipelineLayout(device_,&li,nullptr,&layout_),"hud pipeline layout");
+            painter::quality::failStep();
             std::array<VkPipelineShaderStageCreateInfo,2> stages{};
             stages[0]={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO};stages[0].stage=VK_SHADER_STAGE_VERTEX_BIT;stages[0].module=vert.handle;stages[0].pName="main";
             stages[1]={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO};stages[1].stage=VK_SHADER_STAGE_FRAGMENT_BIT;stages[1].module=frag.handle;stages[1].pName="main";
@@ -55,6 +58,7 @@ public:
             std::array<VkDynamicState,2> dynamic{VK_DYNAMIC_STATE_VIEWPORT,VK_DYNAMIC_STATE_SCISSOR};VkPipelineDynamicStateCreateInfo dy{VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO};dy.dynamicStateCount=static_cast<uint32_t>(dynamic.size());dy.pDynamicStates=dynamic.data();
             VkGraphicsPipelineCreateInfo p{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};p.stageCount=2;p.pStages=stages.data();p.pVertexInputState=&vi;p.pInputAssemblyState=&ia;p.pViewportState=&vp;p.pRasterizationState=&rs;p.pMultisampleState=&ms;p.pDepthStencilState=&ds;p.pColorBlendState=&cb;p.pDynamicState=&dy;p.layout=layout_;p.renderPass=pass;p.subpass=0;
             check(vkCreateGraphicsPipelines(device_,VK_NULL_HANDLE,1,&p,nullptr,&pipeline_),"hud graphics pipeline");
+            painter::quality::failStep();
         }catch(...){reset();throw;}
     }
     // Call after all scene geometry and before ending the main render pass.

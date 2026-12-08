@@ -1,0 +1,41 @@
+{
+  "transitions": [
+    {
+      "tier": "ultra",
+      "wsi_generation": 1,
+      "host_touch_to_observed_commit_ms": 1228.28,
+      "native_reconfigure_ms": 291.236,
+      "candidate_image_overlap_bytes": 75543680,
+      "pss_before_kib": 89654,
+      "pss_after_kib": 157469
+    },
+    {
+      "tier": "low",
+      "wsi_generation": 1,
+      "host_touch_to_observed_commit_ms": 1221.2,
+      "native_reconfigure_ms": 250.793,
+      "candidate_image_overlap_bytes": 71798912,
+      "pss_before_kib": 156661,
+      "pss_after_kib": 113005
+    },
+    {
+      "tier": "medium",
+      "wsi_generation": 1,
+      "host_touch_to_observed_commit_ms": 1241.92,
+      "native_reconfigure_ms": 193.007,
+      "candidate_image_overlap_bytes": 25117952,
+      "pss_before_kib": 112825,
+      "pss_after_kib": 111551
+    }
+  ],
+  "start_thermal": {
+    "status": 0,
+    "battery_c": 29.0
+  },
+  "end_thermal": {
+    "status": 0,
+    "battery_c": 29.0
+  },
+  "passed": true,
+  "preference_restored": true
+}

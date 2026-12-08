@@ -1,0 +1,94 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Geometry: 1 meshes, 24 vertices, 36 indices, 1200 bytes
+Texture image allocation bytes: 256
+Materials: 1
+Textures: 1 images, 1 texture combinations, 1 samplers
+WSI generation 1
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+Swapchain: 400x225, 4 images, format 50, depth 126, FIFO
+PASS production depth winner, order and native HUD pixel
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=49 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=50 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=51 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=52 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=53 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=54 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=55 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=56 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=57 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=58 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=59 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=60 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=61 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=62 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=63 retained_frames=120 readback=identical retry=pass wsi=1
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 2048x2048, format 126, allocation bytes 33554432
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Candidate scaled scene: 320x180, requested image allocation bytes 921600
+medium->ultra failpoint=64 retained_frames=120 readback=identical retry=pass wsi=1
+medium->ultra failure_stages=16
+PASS production failures=16 retained_frames_each=120 WSI=1
+Texture lifetime totals: 1 image uploads, 1 descriptor allocations, 1 descriptor updates

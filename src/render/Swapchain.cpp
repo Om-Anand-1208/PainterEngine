@@ -1,6 +1,9 @@
 #include "render/Swapchain.hpp"
 
 #include <algorithm>
+#include <atomic>
+#include <utility>
+#include "render/quality/transaction.hpp"
 #include <iostream>
 #ifdef __ANDROID__
 #include <android/log.h>
@@ -48,6 +51,7 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
         return vkGetPhysicalDeviceSurfaceFormatsKHR(device_.physical, device_.surface, n, out);
     });
     auto format = chooseFormat(formats);
+    format_ = format.format;
 #ifdef __ANDROID__
     __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SURFACE width=%u height=%u transform=%u format=%u colorspace=%u usages=%u",extent_.width,extent_.height,unsigned(transform_),unsigned(format.format),unsigned(format.colorSpace),unsigned(caps.supportedUsageFlags));
 #endif
@@ -60,6 +64,10 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
     info.imageExtent = extent_;
     info.imageArrayLayers = 1;
     info.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+#ifdef PAINTER_TESTS
+    readbackSupported_=(caps.supportedUsageFlags & VK_IMAGE_USAGE_TRANSFER_SRC_BIT)!=0;
+    if(readbackSupported_)info.imageUsage|=VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+#endif
     info.imageSharingMode = VK_SHARING_MODE_EXCLUSIVE;
     const uint32_t families[]{device_.graphicsFamily, device_.presentFamily};
     if (families[0] != families[1]) {
@@ -72,70 +80,28 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
     info.presentMode = VK_PRESENT_MODE_FIFO_KHR;
     info.clipped = VK_TRUE;
     check(vkCreateSwapchainKHR(device_.logical, &info, nullptr, &chain_), "create swapchain");
+    static std::atomic_uint64_t nextGeneration{};
+    generation_=++nextGeneration;
+    std::cout << "WSI generation " << generation_ << '\n';
+#ifdef __ANDROID__
+    __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_WSI generation=%llu",static_cast<unsigned long long>(generation_));
+#endif
     auto images = enumerate<VkImage>("enumerate swapchain images", [&](auto* n, auto out) {
         return vkGetSwapchainImagesKHR(device_.logical, chain_, n, out);
     });
-    if (scale<50 || scale>100) throw std::invalid_argument("Render scale must be 50..100");
-    [[maybe_unused]] const auto requestedScale = scale;
-    bool composite=(scale<100 || forceComposite);
-    if (composite && !painter::quality::canSample(device_.physical,format.format)) {
-        std::cerr << "Requested scaled rendering unsupported for swapchain format; using 100% direct rendering\n";
-#ifdef __ANDROID__
-        __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_SCALE fallback=direct requested=%u effective=100",scale);
-#endif
-        composite=false;scale=100;
-    }
-    // A poll can append up to 32 records before the 300-sample window is flushed.
     if(device_.displayTiming)displayIntervals_.reserve(332);
-    effectiveScale_=scale;
-    auto e=painter::quality::scaled({extent_.width,extent_.height},scale);sceneExtent_={e.width,e.height};
-    pipeline_.initialize(format.format, device_.depthFormat, cameraLayout, textureLayout, shaderDir,
-                         composite ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
-                         false, false, false, lighting, shadowLayout, painterly, hybrid, environment, hud && !composite);
-    if (composite) {
-        VkAttachmentDescription colour{};colour.format=format.format;colour.samples=VK_SAMPLE_COUNT_1_BIT;
-        colour.loadOp=VK_ATTACHMENT_LOAD_OP_DONT_CARE;colour.storeOp=VK_ATTACHMENT_STORE_OP_STORE;
-        colour.stencilLoadOp=VK_ATTACHMENT_LOAD_OP_DONT_CARE;colour.stencilStoreOp=VK_ATTACHMENT_STORE_OP_DONT_CARE;
-        colour.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED;colour.finalLayout=VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
-        VkAttachmentReference ref{0,VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
-        VkSubpassDescription sub{};sub.pipelineBindPoint=VK_PIPELINE_BIND_POINT_GRAPHICS;sub.colorAttachmentCount=1;sub.pColorAttachments=&ref;
-        VkSubpassDependency dep{};dep.srcSubpass=VK_SUBPASS_EXTERNAL;dep.dstSubpass=0;dep.srcStageMask=dep.dstStageMask=VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;dep.dstAccessMask=VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
-        VkRenderPassCreateInfo rp{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};rp.attachmentCount=1;rp.pAttachments=&colour;rp.subpassCount=1;rp.pSubpasses=&sub;rp.dependencyCount=1;rp.pDependencies=&dep;
-        check(vkCreateRenderPass(device_.logical,&rp,nullptr,&outputPass_),"create composite render pass");
-        composite_=std::make_unique<painter::quality::Composite>(device_.logical);composite_->initialize(outputPass_,shaderDir);
-        if (hud) { outputHud_=std::make_unique<painter::explore::HudPipeline>(device_.logical);outputHud_->initialize(outputPass_,shaderDir); }
-        for(size_t i=0;i<scaledTargets_.size();++i){
-            scaledTargets_[i]=painter::quality::Target::make(device_.physical,device_.logical,sceneExtent_,format.format,device_.depthFormat,pipeline_.renderPass());
-            composite_->bindImage(static_cast<unsigned>(i),scaledTargets_[i]->colour.view);
-        }
-        auto bytes=scaledTargets_[0]->colour.bytes+scaledTargets_[0]->depth.bytes+scaledTargets_[1]->colour.bytes+scaledTargets_[1]->depth.bytes;
-        std::cout << "Scaled scene: " << sceneExtent_.width << 'x' << sceneExtent_.height << ", requested image allocation bytes " << bytes << "\n";
-#ifdef __ANDROID__
-        __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SCALE requested=%u effective=%u width=%u height=%u allocation_bytes=%llu path=composite",requestedScale,effectiveScale_,sceneExtent_.width,sceneExtent_.height,static_cast<unsigned long long>(bytes));
-#endif
-    }
-#ifdef __ANDROID__
-    else __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SCALE requested=%u effective=%u width=%u height=%u allocation_bytes=0 path=direct",requestedScale,effectiveScale_,sceneExtent_.width,sceneExtent_.height);
-#endif
     images_.resize(images.size());
     for (size_t i = 0; i < images.size(); ++i) {
         auto& target = images_[i];
+#ifdef PAINTER_TESTS
+        target.image=images[i];
+#endif
         VkImageViewCreateInfo view{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
         view.image = images[i];
         view.viewType = VK_IMAGE_VIEW_TYPE_2D;
         view.format = format.format;
         view.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
         check(vkCreateImageView(device_.logical, &view, nullptr, &target.view), "create swapchain image view");
-        if (!composite) target.depth.create(device_, extent_, device_.depthFormat);
-        const VkImageView attachments[]{target.view, target.depth.view};
-        VkFramebufferCreateInfo fb{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
-        fb.renderPass = composite ? outputPass_ : pipeline_.renderPass();
-        fb.attachmentCount = composite ? 1 : 2;
-        fb.pAttachments = attachments;
-        fb.width = extent_.width;
-        fb.height = extent_.height;
-        fb.layers = 1;
-        check(vkCreateFramebuffer(device_.logical, &fb, nullptr, &target.framebuffer), "create framebuffer");
         VkSemaphoreCreateInfo semaphore{VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
         check(vkCreateSemaphore(device_.logical, &semaphore, nullptr, &target.finished), "create render-finished semaphore");
         if (device_.presentFences) {
@@ -143,30 +109,136 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
             check(vkCreateFence(device_.logical, &fence, nullptr, &target.presentFence), "create present fence");
         }
     }
+    reconfigure(cameraLayout,textureLayout,shaderDir,lighting,shadowLayout,painterly,hybrid,environment,hud,scale,forceComposite);
     std::cout << "Swapchain: " << extent_.width << 'x' << extent_.height << ", "
               << images.size() << " images, format " << format.format << ", depth " << device_.depthFormat << ", FIFO\n";
     return true;
 }
 
+void Swapchain::reconfigure(VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
+        const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout,
+        bool painterly, bool hybrid, bool environment, bool hud, unsigned scale, bool forceComposite) {
+    [[maybe_unused]] const auto requestedScale=scale;
+    const auto oldBytes=resources_?resources_->allocationBytes():0;
+    VkDeviceSize candidateBytes{};
+    painter::quality::replaceResources(resources_, [&]{
+        auto candidate=std::make_unique<RenderResources>(device_);
+    if (scale<50 || scale>100) throw std::invalid_argument("Render scale must be 50..100");
+    bool composite=(scale<100 || forceComposite);
+    if (composite && !painter::quality::canSample(device_.physical,format_)) {
+        std::cerr << "Requested scaled rendering unsupported for swapchain format; using 100% direct rendering\n";
+        composite=false;scale=100;
+    }
+    candidate->effectiveScale_=scale;
+    auto e=painter::quality::scaled({extent_.width,extent_.height},scale);candidate->sceneExtent_={e.width,e.height};
+    candidate->pipeline_.initialize(format_, device_.depthFormat, cameraLayout, textureLayout, shaderDir,
+                         composite ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+                         false, false, false, lighting, shadowLayout, painterly, hybrid, environment, hud && !composite);
+    painter::quality::failStep();
+    if (composite) {
+        VkAttachmentDescription colour{};colour.format=format_;colour.samples=VK_SAMPLE_COUNT_1_BIT;
+        colour.loadOp=VK_ATTACHMENT_LOAD_OP_DONT_CARE;colour.storeOp=VK_ATTACHMENT_STORE_OP_STORE;
+        colour.stencilLoadOp=VK_ATTACHMENT_LOAD_OP_DONT_CARE;colour.stencilStoreOp=VK_ATTACHMENT_STORE_OP_DONT_CARE;
+        colour.initialLayout=VK_IMAGE_LAYOUT_UNDEFINED;colour.finalLayout=VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+        VkAttachmentReference ref{0,VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
+        VkSubpassDescription sub{};sub.pipelineBindPoint=VK_PIPELINE_BIND_POINT_GRAPHICS;sub.colorAttachmentCount=1;sub.pColorAttachments=&ref;
+        VkSubpassDependency dep{};dep.srcSubpass=VK_SUBPASS_EXTERNAL;dep.dstSubpass=0;dep.srcStageMask=dep.dstStageMask=VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;dep.dstAccessMask=VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+        VkRenderPassCreateInfo rp{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};rp.attachmentCount=1;rp.pAttachments=&colour;rp.subpassCount=1;rp.pSubpasses=&sub;rp.dependencyCount=1;rp.pDependencies=&dep;
+        check(vkCreateRenderPass(device_.logical,&rp,nullptr,&candidate->outputPass_),"create composite render pass"); painter::quality::failStep();
+        candidate->composite_=std::make_unique<painter::quality::Composite>(device_.logical);candidate->composite_->initialize(candidate->outputPass_,shaderDir);
+        if (hud) { candidate->outputHud_=std::make_unique<painter::explore::HudPipeline>(device_.logical);candidate->outputHud_->initialize(candidate->outputPass_,shaderDir); painter::quality::failStep(); }
+        for(size_t i=0;i<candidate->scaledTargets_.size();++i){
+            candidate->scaledTargets_[i]=painter::quality::Target::make(device_.physical,device_.logical,candidate->sceneExtent_,format_,device_.depthFormat,candidate->pipeline_.renderPass());
+            candidate->composite_->bindImage(static_cast<unsigned>(i),candidate->scaledTargets_[i]->colour.view);
+        }
+        auto bytes=candidate->scaledTargets_[0]->colour.bytes+candidate->scaledTargets_[0]->depth.bytes+candidate->scaledTargets_[1]->colour.bytes+candidate->scaledTargets_[1]->depth.bytes;
+        std::cout << "Candidate scaled scene: " << candidate->sceneExtent_.width << 'x' << candidate->sceneExtent_.height << ", requested image allocation bytes " << bytes << "\n";
+    }
+
+    candidate->targets.resize(images_.size());
+    for(size_t i=0;i<images_.size();++i) {
+        auto& target=candidate->targets[i];
+        if (!composite) { target.depth.create(device_, extent_, device_.depthFormat); painter::quality::failStep(); }
+        const VkImageView attachments[]{images_[i].view, target.depth.view};
+        VkFramebufferCreateInfo fb{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
+        fb.renderPass = composite ? candidate->outputPass_ : candidate->pipeline_.renderPass();
+        fb.attachmentCount = composite ? 1 : 2;
+        fb.pAttachments = attachments;
+        fb.width = extent_.width;
+        fb.height = extent_.height;
+        fb.layers = 1;
+        check(vkCreateFramebuffer(device_.logical, &fb, nullptr, &target.framebuffer), "create framebuffer");
+        painter::quality::failStep();
+
+    }
+    candidateBytes=candidate->allocationBytes();
+    return candidate;
+    }, []{}); // Renderer drained before this call; initial setup has no submissions.
+    lastPeakRenderBytes_=oldBytes+candidateBytes;
+#ifdef __ANDROID__
+    const auto& r=*resources_;
+    const auto bytes=r.composite_ ? r.scaledTargets_[0]->colour.bytes+r.scaledTargets_[0]->depth.bytes+
+        r.scaledTargets_[1]->colour.bytes+r.scaledTargets_[1]->depth.bytes : 0;
+    __android_log_print(ANDROID_LOG_INFO,"PainterEngine",
+        "PAINTER_SCALE requested=%u effective=%u width=%u height=%u allocation_bytes=%llu path=%s",
+        requestedScale,r.effectiveScale_,r.sceneExtent_.width,r.sceneExtent_.height,
+        static_cast<unsigned long long>(bytes),r.composite_?"composite":"direct");
+#endif
+}
+VkDeviceSize Swapchain::RenderResources::allocationBytes() const {
+    VkDeviceSize bytes=0;
+    for(const auto& target:targets)bytes+=target.depth.bytes;
+    for(const auto& target:scaledTargets_)if(target)bytes+=target->colour.bytes+target->depth.bytes;
+    return bytes;
+}
+Swapchain::RenderResources::~RenderResources() {
+    for(auto& t:targets) {
+        vkDestroyFramebuffer(device_.logical,t.framebuffer,nullptr);
+        t.depth.destroy(device_.logical);
+    }
+    outputHud_.reset();
+    composite_.reset();
+    for(auto& t:scaledTargets_)t.reset();
+    vkDestroyRenderPass(device_.logical,outputPass_,nullptr);
+}
+
 void Swapchain::record(VkCommandBuffer cmd, uint32_t index, const SceneDraw& draw, size_t slot, VkQueryPool query, uint32_t queryBase) const {
-    if (!composite_) {
-        pipeline_.record(cmd, images_[index].framebuffer, extent_, draw);
+    const auto& r=*resources_;
+    if (!r.composite_) {
+        r.pipeline_.record(cmd, r.targets[index].framebuffer, extent_, draw);
         if(query){vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,query,queryBase+2);vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,query,queryBase+3);}
         return;
     }
-    if (slot>=scaledTargets_.size()) throw std::out_of_range("scaled frame slot");
-    const auto& target=*scaledTargets_[slot];
+    if (slot>=r.scaledTargets_.size()) throw std::out_of_range("scaled frame slot");
+    const auto& target=*r.scaledTargets_[slot];
     SceneDraw scene{draw.meshes,draw.items,draw.camera,draw.textures,draw.shadow};
-    pipeline_.record(cmd,target.framebuffer,sceneExtent_,scene);
+    r.pipeline_.record(cmd,target.framebuffer,r.sceneExtent_,scene);
     if(query)vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,query,queryBase+2);
     target.visibleToComposite(cmd);
-    VkRenderPassBeginInfo pass{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};pass.renderPass=outputPass_;pass.framebuffer=images_[index].framebuffer;pass.renderArea.extent=extent_;
+    VkRenderPassBeginInfo pass{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};pass.renderPass=r.outputPass_;pass.framebuffer=r.targets[index].framebuffer;pass.renderArea.extent=extent_;
     vkCmdBeginRenderPass(cmd,&pass,VK_SUBPASS_CONTENTS_INLINE);
-    composite_->record(cmd,static_cast<unsigned>(slot),extent_);
-    if(draw.hudCount){if(!outputHud_)throw std::logic_error("HUD unavailable in composite");outputHud_->record(cmd,draw.hudVertices,draw.hudCount);}
+    r.composite_->record(cmd,static_cast<unsigned>(slot),extent_);
+    if(draw.hudCount){if(!r.outputHud_)throw std::logic_error("HUD unavailable in composite");r.outputHud_->record(cmd,draw.hudVertices,draw.hudCount);}
     vkCmdEndRenderPass(cmd);
     if(query)vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,query,queryBase+3);
 }
+
+#ifdef PAINTER_TESTS
+void Swapchain::copyForReadback(VkCommandBuffer cmd,uint32_t index,VkBuffer buffer) const {
+    if(!readbackSupported_)throw std::runtime_error("Swapchain transfer-source readback unsupported");
+    VkImageMemoryBarrier barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+    barrier.srcAccessMask=VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;barrier.dstAccessMask=VK_ACCESS_TRANSFER_READ_BIT;
+    barrier.oldLayout=VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;barrier.newLayout=VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+    barrier.srcQueueFamilyIndex=barrier.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED;
+    barrier.image=images_.at(index).image;barrier.subresourceRange={VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1};
+    vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,0,0,nullptr,0,nullptr,1,&barrier);
+    VkBufferImageCopy copy{};copy.imageSubresource={VK_IMAGE_ASPECT_COLOR_BIT,0,0,1};copy.imageExtent={extent_.width,extent_.height,1};
+    vkCmdCopyImageToBuffer(cmd,barrier.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,buffer,1,&copy);
+    barrier.srcAccessMask=VK_ACCESS_TRANSFER_READ_BIT;barrier.dstAccessMask=0;
+    barrier.oldLayout=VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;barrier.newLayout=VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,0,0,nullptr,0,nullptr,1,&barrier);
+}
+#endif
 
 VkResult Swapchain::present(uint32_t index) {
     auto& target = images_[index];
@@ -222,21 +294,18 @@ void Swapchain::waitForPresents() {
     for (auto& target : images_) {
         if (target.pending) {
             check(vkWaitForFences(device_.logical, 1, &target.presentFence, VK_TRUE, UINT64_MAX), "drain present fence");
+            check(vkResetFences(device_.logical, 1, &target.presentFence), "reset drained present fence");
             target.pending = false;
         }
     }
 }
 
 Swapchain::~Swapchain() {
+    resources_.reset(); // release framebuffer references before WSI views
     for (auto& target : images_) {
         vkDestroyFence(device_.logical, target.presentFence, nullptr);
         vkDestroySemaphore(device_.logical, target.finished, nullptr);
-        vkDestroyFramebuffer(device_.logical, target.framebuffer, nullptr);
-        target.depth.destroy(device_.logical);
         vkDestroyImageView(device_.logical, target.view, nullptr);
     }
-    for(auto& target:scaledTargets_) target.reset();
-    outputHud_.reset();composite_.reset();
-    vkDestroyRenderPass(device_.logical,outputPass_,nullptr);
     vkDestroySwapchainKHR(device_.logical, chain_, nullptr);
 }

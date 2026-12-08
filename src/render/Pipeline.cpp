@@ -1,4 +1,5 @@
 #include "render/Pipeline.hpp"
+#include "render/quality/scaled_target.hpp"
 
 #include <array>
 #include <fstream>
@@ -76,6 +77,7 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     renderPass.pSubpasses = &subpass;
     renderPass.pDependencies = &acquire;
     check(vkCreateRenderPass(device_, &renderPass, nullptr, &pass_), "create render pass");
+    painter::quality::failStep();
     if (environment) {
         sky_ = std::make_unique<m8a::SkyPipeline>(device_);
         sky_->initialize(pass_, cameraLayout, shaderDir);
@@ -87,7 +89,9 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     if (hud) { hud_=std::make_unique<painter::explore::HudPipeline>(device_); hud_->initialize(pass_,shaderDir); }
 
     Shader vert(device_, shaderDir / "scene.vert.spv");
+    painter::quality::failStep();
     Shader frag(device_, shaderDir / (hybrid ? (shadowLayout ? "hybrid_shadow.frag.spv" : "hybrid_lit.frag.spv") : (painterly ? (shadowLayout ? "art_shadow.frag.spv" : "art_lit.frag.spv") : (shadowLayout ? "shadow_scene.frag.spv" : "scene.frag.spv"))));
+    painter::quality::failStep();
     std::array stages{vert.stage(VK_SHADER_STAGE_VERTEX_BIT), frag.stage(VK_SHADER_STAGE_FRAGMENT_BIT)};
     const VkBool32 flags[]{diagnosticUnlit ? VK_TRUE : VK_FALSE, explicitLod ? VK_TRUE : VK_FALSE,
         diagnosticDepth ? VK_TRUE : VK_FALSE, lighting ? VK_TRUE : VK_FALSE};
@@ -103,6 +107,7 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     layout.pushConstantRangeCount = 2;
     layout.pPushConstantRanges = object;
     check(vkCreatePipelineLayout(device_, &layout, nullptr, &layout_), "create pipeline layout");
+    painter::quality::failStep();
     VkPipelineVertexInputStateCreateInfo input{VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO};
     VkVertexInputBindingDescription binding{0, sizeof(Vertex), VK_VERTEX_INPUT_RATE_VERTEX};
     const std::array<VkVertexInputAttributeDescription, 4> attributes{{
@@ -154,11 +159,13 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     info.layout = layout_;
     info.renderPass = pass_;
     check(vkCreateGraphicsPipelines(device_, VK_NULL_HANDLE, 1, &info, nullptr, &pipeline_), "create scene pipeline");
+    painter::quality::failStep();
 #ifdef PAINTER_TESTS
     if(failpoint_==1) throw std::runtime_error("Injected double-sided pipeline failure");
 #endif
     raster.cullMode=VK_CULL_MODE_NONE;
     check(vkCreateGraphicsPipelines(device_, VK_NULL_HANDLE, 1, &info, nullptr, &doublePipeline_), "create double-sided scene pipeline");
+    painter::quality::failStep();
 #ifdef PAINTER_TESTS
     if(failpoint_==2) throw std::runtime_error("Injected double-sided pipeline failure");
 #endif

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Run the supplied interleaved M8Q plan; retain only allowlisted device evidence."""
-import argparse, hashlib, importlib.util, json, math, re, subprocess, time
+import argparse, hashlib, importlib.util, json, math, random, re, subprocess, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('m8q_plan', ROOT/'tasks/m8q_code/benchmark_plan.py')
 plan = importlib.util.module_from_spec(spec); spec.loader.exec_module(plan)
-p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',type=Path,required=True);p.add_argument('--repeats',type=int,choices=(1,2,3),default=1);p.add_argument('--apk',type=Path,default=Path.home()/'Downloads/PainterEngine-Mobile-Explore-debug.apk');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',type=Path,required=True);p.add_argument('--repeats',type=int,choices=(1,2,3),default=1);p.add_argument('--recovery',action='store_true');p.add_argument('--apk',type=Path,default=Path.home()/'Downloads/PainterEngine-Mobile-Explore-debug.apk');a=p.parse_args()
 a.output.mkdir(parents=True,exist_ok=False)
 APP='org.painterengine.mobile'
 def adb(*args):return subprocess.run([a.adb,*args],capture_output=True,check=True,timeout=30).stdout.decode(errors='replace')
@@ -23,7 +23,17 @@ try:
     paths=[x[8:] for x in adb('shell','pm','path',APP).splitlines() if x.startswith('package:') and x.endswith('/base.apk')]
     if len(paths)!=1 or adb('shell','sha256sum',paths[0]).split()[0]!=local_hash:raise RuntimeError('Installed APK does not match local APK')
     (a.output/'manifest.json').write_text(json.dumps({'apk_sha256':local_hash,'plan_repeats':a.repeats},indent=2)+'\n')
-    for case in plan.plan(a.repeats):
+    cases=[]
+    if a.recovery:
+        for rep in range(1,a.repeats+1):
+            block=[]
+            for scene in ('pool','valley'):
+                effects='all' if scene=='pool' else 'clouds'
+                for scale in (65,100):block.append(dict(scene=scene,quality='custom',scale=scale,shadow=512,effects=effects,cap=60,repeat=rep,kind='scale-only'))
+                for name,scale,shadow in (('medium',80,512),('high',100,1024)):block.append(dict(scene=scene,quality=name,scale=scale,shadow=shadow,effects=effects,cap=30,repeat=rep,kind='preset'))
+            random.Random(4821+rep).shuffle(block);cases.extend(block)
+    else:cases=plan.plan(a.repeats)
+    for case in cases:
         row={'case':case,'start_thermal':thermal()}; runs.append(row)
         try:
             adb('shell','am','force-stop',APP);mark=time.time()
