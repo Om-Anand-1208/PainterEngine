@@ -1,6 +1,6 @@
 # Water texture directions — AI-generated review studies
 
-Three original images were generated with the built-in image-generation tool at the user's request. They are concept studies, not approved assets or engine screenshots. They have not been verified for tile seams, animation, mipmaps, transparency, or mobile rendering. The private reference files were not uploaded or used as image inputs. The existing water material has not been changed. The user is choosing a direction; rejected current splash droplets await redesign while the existing circular ring should be preserved.
+Three original images were generated with the built-in image-generation tool at the user's request. They are concept studies, not approved assets or engine screenshots. The original concepts have not been verified for tile seams, animation, mipmaps or transparency. Their prepared derivatives received a phone-side border check and matched phone-rendered captures; see the R4 water report. The private reference files were not uploaded or used as image inputs. The experimental R4 scene now has optional overrides; older materials remain as controls. The user liked all three directions for different environments. Experimental R4 material variants are documented in the water report; the rejected droplets were removed and the circular ring retained.
 
 - `a-clear-turquoise.png`: clear turquoise, irregular broken highlights, suggested shallow bed.
 - `b-painterly-jade.png`: vivid jade and emerald fragmented brush clusters.

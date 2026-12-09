@@ -35,8 +35,10 @@ try:
  if not entered:raise RuntimeError('Did not reach water with synthetic joystick')
  result['entered_water']=True
  if a.scene=='jungle-r4':
-  result['splash_entry_event']=any('PAINTER_SPLASH event=entry active=' in x for x in logs(mark))
-  if not result['splash_entry_event']:raise RuntimeError('No splash emission event observed')
+  result['rejected_droplets_disabled']=not any('PAINTER_SPLASH event=entry' in x for x in logs(mark))
+  result['ring_triggered']=any('PAINTER_WATER_ENTRY ring=1' in x for x in logs(mark))
+  if not result['ring_triggered']:raise RuntimeError('No ring entry event observed')
+  if not result['rejected_droplets_disabled']:raise RuntimeError('Rejected droplets were emitted')
  shot('surface.png')
  # Entry is shallow; move farther from the bank before requesting a dive.
  safe();adb('shell','input','swipe','208','547','208','425','4000');time.sleep(.5)

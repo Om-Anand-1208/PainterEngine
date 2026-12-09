@@ -1,3 +1,7 @@
+# M8C-R4 — terrain-specific water styles (experimental)
+
+The user liked all three generated water directions for different environments. Clear, jade and bright are selectable material overrides in the existing R4 lake, alongside the legacy control; no automatic biome assignment is implemented. Matched Galaxy captures and a phone-side texture-border check passed, and the rejected droplets were removed while the entry ring remains. Full visual approval, final regression coverage, water transparency and physics remain open. See [M8C_R4_WATER_REPORT.md](M8C_R4_WATER_REPORT.md).
+
 # M8C-R4 — jungle lake and water iteration (partial; not artistically accepted)
 
 The separate R4 lake has a terrain-intersecting shoreline, depth-aware wading and swimming, a revised stylized water treatment and a bounded opaque-droplet splash prototype. Galaxy M05 tests cover standalone swim and splash simulation and a synthetic walkthrough on the final APK; a short phone recording shows the prototype droplets. The user liked the splash ring but rejected the droplets and water appearance; three generated water directions are awaiting their choice. Final-build lifecycle and user art review remain open. Medium GPU time exceeded the 30 FPS budget in a short earlier-build sample. The user requested phone-only testing going forward; the full regression suite has not been run on the final build. See [M8C_R4_REPORT.md](M8C_R4_REPORT.md). No M8D work has begun.

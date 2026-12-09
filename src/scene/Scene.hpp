@@ -35,5 +35,6 @@ struct DrawItem {
     bool water{}; // Explicit opt-in scene tag, not inferred from colour.
     bool lakeWater{}; // Separate visual treatment for the jungle lake.
     bool skipShadow{}; // Small dynamic effects need not cast or alter shadow bounds.
+    bool paintedWater{}; // Opt-in R4 material override, never inferred from colour.
 };
 std::vector<DrawItem> makeScene();

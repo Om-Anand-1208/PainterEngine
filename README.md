@@ -248,3 +248,8 @@ After installing the debug APK, open R4 on a USB-connected phone with:
 ```
 
 See [the R4 report](docs/M8C_R4_REPORT.md) for its current results and limitations.
+
+The R4 test scene also accepts `--es painter_water_style clear`, `jade`,
+`bright`, or `legacy` on the Android launch command. These are manual material
+choices on the same scene; automatic biome assignment is future work. See
+[the R4 water report](docs/M8C_R4_WATER_REPORT.md) for phone captures.

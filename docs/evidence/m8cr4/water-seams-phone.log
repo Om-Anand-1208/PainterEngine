@@ -1,0 +1,3 @@
+PASS option 1 PNG decode 1024x1024, max edge delta 0
+PASS option 2 PNG decode 1024x1024, max edge delta 0
+PASS option 3 PNG decode 1024x1024, max edge delta 0

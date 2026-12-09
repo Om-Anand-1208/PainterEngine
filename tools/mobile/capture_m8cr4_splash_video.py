@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture and crop phone-rendered entry frames; raw video stays in temporary storage."""
+"""Capture and crop phone-rendered entry-ring frames; raw video stays in temporary storage."""
 import argparse,subprocess,time,re,io,json
 from pathlib import Path
 from PIL import Image
@@ -14,7 +14,7 @@ try:
  adb('shell','input','swipe','208','547','208','425','12000');proc.wait(timeout=30)
  lines=adb('logcat','-d','-v','epoch','-s','PainterEngine:I','*:S').splitlines();events=[]
  for l in lines:
-  if 'PAINTER_SPLASH event=entry' in l:
+  if 'PAINTER_WATER_ENTRY ring=1' in l:
    stamp=float(l.split()[0])
    if stamp>=mark:events.append(stamp)
  if not events:raise RuntimeError('No entry event')

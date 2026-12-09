@@ -11,7 +11,6 @@
 #include "platform/mobile/walk_ground.hpp"
 #include "platform/mobile/lake_swim.hpp"
 #include "platform/mobile/lake_swim_r4.hpp"
-#include "platform/mobile/lake_splash_r4.hpp"
 #endif
 #include <SDL3/SDL_main.h>
 #include <glm/gtc/matrix_transform.hpp>
@@ -37,6 +36,7 @@ struct Options {
     bool reverseDrawOrder{};
     std::filesystem::path asset;
     std::filesystem::path skyPanorama;
+    std::filesystem::path waterTexture;
 #ifdef __ANDROID__
     std::filesystem::path shaderDir;
     bool explore{};
@@ -124,6 +124,7 @@ Options parse(int argc, char** argv) {
             char* end=nullptr;errno=0;const char* begin=argv[++i];float phase=std::strtof(begin,&end);
             if(errno||end==begin||*end||!std::isfinite(phase)||phase<0||phase>m8b::tau)throw std::runtime_error("Invalid effect phase");options.fixedPhase=phase;continue;
         }
+        if (flag == "--water-texture" && i + 1 < argc) { options.waterTexture=argv[++i]; if(options.waterTexture.empty()) throw std::runtime_error("Empty water texture path"); continue; }
         if (flag == "--sky-panorama" && i + 1 < argc) { options.skyPanorama=argv[++i]; if(options.skyPanorama.empty()) throw std::runtime_error("Empty panorama path"); continue; }
         if (flag == "--environment" && i + 1 < argc) {
             std::string_view value(argv[++i]);
@@ -372,6 +373,20 @@ void run(Options options, std::atomic_uint& validationErrors) {
         }
         if(count!=1)throw std::runtime_error("Expected exactly one authored water surface");
     }
+    if(!options.waterTexture.empty()) {
+        if(!isR4JungleScene(options.asset)) throw std::invalid_argument("Water texture override requires the R4 lake");
+        std::ifstream file(options.waterTexture,std::ios::binary|std::ios::ate);
+        auto size=file.tellg();if(size<=0 || size>16*1024*1024)throw std::invalid_argument("Invalid water PNG size");
+        std::vector<uint8_t> bytes(static_cast<size_t>(size));
+        if(!file.seekg(0).read(reinterpret_cast<char*>(bytes.data()),size))throw std::runtime_error("Water PNG read failed");
+        auto image=decodePng(bytes);
+        if(image.width!=image.height || image.width>2048)throw std::invalid_argument("Water texture must be square and at most 2048 pixels");
+        auto imageId=materials.addImage(std::move(image));auto texture=materials.addTexture({imageId,{}});
+        MaterialData data{};data.texture=texture;auto material=materials.addMaterial(data);unsigned count=0;
+        for(auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface") {item.material=material;item.paintedWater=true;++count;}
+        if(count!=1)throw std::runtime_error("Expected one water surface for texture override");
+        std::cout << "R4 painted water texture loaded\n";
+    }
     std::vector<DrawItem> shadowFitItems;
     if (options.localShadowFit) {
         size_t terrainCount=0;
@@ -390,12 +405,6 @@ void run(Options options, std::atomic_uint& validationErrors) {
     Player player({0,0,spawnZ});
     LakeSwim lakeSwim;
     painter::lake_r4::State lakeR4;
-    painter::lake_r4::Splash splashR4;
-    float splashStrokeDelay=0.f;
-    MeshId splashMesh=0;
-    if(isR4JungleScene(options.asset) && options.explore) splashMesh=registry.add(makeMesh(Shape::Sphere),"r4_splash_droplet");
-    const size_t staticSceneSize=scene.size();
-    if(isR4JungleScene(options.asset) && options.explore) scene.reserve(staticSceneSize+splashR4.particles.size());
     auto explorationPose=[&](){ auto p=player.pose(); if(isR4JungleScene(options.asset) && lakeR4.initialized) { float offset=lakeR4.eye-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } else if(lakeSwim.swimming()) { float offset=lakeSwim.eyeY()-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } return p; };
     Hud hud(2.222222f);
     if (options.explore) {
@@ -624,27 +633,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
                 auto feet=player.feet(); auto pose=player.pose();
                 lakeR4.update(feet.x,feet.z,player.groundHeight(),pose.eye.y,seconds,controls.dive,controls.jump&&wasSwimming,controls.reset);
                 effects.reserved=lakeR4.underwater?4.f:3.f;
-                splashStrokeDelay=std::max(0.f,splashStrokeDelay-std::clamp(seconds,0.f,.05f));
-                auto emitSplash=[&](float strength){
-                    // Place the first-person splash within the horizontal view at water level.
-                    float dx=pose.target.x-pose.eye.x,dz=pose.target.z-pose.eye.z;
-                    float length=std::max(std::hypot(dx,dz),.001f);
-                    splashR4.emit(feet.x+dx/length*1.7f,feet.z+dz/length*1.7f,painter::lake_r4::surface,strength);
-                };
-                if(controls.reset) {splashR4.clear();splashStrokeDelay=0.f;}
-                else if(!wasSwimming && lakeR4.swimming) {
-                    emitSplash(.8f);splashStrokeDelay=.8f;
-                    __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SPLASH event=entry active=%u",splashR4.active());
-                } else if(lakeR4.swimming && !lakeR4.underwater && splashStrokeDelay<=0.f && std::hypot(controls.forward,controls.right)>.25f) {
-                    emitSplash(.35f);splashStrokeDelay=.8f;
-                }
-                splashR4.update(seconds,painter::lake_r4::surface);
-                scene.resize(staticSceneSize);
-                for(const auto& drop:splashR4.particles) if(drop.life>0.f && drop.age<drop.life) {
-                    float scale=.035f*(1.f-.55f*drop.age/drop.life);
-                    auto model=glm::scale(glm::translate(glm::mat4(1),glm::vec3(drop.x,drop.y,drop.z)),glm::vec3(scale*.65f,scale*1.6f,scale*.65f));
-                    DrawItem item{splashMesh,{model,glm::vec4(.62f,.9f,.95f,1.f)},0};item.skipShadow=true;scene.push_back(item);
-                }
+                if(!wasSwimming && lakeR4.swimming) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_WATER_ENTRY ring=1");
                 session.renderer().setLakeSplash({lakeR4.x,lakeR4.z,lakeR4.age,lakeR4.age<3.f?1.f:0.f});
                 if(wasSwimming!=lakeR4.swimming || wasUnderwater!=lakeR4.underwater)
                     __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_LAKE swimming=%d underwater=%d floor=%.3f eye=%.3f",int(lakeR4.swimming),int(lakeR4.underwater),player.groundHeight(),lakeR4.eye);

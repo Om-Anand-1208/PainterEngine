@@ -57,7 +57,7 @@ vec3 r4Mist(vec3 lit, vec3 world) {
     float mist=min(.10,1.-exp(-.040*dist*density/6.));
     return mix(fogged,vec3(.55,.72,.69),mist);
 }
-vec3 r4Water(vec3 base,vec3 n,float visibility) {
+vec3 r4Water(vec3 base,vec3 n,float visibility,bool paintedOverride) {
     vec2 p=worldPosition.xz;float t=frame.environmentEffects.x;
     float r=r4Radius(p);float shallow=smoothstep(.78,1.01,r);
     float a=dot(p,vec2(2.6,1.4))+1.1*sin(p.y*.54+3.*t)+5.*t;
@@ -71,7 +71,7 @@ vec3 r4Water(vec3 base,vec3 n,float visibility) {
     vec3 body=mix(vec3(.012,.27,.34),vec3(.10,.60,.47),shallow);
     float patches=r4Noise(p*vec2(.8,1.25)+vec2(cos(t),sin(t))*.10);
     float clusters=smoothstep(.38,.73,patches);
-    body=mix(body,base,.015)*mix(.84,1.13,clusters);
+    body=mix(body,base,paintedOverride ? .88 : .015)*mix(.84,1.13,clusters);
     body*=clamp(frame.ambient.rgb+frame.direct.rgb*max(wn.y,0.)*visibility,0.,1.);
     vec3 refl=environmentSkyBase(reflect(-v,wn));
     float lines=smoothstep(.66,.79,r4Noise(p*vec2(1.4,2.3)+vec2(cos(t),sin(t))*.15))*fa*fb;
@@ -142,8 +142,8 @@ float lakeNoise(vec2 p) {
     vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
     return mix(mix(lakeHash(i),lakeHash(i+vec2(1,0)),f.x),mix(lakeHash(i+vec2(0,1)),lakeHash(i+vec2(1,1)),f.x),f.y);
 }
-vec3 jungleLake(vec3 base,vec3 n,float visibility) {
-    if(frame.environmentEffects.w>=3.0) return r4Water(base,n,visibility);
+vec3 jungleLake(vec3 base,vec3 n,float visibility,bool paintedOverride) {
+    if(frame.environmentEffects.w>=3.0) return r4Water(base,n,visibility,paintedOverride);
     vec2 p=worldPosition.xz; float phase=frame.environmentEffects.x;
     vec2 drift=.12*vec2(cos(phase),sin(phase));
     float broad=lakeNoise(p*.35+drift);
@@ -174,8 +174,13 @@ vec3 animeMaterial(vec3 colour) {
 }
 
 void main() {
+    vec2 sampleUV=textureUV;
+    if(!diagnosticExplicitLod && coverage.mask.w>2.5 && frame.environmentEffects.z>.5) {
+        float phase=frame.environmentEffects.x;
+        sampleUV+=vec2(cos(phase)-1.,sin(phase))*.006;
+    }
     vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod)
-                                         : texture(baseColour, textureUV);
+                                         : texture(baseColour, sampleUV);
     vec3 sampleColour = sampled.rgb;
     if (coverage.mask.x > 0.5 && sampled.a * coverage.mask.z < coverage.mask.y) discard;
     float largest = max(max(abs(worldNormal.x), abs(worldNormal.y)), abs(worldNormal.z));
@@ -187,7 +192,7 @@ void main() {
     if (!gl_FrontFacing) n = -n;
     if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
         if(!diagnosticExplicitLod && coverage.mask.w>0.5 && frame.environmentEffects.z>0.5) {
-            vec3 water=coverage.mask.w>1.5 ? jungleLake(vertexColour*sampleColour,n,1.0) : m8bWater(vertexColour*sampleColour,n,1.0);
+            vec3 water=coverage.mask.w>1.5 ? jungleLake(vertexColour*sampleColour,n,1.0,coverage.mask.w>2.5) : m8bWater(vertexColour*sampleColour,n,1.0);
             outColour=vec4(environmentFog(water,worldPosition),1.0);
             return;
         }

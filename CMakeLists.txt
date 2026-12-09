@@ -68,6 +68,13 @@ if(BUILD_TESTING)
     target_compile_features(lake_splash_r4 PRIVATE cxx_std_20)
     target_include_directories(lake_splash_r4 PRIVATE src/platform/mobile)
     add_test(NAME lake_splash_r4 COMMAND lake_splash_r4)
+    add_executable(water_texture_seam tests/water_texture_seam.cpp)
+    target_compile_features(water_texture_seam PRIVATE cxx_std_20)
+    target_link_libraries(water_texture_seam PRIVATE PNG::PNG)
+    add_test(NAME water_texture_seam COMMAND water_texture_seam
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m8c-r4/water/clear.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m8c-r4/water/jade.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/demo/m8c-r4/water/bright.png")
     add_executable(mobile_explore tests/mobile_explore.cpp)
     target_compile_features(mobile_explore PRIVATE cxx_std_20)
     target_include_directories(mobile_explore PRIVATE src/platform/mobile)

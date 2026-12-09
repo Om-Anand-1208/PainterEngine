@@ -1,5 +1,7 @@
 # M8C-R4 — jungle lake iteration (partial, not artistically accepted)
 
+**Historical checkpoint:** a later [water-material iteration](M8C_R4_WATER_REPORT.md) supersedes the APK and droplet details in this report.
+
 The R3 lake remains available and the new candidate is a separate `jungle-r4` Android scene. This is an incremental experiment, **not** completion of the requested reference-quality environment or full physics. The user has not approved the result. Baseline: `8e362245b2abf3d3315b6d49b1467e82e17c0961`. No M8D, main merge or long stress test was started.
 
 ## User direction and feedback in this run
@@ -37,3 +39,5 @@ Research context: [GPU Gems: Effective Water Simulation](https://developer.nvidi
 ## Follow-up: water art options
 
 The user liked the circular splash ring, rejected the current droplets and asked for anime-water research plus generated texture options before choosing an implementation. The research includes [NVIDIA's periodic-wave discussion](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models), [a stylized-water breakdown covering depth, foam, normal waves and layered caustics](https://www.stevensmith-art.com/blog/vertex-color-blending-in-unreal-5-rmbyz), and [a shader study using scene depth for shallow colour and foam](https://www.hqhs.me/work/shaders). These are research references only; no code or third-party assets were downloaded from them. The three [concept studies and prompts](../assets/research/m8c-r4/water-options/) are AI-generated originals, not copies of the private references, and do not demonstrate seamless tiling, animation, transparency, device performance or artistic acceptance. The splash ring remains; the present droplets are rejected and await redesign.
+
+The user later chose to retain all three water directions for different terrain. Their current manual R4 implementation and phone evidence are recorded in [M8C_R4_WATER_REPORT.md](M8C_R4_WATER_REPORT.md).

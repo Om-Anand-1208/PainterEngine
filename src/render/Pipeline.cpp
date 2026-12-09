@@ -205,7 +205,7 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 1, 1, &textureSet, 0, nullptr);
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(item.object), &item.object);
         if (painterly_) vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(item.art), &item.art);
-        const glm::vec4 mask(material.alphaMode == AlphaMode::Mask ? 1.f : 0.f, material.alphaCutoff, material.factor[3], item.water ? (item.lakeWater ? 2.f : 1.f) : 0.f);
+        const glm::vec4 mask(material.alphaMode == AlphaMode::Mask ? 1.f : 0.f, material.alphaCutoff, material.factor[3], item.water ? (item.paintedWater ? 3.f : (item.lakeWater ? 2.f : 1.f)) : 0.f);
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData)+sizeof(ArtProfile), sizeof(mask), &mask);
         draw.meshes.draw(cmd, static_cast<MeshId>(item.mesh));
     }
