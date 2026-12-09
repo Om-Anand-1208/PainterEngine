@@ -1,0 +1,15 @@
+# Water texture directions — AI-generated review studies
+
+Three original images were generated with the built-in image-generation tool at the user's request. They are concept studies, not approved assets or engine screenshots. They have not been verified for tile seams, animation, mipmaps, transparency, or mobile rendering. The private reference files were not uploaded or used as image inputs. The existing water material has not been changed. The user is choosing a direction; rejected current splash droplets await redesign while the existing circular ring should be preserved.
+
+- `a-clear-turquoise.png`: clear turquoise, irregular broken highlights, suggested shallow bed.
+- `b-painterly-jade.png`: vivid jade and emerald fragmented brush clusters.
+- `c-anime-highlights.png`: cleaner cyan/teal fields, thin interrupted highlights and sparse sparkles.
+
+Prompts used:
+
+> Use case: stylized-concept. Asset type: original game texture study, Option A. Create one square top-down seamless-looking albedo texture of a tranquil shallow fantasy jungle lake in rich clear turquoise and aquamarine, for a semi-realistic anime environment. Show irregular delicate broken ivory and pale cyan caustic brush marks, layered transparent-looking color patches and a subtle suggestion of sandy lakebed underneath, like a meticulously painted animated film background. Small natural asymmetric shapes and varied soft/hard painted edges, not a regular grid. Even illumination without vignette, no shadows, no horizon, no objects, no text, no labels, no watermark, no photographic rendering. The whole canvas is the water texture. Original artwork.
+
+> Use case: stylized-concept. Asset type: original game texture study, Option B. Create one square top-down seamless-looking texture of a tranquil anime fantasy jungle lake, highly detailed impressionistic hand-painted look with interlocking fragmented color clusters and short directional brush strokes in emerald, jade, aqua and bright turquoise, fine selective warm sunlit accents. Irregular nuanced medium and small shapes with open calm areas; expressive but cohesive and not noisy. No regular grid, no repeated stripes, no bubbles, no giant round blobs. Even illumination, no vignette, no shadows, no shoreline, no objects, no text, no labels, no watermark, no photorealism. Full canvas is a flat water albedo texture. Original artwork.
+
+> Use case: stylized-concept. Asset type: original game texture study, Option C. Create one square top-down seamless-looking stylized anime lake water albedo texture in clear cyan and deeper teal. Delicate sinuous interrupted pale highlights and short narrow ripple fragments form asymmetrical organic networks, with painted translucent-looking layers and sparse glittering accents, more graphic and cel-painted than watercolor. Calm tropical fantasy daylight, attractive readable pattern at both near and far scale. Avoid large white bands, grids, perfectly repeating shapes, foam blobs, photographic water, 3D render. No vignette, no horizon, no objects, no text, no labels, no watermark. The full canvas is a flat painted water texture. Original artwork.
