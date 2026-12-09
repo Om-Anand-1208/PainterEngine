@@ -39,6 +39,11 @@ int main(){
    setFrame(d,light,{m8b::tau,0,1,1});auto lakeWrap=d.draw(std::span(&lake,1));int lakeDelta=0;for(size_t i=0;i<lake0.size();++i)lakeDelta=std::max(lakeDelta,std::abs(int(lake0[i])-int(lakeWrap[i])));require(lakeDelta<=1,"lake phase wrap changed output");
    setFrame(d,light,{0,0,1,1},{0,0,.35f,1});auto splash=d.draw(std::span(&lake,1));require(splash!=lake0,"lake entry ripple did not affect rendered pixels");
    setFrame(d,light,{0,0,1,2});auto submergedSky=d.draw({});require(submergedSky!=sky,"underwater background did not change");
+   setFrame(d,light,{0,0,1,3});auto r4Sky=d.draw({});auto r4Water=d.draw(std::span(&lake,1));
+   require(r4Sky==sky,"R4 above-water sky incorrectly tinted");require(r4Water!=lake0,"R4 water did not select its own shading");
+   setFrame(d,light,{.2f,0,1,3});auto r4Animated=d.draw(std::span(&lake,1));require(r4Animated!=r4Water,"R4 water did not animate");
+   setFrame(d,light,{m8b::tau,0,1,3});auto r4Wrap=d.draw(std::span(&lake,1));int r4Delta=0;for(size_t i=0;i<r4Water.size();++i)r4Delta=std::max(r4Delta,std::abs(int(r4Water[i])-int(r4Wrap[i])));require(r4Delta<=1,"R4 phase wrap changed output");
+   setFrame(d,light,{0,0,1,4});auto r4SubmergedSky=d.draw({});require(r4SubmergedSky==submergedSky,"R4 underwater sky incorrect");
    auto front=opaque;front.object.model=glm::scale(glm::translate(glm::mat4(1),glm::vec3(0,0,-.2f)),glm::vec3(.25f,.25f,1));
    std::array<DrawItem,2> withFront{water,front};auto both=d.draw(withFront);auto frontOnly=d.draw(std::span(&front,1));
    for(int c=0;c<4;++c)require(pixel(both,8,8,c)==pixel(frontOnly,8,8,c),"water overrode foreground depth");

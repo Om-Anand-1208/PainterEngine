@@ -10,7 +10,7 @@ layout(set=0,binding=0,std140) uniform SceneFrame {
 layout(set=1,binding=0) uniform sampler2D paintedPanorama;
 const float PI=3.14159265358979323846;
 void main(){
-    if(frame.environmentEffects.w>1.5){outColour=vec4(.015,.20,.23,1.0);return;}
+    if((frame.environmentEffects.w>1.5 && frame.environmentEffects.w<2.5) || frame.environmentEffects.w>3.5){outColour=vec4(.015,.20,.23,1.0);return;}
     vec4 p=frame.inverseViewProjection*vec4(ndc,1.0,1.0);
     vec3 ray=normalize(p.xyz/p.w-frame.eyeDensity.xyz);
     vec2 uv=vec2(atan(ray.z,ray.x)/(2.0*PI)+0.5,0.5-asin(clamp(ray.y,-1.0,1.0))/PI);

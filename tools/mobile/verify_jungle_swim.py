@@ -3,7 +3,7 @@
 import argparse,io,json,re,subprocess,time
 from pathlib import Path
 from PIL import Image
-p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',required=True,type=Path);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False);app='org.painterengine.mobile';result={}
+p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',required=True,type=Path);p.add_argument('--scene',default='jungle-lake',choices=('jungle-lake','jungle-r4'));a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False);app='org.painterengine.mobile';result={}
 def adb(*x,binary=False):
  r=subprocess.run([a.adb,*x],capture_output=True,check=True,timeout=30).stdout;return r if binary else r.decode(errors='replace')
 def safe():
@@ -26,14 +26,18 @@ def shot(name):
  im.crop((0,75,1600,675)).save(a.output/name)
 try:
  result['start_thermal']=safe();adb('shell','am','force-stop',app);mark=time.time()
- adb('shell','am','start','-n',app+'/.PainterActivity','--es','painter_scene','jungle-lake','--es','painter_run','interactive','--es','painter_explore','on','--es','painter_quality','medium','--es','painter_fps_cap','30')
+ adb('shell','am','start','-n',app+'/.PainterActivity','--es','painter_scene',a.scene,'--es','painter_run','interactive','--es','painter_explore','on','--es','painter_quality','medium','--es','painter_fps_cap','30')
  wait(lambda:foreground() and any('PAINTER_POSE event=first_frame' in x for x in logs(mark)),60);time.sleep(1);shot('shore.png')
  entered=False
  for _ in range(3):
   safe();adb('shell','input','swipe','208','547','208','425','5000');time.sleep(.5)
   if any('PAINTER_LAKE swimming=1' in x for x in logs(mark)):entered=True;break
  if not entered:raise RuntimeError('Did not reach water with synthetic joystick')
- result['entered_water']=True;shot('surface.png')
+ result['entered_water']=True
+ if a.scene=='jungle-r4':
+  result['splash_entry_event']=any('PAINTER_SPLASH event=entry active=' in x for x in logs(mark))
+  if not result['splash_entry_event']:raise RuntimeError('No splash emission event observed')
+ shot('surface.png')
  # Entry is shallow; move farther from the bank before requesting a dive.
  safe();adb('shell','input','swipe','208','547','208','425','4000');time.sleep(.5)
  diveMark=time.time();adb('shell','input','tap','1008','547')

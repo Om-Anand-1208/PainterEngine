@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "event": true,
+  "frames": 5,
+  "frame_spacing": "0.05, 0.15, 0.25, 0.4 and 0.6 seconds after event; capture startup alignment approximate"
+}

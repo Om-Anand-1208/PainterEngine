@@ -1,0 +1,2 @@
+PASS dry jump, wading, hysteresis, dive, floor clamp, surface, exit, reset, invalid dt
+PASS deterministic emission, bounded capacity, gravity, expiry and clear

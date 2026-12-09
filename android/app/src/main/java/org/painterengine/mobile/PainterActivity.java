@@ -39,7 +39,7 @@ public final class PainterActivity extends SDLActivity {
     @Override protected String[] getArguments() {
         try {
             Path root=PainterAssets.stage(getFilesDir().toPath().resolve("painter-assets"), path -> getAssets().open(path));
-            String scene=preset("painter_scene","jungle-lake","arch","tree","temple","valley","pool","m8c-hero-study","m8cr3-corner","jungle-lake",
+            String scene=preset("painter_scene","jungle-lake","arch","tree","temple","valley","pool","m8c-hero-study","m8cr3-corner","jungle-lake","jungle-r4",
                 "m8cr2-rock-raw","m8cr2-rock-current","m8cr2-rock-anime","m8cr2-wood-raw","m8cr2-wood-current","m8cr2-wood-anime");
             String lighting=preset("painter_lighting","shadow","lit","shadow");
             String art=preset("painter_art","standard","standard","anime","hybrid","painterly");
@@ -47,21 +47,21 @@ public final class PainterActivity extends SDLActivity {
             String atmosphere=preset("painter_atmosphere","daylight","off","daylight");
             String shadow=preset("painter_shadow_size","512","512","1024","2048");
             String run=preset("painter_run","interactive","interactive","short");
-            String explore=preset("painter_explore", run.equals("interactive") && (scene.equals("valley")||scene.equals("pool")||scene.equals("m8cr3-corner")||scene.equals("jungle-lake")) ? "on" : "off", "on", "off");
-            String name=scene.equals("jungle-lake") ? "jungle-lake.glb" : scene.equals("m8cr3-corner") ? "m8cr3-corner.glb" : scene.startsWith("m8cr2-") ? scene+".glb" : scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : scene.equals("m8c-hero-study") ? "m8c-hero-study.glb" : "valley-courtyard.glb";
+            String explore=preset("painter_explore", run.equals("interactive") && (scene.equals("valley")||scene.equals("pool")||scene.equals("m8cr3-corner")||(scene.equals("jungle-lake")||scene.equals("jungle-r4"))) ? "on" : "off", "on", "off");
+            String name=scene.equals("jungle-r4") ? "jungle-lake-r4.glb" : scene.equals("jungle-lake") ? "jungle-lake.glb" : scene.equals("m8cr3-corner") ? "m8cr3-corner.glb" : scene.startsWith("m8cr2-") ? scene+".glb" : scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : scene.equals("m8c-hero-study") ? "m8c-hero-study.glb" : "valley-courtyard.glb";
             ArrayList<String> args=new ArrayList<>(Arrays.asList("--asset",root.resolve("scenes").resolve(name).toString(),
                 "--shader-dir",root.resolve("shaders").toString(),"--art",art,"--lighting",lighting,
                 "--environment",atmosphere,"--foliage-mips","ordinary","--benchmark"));
             args.addAll(Arrays.asList("--shadow-filter",shadowFilter));
-            String sky=strictPreset("painter_sky",(scene.equals("m8cr3-corner")||scene.equals("jungle-lake")) ? "painted" : "analytic","analytic","painted");
+            String sky=strictPreset("painter_sky",(scene.equals("m8cr3-corner")||(scene.equals("jungle-lake")||scene.equals("jungle-r4"))) ? "painted" : "analytic","analytic","painted");
             if(sky.equals("painted")) {
                 if(!atmosphere.equals("daylight")) throw new IllegalArgumentException("Painted sky requires daylight");
                 args.addAll(Arrays.asList("--sky-panorama",root.resolve("skies/m8cr3-panorama.png").toString()));
             }
             if(explore.equals("on")) args.add("--explore");
             // Old presets remain off by default. Pool is the new opt-in demo.
-            String effects=strictPreset("painter_effects",(scene.equals("pool")||scene.equals("m8cr3-corner")||scene.equals("jungle-lake"))&&atmosphere.equals("daylight")?"all":"off","off","clouds","water","all");
-            String style=strictPreset("painter_daylight_style",(scene.equals("pool")||scene.equals("m8cr3-corner")||scene.equals("jungle-lake"))&&atmosphere.equals("daylight")?"anime":"classic","classic","anime");
+            String effects=strictPreset("painter_effects",(scene.equals("pool")||scene.equals("m8cr3-corner")||(scene.equals("jungle-lake")||scene.equals("jungle-r4")))&&atmosphere.equals("daylight")?"all":"off","off","clouds","water","all");
+            String style=strictPreset("painter_daylight_style",(scene.equals("pool")||scene.equals("m8cr3-corner")||(scene.equals("jungle-lake")||scene.equals("jungle-r4")))&&atmosphere.equals("daylight")?"anime":"classic","classic","anime");
             args.addAll(Arrays.asList("--daylight-style",style,"--clouds",effects.equals("clouds")||effects.equals("all")?"on":"off","--water",effects.equals("water")||effects.equals("all")?"on":"off"));
             String phase=getIntent().getStringExtra("painter_phase");
             if (phase != null) {
@@ -85,7 +85,7 @@ public final class PainterActivity extends SDLActivity {
             else if(scene.equals("valley")) args.addAll(Arrays.asList("--courtyard-view","eye"));
             else if(scene.equals("m8c-hero-study")) args.addAll(Arrays.asList("--courtyard-view","eye"));
             else if(scene.equals("m8cr3-corner")) args.addAll(Arrays.asList("--courtyard-view","eye"));
-            else if(scene.equals("jungle-lake")) args.addAll(Arrays.asList("--courtyard-view","eye","--fog-density","0.035"));
+            else if((scene.equals("jungle-lake")||scene.equals("jungle-r4"))) args.addAll(Arrays.asList("--courtyard-view","eye","--fog-density","0.035"));
             else if(scene.startsWith("m8cr2-")) args.addAll(Arrays.asList("--courtyard-view","eye"));
             Log.i("PainterEngine","PAINTER_BOOT scene="+scene+" lighting="+lighting+" art="+art+" atmosphere="+atmosphere+" shadow="+shadow+" run="+run+" explore="+explore);
             return args.toArray(new String[0]);

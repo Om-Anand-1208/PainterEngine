@@ -1,5 +1,6 @@
 #pragma once
 #include "explore.hpp"
+#include "jungle_r4_placements.hpp"
 namespace painter::explore {
 struct Triangle { V3 a,b,c; };
 // Query explicitly designated walkable ground only; not arbitrary roofs or furniture.
@@ -41,4 +42,12 @@ inline std::vector<Box> jungleLakeObstacles(){
         boxes.push_back({{p.x-.25f,-1,p.y-.35f},{p.x+.25f,10,p.y+.35f}});
     return boxes;
 }
+inline std::vector<Box> jungleR4Obstacles(){
+    auto boxes=jungleLakeObstacles();
+    boxes.erase(boxes.begin()+4,boxes.begin()+4+27);
+    for(float x:{-1.48f,1.48f}) boxes.push_back({{x-.38f,-2,-10.98f},{x+.38f,12,-10.02f}});
+    for(auto p:jungleR4Trees) boxes.push_back({{p[0]-p[2],-4,p[1]-p[2]},{p[0]+p[2],20,p[1]+p[2]}});
+    return boxes;
+}
+
 }

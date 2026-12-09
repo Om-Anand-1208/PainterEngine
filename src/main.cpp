@@ -10,6 +10,8 @@
 #include "platform/mobile/recovery.hpp"
 #include "platform/mobile/walk_ground.hpp"
 #include "platform/mobile/lake_swim.hpp"
+#include "platform/mobile/lake_swim_r4.hpp"
+#include "platform/mobile/lake_splash_r4.hpp"
 #endif
 #include <SDL3/SDL_main.h>
 #include <glm/gtc/matrix_transform.hpp>
@@ -67,7 +69,8 @@ struct Options {
     bool shadowSpecified{},forceComposite{},showOverlay{true};
 };
 
-bool isJungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake.glb"; }
+bool isR4JungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake-r4.glb"; }
+bool isJungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake.glb" || isR4JungleScene(path); }
 bool hasWaterScene(const std::filesystem::path& path) {
     return path.filename()=="pool-courtyard.glb" || path.filename()=="hero-corner.glb" || path.filename()=="m8cr3-corner.glb" || isJungleScene(path);
 }
@@ -358,7 +361,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     std::cout << "Scene: " << scene.size() << " instances\n";
     LightConfig sceneLight{};
     if(options.animeDaylight){sceneLight.ambient={m8b::ambient[0],m8b::ambient[1],m8b::ambient[2]};sceneLight.direct={m8b::direct[0],m8b::direct[1],m8b::direct[2]};}
-    m8b::Effects effects{options.fixedPhase.value_or(0.f),options.clouds?1.f:0.f,options.water?1.f:0.f,isJungleScene(options.asset)?(options.courtyardView=="underwater"?2.f:1.f):0.f};
+    m8b::Effects effects{options.fixedPhase.value_or(0.f),options.clouds?1.f:0.f,options.water?1.f:0.f,isR4JungleScene(options.asset)?(options.courtyardView=="underwater"?4.f:3.f):(isJungleScene(options.asset)?(options.courtyardView=="underwater"?2.f:1.f):0.f)};
     if(isJungleScene(options.asset)) for(auto& item:scene) if(registry.at(item.mesh).name=="m8b_water_surface") item.lakeWater=true;
     if(options.water){
         unsigned count=0;
@@ -386,7 +389,14 @@ void run(Options options, std::atomic_uint& validationErrors) {
     const float spawnZ=isJungleScene(options.asset)?12.f:4.5f;
     Player player({0,0,spawnZ});
     LakeSwim lakeSwim;
-    auto explorationPose=[&](){ auto p=player.pose(); if(lakeSwim.swimming()) { float offset=lakeSwim.eyeY()-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } return p; };
+    painter::lake_r4::State lakeR4;
+    painter::lake_r4::Splash splashR4;
+    float splashStrokeDelay=0.f;
+    MeshId splashMesh=0;
+    if(isR4JungleScene(options.asset) && options.explore) splashMesh=registry.add(makeMesh(Shape::Sphere),"r4_splash_droplet");
+    const size_t staticSceneSize=scene.size();
+    if(isR4JungleScene(options.asset) && options.explore) scene.reserve(staticSceneSize+splashR4.particles.size());
+    auto explorationPose=[&](){ auto p=player.pose(); if(isR4JungleScene(options.asset) && lakeR4.initialized) { float offset=lakeR4.eye-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } else if(lakeSwim.swimming()) { float offset=lakeSwim.eyeY()-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } return p; };
     Hud hud(2.222222f);
     if (options.explore) {
         const bool poolScene=options.asset.filename()=="pool-courtyard.glb";
@@ -411,7 +421,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             {{-5.36f,0,-5.16f},{-4.64f,2.8f,-4.44f}},{{-2.86f,0,-5.16f},{-2.14f,2.8f,-4.44f}},{{2.14f,0,-5.16f},{2.86f,2.8f,-4.44f}},{{4.64f,0,-5.16f},{5.36f,2.8f,-4.44f}},{{-1.73f,0,-5.12f},{-1.27f,2,-4.48f}},{{1.27f,0,-5.12f},{1.73f,2,-4.48f}},
             {{-3.3f,-1,-2.3f},{3.3f,3,2.3f}}}; // no swimming in M8B; conservatively block basin
         if(heroScene) { auto authored=m8cr3Obstacles(); obstacles.assign(authored.begin(),authored.end()); }
-        if(jungleScene) obstacles=jungleLakeObstacles();
+        if(jungleScene) obstacles=isR4JungleScene(options.asset)?jungleR4Obstacles():jungleLakeObstacles();
 
     }
 #endif
@@ -594,18 +604,51 @@ void run(Options options, std::atomic_uint& validationErrors) {
             auto before=player.feet(); auto controls=window.explorationTouch().consume();
             bool wasGrounded=player.grounded(); float previousVerticalVelocity=player.verticalVelocity();
             auto movement=controls;
-            if(lakeSwim.swimming()) { movement.forward*=.55f;movement.right*=.55f;movement.run=false;movement.jump=false; }
+            const bool swimming = isR4JungleScene(options.asset) ? lakeR4.swimming : lakeSwim.swimming();
+            if(swimming) { movement.forward*=.55f;movement.right*=.55f;movement.run=false;movement.jump=false; }
             player.update(movement, seconds, player.groundHeight());
             auto candidate=player.feet();
-            const bool inLake=isJungleScene(options.asset) && LakeSwim::contains(candidate);
-            auto floor=inLake ? std::optional<float>(-.14f) : floorAt(candidate,walkable,lakeSwim.swimming()?-.14f:player.groundHeight());
-            if (controls.reset) { /* reset returns directly to the validated spawn */ }
-            else if (!floor || walkBlocked(before,candidate,obstacles)) {
+            const bool r4=isR4JungleScene(options.asset);
+            const bool inLake=!r4 && isJungleScene(options.asset) && LakeSwim::contains(candidate);
+            auto floor=r4 && swimming ? floorAt(candidate,walkable,0.f,10.f,10.f) : (inLake ? std::optional<float>(-.14f) : floorAt(candidate,walkable,player.groundHeight()));
+            auto collisionBefore=before,collisionCandidate=candidate;
+            if(r4 && swimming){collisionBefore.y=collisionCandidate.y=-.25f;}
+            else if(r4 && floor) collisionCandidate.y=*floor;
+            if (!controls.reset && (!floor || walkBlocked(collisionBefore,collisionCandidate,obstacles))) {
                 candidate.x=before.x; candidate.z=before.z;
                 player.resolveFeet(candidate,true);
-            } else { player.setGroundHeight(*floor); }
+            } else if(!controls.reset && floor) { player.setGroundHeight(*floor); }
             const bool previouslySwimming=lakeSwim.swimming(),previouslyUnderwater=lakeSwim.underwater();
-            if(isJungleScene(options.asset)) {
+            if(r4) {
+                const bool wasSwimming=lakeR4.swimming,wasUnderwater=lakeR4.underwater;
+                auto feet=player.feet(); auto pose=player.pose();
+                lakeR4.update(feet.x,feet.z,player.groundHeight(),pose.eye.y,seconds,controls.dive,controls.jump&&wasSwimming,controls.reset);
+                effects.reserved=lakeR4.underwater?4.f:3.f;
+                splashStrokeDelay=std::max(0.f,splashStrokeDelay-std::clamp(seconds,0.f,.05f));
+                auto emitSplash=[&](float strength){
+                    // Place the first-person splash within the horizontal view at water level.
+                    float dx=pose.target.x-pose.eye.x,dz=pose.target.z-pose.eye.z;
+                    float length=std::max(std::hypot(dx,dz),.001f);
+                    splashR4.emit(feet.x+dx/length*1.7f,feet.z+dz/length*1.7f,painter::lake_r4::surface,strength);
+                };
+                if(controls.reset) {splashR4.clear();splashStrokeDelay=0.f;}
+                else if(!wasSwimming && lakeR4.swimming) {
+                    emitSplash(.8f);splashStrokeDelay=.8f;
+                    __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SPLASH event=entry active=%u",splashR4.active());
+                } else if(lakeR4.swimming && !lakeR4.underwater && splashStrokeDelay<=0.f && std::hypot(controls.forward,controls.right)>.25f) {
+                    emitSplash(.35f);splashStrokeDelay=.8f;
+                }
+                splashR4.update(seconds,painter::lake_r4::surface);
+                scene.resize(staticSceneSize);
+                for(const auto& drop:splashR4.particles) if(drop.life>0.f && drop.age<drop.life) {
+                    float scale=.035f*(1.f-.55f*drop.age/drop.life);
+                    auto model=glm::scale(glm::translate(glm::mat4(1),glm::vec3(drop.x,drop.y,drop.z)),glm::vec3(scale*.65f,scale*1.6f,scale*.65f));
+                    DrawItem item{splashMesh,{model,glm::vec4(.62f,.9f,.95f,1.f)},0};item.skipShadow=true;scene.push_back(item);
+                }
+                session.renderer().setLakeSplash({lakeR4.x,lakeR4.z,lakeR4.age,lakeR4.age<3.f?1.f:0.f});
+                if(wasSwimming!=lakeR4.swimming || wasUnderwater!=lakeR4.underwater)
+                    __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_LAKE swimming=%d underwater=%d floor=%.3f eye=%.3f",int(lakeR4.swimming),int(lakeR4.underwater),player.groundHeight(),lakeR4.eye);
+            } else if(isJungleScene(options.asset)) {
                 lakeSwim.update(player.feet(),seconds,controls.dive,controls.jump,controls.reset);
                 effects.reserved=lakeSwim.underwater()?2.f:1.f;
                 auto splash=lakeSwim.splashPosition();
@@ -628,7 +671,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             hud.aspect=touch.layout().aspect; hud.rotation=session.renderer().surfaceRotation();
             if(window.qualityMenuOpen()) painter::quality::menu(hud,qualitySettings,options.quality.has_value(),options.fpsCap!=0,session.renderer().effectiveScale(),lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz(),qualityNotice);
             else {
-                hud.build(touch,player.zoom(),lakeSwim.swimming(),lakeSwim.diving());
+                hud.build(touch,player.zoom(),r4?lakeR4.swimming:lakeSwim.swimming(),r4?lakeR4.diving:lakeSwim.diving());
                 hud.rect(.61f,.15f,.07f,.10f,{.035f,.045f,.06f,.72f});hud.text({.645f,.20f},"SET",.008f);
                 if(qualitySettings.overlay)painter::quality::overlay(hud,session.renderer().effectiveScale(),options.fpsCap,lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz());
             }

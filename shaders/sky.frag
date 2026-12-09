@@ -19,7 +19,7 @@ vec3 m8bClouds(vec3 sky,vec3 ray){
 }
 
 void main(){
-    if(frame.environmentEffects.w>1.5){outColour=vec4(.015,.20,.23,1.0);return;}
+    if((frame.environmentEffects.w>1.5 && frame.environmentEffects.w<2.5) || frame.environmentEffects.w>3.5){outColour=vec4(.015,.20,.23,1.0);return;}
     vec4 p=frame.inverseViewProjection*vec4(ndc,1.0,1.0);
     vec3 ray=normalize(p.xyz/p.w-frame.eyeDensity.xyz);
     vec3 sky=mix(frame.horizonStart.rgb,frame.zenithEnabled.rgb,sqrt(clamp(ray.y,0.0,1.0)));

@@ -21,7 +21,7 @@ root=Path(sys.argv[1]); manifest=root/'asset-manifest.json'; d=json.loads(manife
 for name, source in [('shaders/hud.vert.spv','build/android-arm64/shaders/hud.vert.spv'),('shaders/hud.frag.spv','build/android-arm64/shaders/hud.frag.spv'),('shaders/composite.vert.spv','build/android-arm64/shaders/composite.vert.spv'),('shaders/composite.frag.spv','build/android-arm64/shaders/composite.frag.spv'),('scenes/pool-courtyard.glb','assets/demo/m8b/pool-courtyard.glb'),('scenes/m8c-hero-study.glb','assets/demo/m8c/hero-v2.glb')]:
     dest=root/name; shutil.copyfile(source,dest); data=dest.read_bytes()
     d['files'].append({'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
-for name, source in [('shaders/sky_painted.frag.spv','build/android-arm64/shaders/sky_painted.frag.spv'),('skies/m8cr3-panorama.png','assets/research/m8c-r3/panorama.png'),('scenes/m8cr3-corner.glb','assets/demo/m8c-r3/hero-corner.glb'),('scenes/jungle-lake.glb','assets/demo/m8c-r3/jungle-lake.glb')]:
+for name, source in [('shaders/sky_painted.frag.spv','build/android-arm64/shaders/sky_painted.frag.spv'),('skies/m8cr3-panorama.png','assets/research/m8c-r3/panorama.png'),('scenes/m8cr3-corner.glb','assets/demo/m8c-r3/hero-corner.glb'),('scenes/jungle-lake.glb','assets/demo/m8c-r3/jungle-lake.glb'),('scenes/jungle-lake-r4.glb','assets/demo/m8c-r4/jungle-lake-r4.glb')]:
     dest=root/name; dest.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(source,dest); data=dest.read_bytes()
     d['files'].append({'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
 for key in ('rock-raw','rock-current','rock-anime','wood-raw','wood-current','wood-anime'):
@@ -31,7 +31,9 @@ for key in ('rock-raw','rock-current','rock-anime','wood-raw','wood-current','wo
 d['files'].sort(key=lambda x:x['path']); manifest.write_text(json.dumps(d,indent=2)+'\n')
 (root/'asset-list.txt').write_text(''.join(x['path']+'\n' for x in d['files']))
 PYCODE
-for shader in build/android-arm64/shaders/*.spv; do spirv-val --target-env vulkan1.1 "$shader"; done
+if [[ ${PAINTER_PHONE_TESTS_ONLY:-0} != 1 ]]; then
+  for shader in build/android-arm64/shaders/*.spv; do spirv-val --target-env vulkan1.1 "$shader"; done
+fi
 mkdir -p "$stage/classes" "$stage/dex" "$stage/jniLibs/arm64-v8a"
 mapfile -d '' -t java_sources < <(find "$sdl_source/android-project/app/src/main/java" android/app/src/main/java -name '*.java' -print0)
 "$java_home/bin/javac" --release 17 -classpath "$platform" -d "$stage/classes" "${java_sources[@]}"
@@ -53,6 +55,7 @@ if [[ ! -f "$out/debug.keystore" ]]; then
 fi
 "$tools/zipalign" -P 16 -f 4 "$stage/base.apk" "$stage/aligned.apk"
 JAVA_HOME="$java_home" "$tools/apksigner" sign --ks "$out/debug.keystore" --ks-key-alias painterdebug --ks-pass pass:android --key-pass pass:android --out "$out/PainterEngine-mobile-debug.apk" "$stage/aligned.apk"
+if [[ ${PAINTER_PHONE_TESTS_ONLY:-0} != 1 ]]; then
 JAVA_HOME="$java_home" "$tools/apksigner" verify "$out/PainterEngine-mobile-debug.apk"
 "$tools/zipalign" -c -P 16 4 "$out/PainterEngine-mobile-debug.apk"
 python3 tasks/m8_mobile_code/apk_audit.py "$out/PainterEngine-mobile-debug.apk"
@@ -64,4 +67,5 @@ with zipfile.ZipFile(sys.argv[1]) as z:
     if 'assets/scenes/mannequin.glb' in z.namelist(): raise SystemExit('Unexpected retired mannequin')
 print('FPS exploration APK assets present; mannequin absent')
 PYCODE
+fi
 sha256sum "$out/PainterEngine-mobile-debug.apk"

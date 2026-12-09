@@ -6,10 +6,10 @@
 #include <cstddef>
 namespace m8b {
 inline constexpr float tau=6.283185307179586f;
-// Packed std140 vec4: phase radians, clouds strength, water enable, lake mist (1) or underwater (2).
+// Packed std140 vec4: phase radians, clouds strength, water enable, R3 mist (1) or underwater (2), R4 mist (3) or underwater (4).
 struct alignas(16) Effects { float phase{},clouds{},water{},reserved{}; };
 static_assert(sizeof(Effects)==16 && alignof(Effects)==16 && offsetof(Effects,water)==8);
-inline Effects validated(Effects e){if(!std::isfinite(e.phase)||e.phase<0||e.phase>tau||!std::isfinite(e.clouds)||e.clouds<0||e.clouds>1||(e.water!=0&&e.water!=1)||(e.reserved!=0&&e.reserved!=1&&e.reserved!=2))throw std::invalid_argument("invalid M8B effects");return e;}
+inline Effects validated(Effects e){if(!std::isfinite(e.phase)||e.phase<0||e.phase>tau||!std::isfinite(e.clouds)||e.clouds<0||e.clouds>1||(e.water!=0&&e.water!=1)||(e.reserved!=0&&e.reserved!=1&&e.reserved!=2&&e.reserved!=3&&e.reserved!=4))throw std::invalid_argument("invalid M8B effects");return e;}
 // Advance only while foreground and simulation is running. Keep this CPU state
 // outside GPU recovery session. A fixed phase overrides it for reproducible tests.
 inline float advance(float phase,float dt){if(!std::isfinite(phase)||!std::isfinite(dt)||phase<0||phase>tau||dt<0)throw std::invalid_argument("invalid animation time");return std::fmod(phase+std::min(dt,.05f)*tau/120.f,tau);}

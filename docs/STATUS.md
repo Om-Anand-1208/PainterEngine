@@ -1,3 +1,7 @@
+# M8C-R4 — jungle lake and water iteration (partial; not artistically accepted)
+
+The separate R4 lake has a terrain-intersecting shoreline, depth-aware wading and swimming, a revised stylized water treatment and a bounded opaque-droplet splash prototype. Galaxy M05 tests cover standalone swim and splash simulation and a synthetic walkthrough on the final APK; a short phone recording shows the prototype droplets. Splash art quality, final-build lifecycle and user art review remain open. Medium GPU time exceeded the 30 FPS budget in a short earlier-build sample. The user requested phone-only testing going forward; the full regression suite has not been run on the final build. See [M8C_R4_REPORT.md](M8C_R4_REPORT.md). No M8D work has begun.
+
 # M8C-R3 — experimental jungle lake (not artistically accepted)
 
 A larger mountain-ringed jungle lake, scattered ruins, surface mist and a first kinematic swimming/diving prototype run in the existing Vulkan/Android application. GCC Debug and Release passed 73/73 tests; synthetic Galaxy M05 input verified lake entry, diving and resurfacing. The new scene, physical controls, water quality and lifecycle still need user review. Water is not a full fluid simulation. Previous assets and modes remain available. Details, screenshots, sources and user directions are in [M8C_R3_REPORT.md](M8C_R3_REPORT.md). No M8D work has begun.

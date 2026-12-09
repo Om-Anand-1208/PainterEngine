@@ -9,7 +9,10 @@ inline glm::mat4 shadowProjection(const MeshRegistry& meshes, std::span<const Dr
     validateDrawItems(items);
     if (items.empty()) throw std::invalid_argument("Shadow scene has no draw items");
     glm::dvec3 lo(std::numeric_limits<double>::max()), hi(-std::numeric_limits<double>::max());
+    bool hasBounds=false;
     for (const auto& item:items) {
+        if(item.skipShadow) continue;
+        hasBounds=true;
         const auto& mesh=meshes.at(item.mesh);
         for(int i=0;i<8;++i) {
             glm::dvec3 p(i&1?mesh.maximum.x:mesh.minimum.x, i&2?mesh.maximum.y:mesh.minimum.y, i&4?mesh.maximum.z:mesh.minimum.z);
@@ -18,6 +21,7 @@ inline glm::mat4 shadowProjection(const MeshRegistry& meshes, std::span<const Dr
             lo=glm::min(lo,p); hi=glm::max(hi,p);
         }
     }
+    if(!hasBounds) throw std::invalid_argument("Shadow scene has no bounded draw items");
     auto center=(lo+hi)*.5; double radius=glm::length(hi-lo)*.5;
     if (!std::isfinite(radius) || radius<1e-4 || radius>1e4) throw std::invalid_argument("Invalid local shadow scene bounds");
     double dlen=glm::length(glm::dvec3(direction));

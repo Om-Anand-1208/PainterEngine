@@ -239,3 +239,12 @@ The Android debug build defaults to the `jungle-lake` scene. Enter the lake to
 see DIVE; use SURF or UP to return to the surface. Swimming and underwater
 rendering are early approximations, not full fluid physics. Earlier scenes and
 quality settings remain available. See [the R3 report](docs/M8C_R3_REPORT.md).
+
+The separate R4 jungle-lake experiment preserves the previous default scene.
+After installing the debug APK, open R4 on a USB-connected phone with:
+
+```bash
+"$HOME/Android/Sdk/platform-tools/adb" -d shell am start -n org.painterengine.mobile/.PainterActivity --es painter_scene jungle-r4 --es painter_run interactive --es painter_explore on
+```
+
+See [the R4 report](docs/M8C_R4_REPORT.md) for its current results and limitations.

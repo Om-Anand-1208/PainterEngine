@@ -1,0 +1,12 @@
+{
+  "start_thermal": {
+    "battery_c": 31.0,
+    "status": 0
+  },
+  "event": true,
+  "end_thermal": {
+    "battery_c": 32.0,
+    "status": 0
+  },
+  "passed": true
+}
