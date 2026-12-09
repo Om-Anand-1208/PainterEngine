@@ -1,0 +1,14 @@
+[
+  {
+    "sky": "analytic",
+    "image": "analytic.png",
+    "quality": "medium",
+    "thermal": "within bounds"
+  },
+  {
+    "sky": "painted",
+    "image": "painted.png",
+    "quality": "medium",
+    "thermal": "within bounds"
+  }
+]

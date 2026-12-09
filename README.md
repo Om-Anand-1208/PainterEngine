@@ -214,3 +214,28 @@ Desktop options `--quality low|medium|high|ultra`, `--render-scale 50..100`, and
 ```
 
 Offline Blender and material-control tools, visual evidence, measured results and limitations are documented in [M8C_R2_REPORT.md](docs/M8C_R2_REPORT.md). These study assets are research controls, not approved game art.
+
+The M8C-R3 panorama is an opt-in background for the daylight renderer. The
+existing analytic sky remains the default. For example:
+
+```bash
+./build/debug/painter_engine --asset assets/demo/m8c-r3/hero-corner.glb \
+  --courtyard-view eye --lighting shadow --environment daylight \
+  --daylight-style anime --water on \
+  --sky-panorama assets/research/m8c-r3/panorama.png
+```
+
+The input must be a 2:1 PNG (the alpha channel is ignored) at most 2048 pixels wide. The panorama is
+sampled as sRGB and supplies background colour only; it does not illuminate
+objects. On the debug Android APK, `painter_scene=m8cr3-corner` selects this
+experimental scene, and `painter_sky=analytic|painted` selects the sky. Its
+third-party input credits and remaining artistic limitations are documented in
+[the R3 provenance](assets/research/m8c-r3/PROVENANCE.md) and
+[the R3 report](docs/M8C_R3_REPORT.md).
+
+### Experimental jungle lake
+
+The Android debug build defaults to the `jungle-lake` scene. Enter the lake to
+see DIVE; use SURF or UP to return to the surface. Swimming and underwater
+rendering are early approximations, not full fluid physics. Earlier scenes and
+quality settings remain available. See [the R3 report](docs/M8C_R3_REPORT.md).

@@ -16,6 +16,7 @@
 void Renderer::initialize(const MeshRegistry& registry, const Materials& materials, bool lighting, LightConfig light, uint32_t shadowSize, bool benchmark, bool painterly, bool hybrid, bool coverageMips, m8a::Config environment, std::span<const DrawItem> shadowFitItems, bool hud, unsigned scale, bool forceComposite, bool softShadow, bool animeTone) {
     if (hybrid && !painterly) throw std::invalid_argument("Hybrid mode requires artistic pipeline");
     environment_ = m8a::validated(environment);
+    if (environment_.panoramaMaterial != UINT32_MAX && !environment_.enabled) throw std::invalid_argument("Painted sky requires daylight environment");
     if (environment_.enabled && !lighting) throw std::invalid_argument("Environment requires lit or shadow lighting");
     if (!shadowFitItems.empty() && !shadowSize) throw std::invalid_argument("Local shadow fit requires shadows");
     shadowFitItems_.assign(shadowFitItems.begin(),shadowFitItems.end());
@@ -118,7 +119,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
             swapchain_.reset();
         }
         auto replacement = std::make_unique<Swapchain>(device_);
-        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled, hud_, scale_, forceComposite_,softShadow_ && shadow_!=nullptr,animeTone_)) {
+        if (!replacement->initialize(pixels, cameraLayout_, textures_.layout(), shaderDir_, lighting_, shadow_ ? shadow_->descriptorLayout() : VK_NULL_HANDLE, painterly_, hybrid_, environment_.enabled, hud_, scale_, forceComposite_,softShadow_ && shadow_!=nullptr,animeTone_,environment_.panoramaMaterial != UINT32_MAX)) {
             recreate_ = true;
             return false;
         }
@@ -138,6 +139,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
 #endif
     uniform.lightViewProjection = lightViewProjection;
     uniform.effects = effects_;
+    uniform.lakeSplash = lakeSplash_;
     if (environment_.enabled) {
         const auto inverse = glm::inverse(uniform.viewProjection);
         std::array<float,16> matrix{};
@@ -199,7 +201,7 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     frame.cameraBuffer.write(std::as_bytes(std::span(&uniform, 1)));
     if (shadow_) shadow_->record(frame.cmd, nextFrame_, lightViewProjection, meshes_, items, textures_);
     if(queryPool_)vkCmdWriteTimestamp(frame.cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,queryPool_,queryBase+1);
-    swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE, hud.empty() ? VK_NULL_HANDLE : frame.hudBuffer.handle(), static_cast<uint32_t>(hud.size())}, nextFrame_, queryPool_,queryBase);
+    swapchain_->record(frame.cmd, image, {meshes_, items, frame.cameraSet, textures_, shadow_ ? shadow_->descriptor(nextFrame_) : VK_NULL_HANDLE, hud.empty() ? VK_NULL_HANDLE : frame.hudBuffer.handle(), static_cast<uint32_t>(hud.size()), environment_.panoramaMaterial == UINT32_MAX ? VK_NULL_HANDLE : textures_.set(environment_.panoramaMaterial)}, nextFrame_, queryPool_,queryBase);
 #ifdef PAINTER_TESTS
     if(captureRequested_)swapchain_->copyForReadback(frame.cmd,image,frame.capture->handle());
 #endif
@@ -321,7 +323,7 @@ void Renderer::applyRenderQuality(unsigned percent,uint32_t size) {
     // No acquired image or frame recording at this call site. Do not retire WSI.
     waitIdle();
     swapchain_->reconfigure(cameraLayout_,textures_.layout(),shaderDir_,lighting_,
-        selected?selected->descriptorLayout():VK_NULL_HANDLE,painterly_,hybrid_,environment_.enabled,hud_,percent,forceComposite_,softShadow_ && selected!=nullptr,animeTone_);
+        selected?selected->descriptorLayout():VK_NULL_HANDLE,painterly_,hybrid_,environment_.enabled,hud_,percent,forceComposite_,softShadow_ && selected!=nullptr,animeTone_,environment_.panoramaMaterial != UINT32_MAX);
     const auto peakImageBytes=swapchain_->lastPeakRenderBytes()+oldShadowBytes+candidateShadowBytes;
     // Old render resources have already been destroyed; only now release old shadow.
     if(changeShadow)shadow_.swap(candidate);

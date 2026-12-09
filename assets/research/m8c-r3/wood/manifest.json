@@ -1,0 +1,26 @@
+{
+  "source_name": "tree_bark_03_diff_1k.jpg",
+  "source_sha256": "2b48c669a1787d708b1c10b3c726fddf9007099d5eb8873e316d388a8079a12b",
+  "kind": "wood",
+  "scale": 1.0,
+  "strength": 0.6,
+  "metrics": {
+    "source": {
+      "high_frequency_rms": 0.037792984396219254,
+      "mean_luminance": 0.2543123960494995
+    },
+    "ramp": {
+      "high_frequency_rms": 0.052253431930211355,
+      "mean_luminance": 0.2164319791898921
+    },
+    "abstract": {
+      "high_frequency_rms": 0.020101778650774706,
+      "mean_luminance": 0.22883752240179853
+    }
+  },
+  "output_hashes": {
+    "abstract.png": "1c58d98bd477143eb94e720de9bdf7b6a0cfb002622963526b363373b1b96822",
+    "ramp.png": "b743f00ff75ebd4dd77fbb9eeeff9881265fcdb7bf5957c1c5a24e5991329931",
+    "source.png": "dbd5050922f377b8aa144d3f1659bad3d8763c3f053f9a092bda68a800f7cef6"
+  }
+}

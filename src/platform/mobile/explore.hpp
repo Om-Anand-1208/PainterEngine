@@ -27,14 +27,14 @@ inline std::optional<float> hit(V3 a,V3 b,Box box,float pad=.12f){
         float t=(mn[i]-av[i])/dv[i],u=(mx[i]-av[i])/dv[i];if(t>u)std::swap(t,u);lo=std::max(lo,t);hi=std::min(hi,u);if(lo>hi)return {};}
     return lo;
 }
-struct Controls {float right{},forward{},yaw{},pitch{};float zoomLog{};bool run{},reset{},jump{};};
-struct Layout {float aspect=2.222222f; V2 stick{.13f,.76f};float radius=.15f; V2 reset{.72f,.23f},run{.88f,.76f},jump{.75f,.76f};float button=.073f;
+struct Controls {float right{},forward{},yaw{},pitch{};float zoomLog{};bool run{},reset{},jump{},dive{};};
+struct Layout {float aspect=2.222222f; V2 stick{.13f,.76f};float radius=.15f; V2 reset{.72f,.23f},run{.88f,.76f},jump{.75f,.76f},dive{.63f,.76f};float button=.073f;
     float distance(V2 a,V2 b) const{return std::hypot((a.x-b.x)*aspect,a.y-b.y);}
 };
 class Touch {
-    struct Finger{int64_t id;V2 last;}; std::optional<Finger> move_,look_,pinch_,run_,reset_,jump_;
-    V2 axes_{},lookDelta_{};float zoomLog_{};bool resetPending_{},jumpPending_{};Layout layout_{};
-    bool owns(int64_t id)const{for(auto* f:{&move_,&look_,&pinch_,&run_,&reset_,&jump_})if(*f&&(*f)->id==id)return true;return false;}
+    struct Finger{int64_t id;V2 last;}; std::optional<Finger> move_,look_,pinch_,run_,reset_,jump_,dive_;
+    V2 axes_{},lookDelta_{};float zoomLog_{};bool resetPending_{},jumpPending_{},divePending_{},diveEnabled_{};Layout layout_{};
+    bool owns(int64_t id)const{for(auto* f:{&move_,&look_,&pinch_,&run_,&reset_,&jump_,&dive_})if(*f&&(*f)->id==id)return true;return false;}
     void stick(V2 p){float x=(p.x-layout_.stick.x)*layout_.aspect/layout_.radius,y=(layout_.stick.y-p.y)/layout_.radius;float l=std::hypot(x,y);if(l<=.10f){axes_={};return;}float m=std::clamp((l-.10f)/.90f,0.f,1.f);axes_={x/l*m,y/l*m};}
     // A physical separation relative to display height avoids division by zero.
     static constexpr float minSpan=.025f;
@@ -47,8 +47,11 @@ class Touch {
 public:
     void resize(float aspect){cancel();if(std::isfinite(aspect)&&aspect>=1&&aspect<=4){layout_.aspect=aspect;layout_.stick.x=std::max(.13f,.16f/aspect);layout_.jump.x=std::min(.75f,.88f-.16f/aspect);}}
     const Layout& layout()const{return layout_;} V2 axes()const{return axes_;} bool running()const{return bool(run_);}
+    void setDiveEnabled(bool enabled){diveEnabled_=enabled;if(!enabled){dive_.reset();divePending_=false;}}
+    bool diveEnabled()const{return diveEnabled_;}
     void down(int64_t id,V2 p){if(!valid(p)||owns(id))return;auto f=Finger{id,p};
         if(layout_.distance(p,layout_.reset)<=layout_.button){if(!reset_){reset_=f;resetPending_=true;}return;}
+        if(diveEnabled_ && layout_.distance(p,layout_.dive)<=layout_.button){if(!dive_){dive_=f;divePending_=true;}return;}
         if(layout_.distance(p,layout_.jump)<=layout_.button){if(!jump_){jump_=f;jumpPending_=true;}return;}
         if(layout_.distance(p,layout_.run)<=layout_.button){if(!run_)run_=f;return;}
         if(layout_.distance(p,layout_.stick)<=layout_.radius*1.25f){if(!move_){move_=f;stick(p);}return;}
@@ -77,10 +80,10 @@ public:
         if(move_&&move_->id==id){move_.reset();axes_={};}
         if(look_&&look_->id==id){look_=pinch_;pinch_.reset();lookDelta_={};}
         else if(pinch_&&pinch_->id==id){pinch_.reset();lookDelta_={};}
-        for(auto* f:{&run_,&reset_,&jump_})if(*f&&(*f)->id==id)f->reset();
+        for(auto* f:{&run_,&reset_,&jump_,&dive_})if(*f&&(*f)->id==id)f->reset();
     }
-    void cancel(){move_.reset();look_.reset();pinch_.reset();run_.reset();reset_.reset();jump_.reset();axes_={};lookDelta_={};zoomLog_=0;resetPending_=jumpPending_=false;}
-    Controls consume(){Controls c{axes_.x,axes_.y,lookDelta_.x*2.2f,-lookDelta_.y*2.2f,zoomLog_,bool(run_),resetPending_,jumpPending_};lookDelta_={};zoomLog_=0;resetPending_=jumpPending_=false;return c;}
+    void cancel(){move_.reset();look_.reset();pinch_.reset();run_.reset();reset_.reset();jump_.reset();dive_.reset();axes_={};lookDelta_={};zoomLog_=0;resetPending_=jumpPending_=divePending_=false;}
+    Controls consume(){Controls c{axes_.x,axes_.y,lookDelta_.x*2.2f,-lookDelta_.y*2.2f,zoomLog_,bool(run_),resetPending_,jumpPending_,divePending_};lookDelta_={};zoomLog_=0;resetPending_=jumpPending_=divePending_=false;return c;}
 };
 struct Pose {V3 feet{},eye{},target{};float yaw{};};
 class Player {

@@ -1,0 +1,14 @@
+{
+  "start_thermal": {
+    "battery_c": 32.0,
+    "thermal_status": 0
+  },
+  "entered_water": true,
+  "underwater": true,
+  "resurfaced": true,
+  "end_thermal": {
+    "battery_c": 32.0,
+    "thermal_status": 0
+  },
+  "passed": true
+}

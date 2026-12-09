@@ -1,0 +1,26 @@
+{
+  "source_name": "sandstone_cracks_diff_1k.jpg",
+  "source_sha256": "cf381bbcf60aac570ce895719025a2b7adae7c03369b3d545b4f52f94e57e0e9",
+  "kind": "sandstone",
+  "scale": 1.0,
+  "strength": 0.6,
+  "metrics": {
+    "source": {
+      "high_frequency_rms": 0.048124637454748154,
+      "mean_luminance": 0.4073514938354492
+    },
+    "ramp": {
+      "high_frequency_rms": 0.10448136954014918,
+      "mean_luminance": 0.36654833095804273
+    },
+    "abstract": {
+      "high_frequency_rms": 0.02567801453471224,
+      "mean_luminance": 0.378647373883915
+    }
+  },
+  "output_hashes": {
+    "abstract.png": "dd93358a9458a97bc00b4db9857d202854e21836508e0a89cb8999a48dcc0a81",
+    "ramp.png": "d85fa8ac0eeb32a641cc7da333ca9218f48095633c96ff33c9d5297a6502951e",
+    "source.png": "081e1c50df0376169bef9a783fadd24b5049d878ba5adf18ff1d9b3757eba001"
+  }
+}

@@ -1,0 +1,3 @@
+{
+  "failure": "Command ['/tmp/m8cr3-adb', 'shell', 'dumpsys', 'battery'] returned non-zero exit status 1."
+}

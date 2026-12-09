@@ -1,0 +1,26 @@
+{
+  "source_name": "stone.png",
+  "source_sha256": "141fdef73082ffb98daa0fe3922b0a2973d07bb579b53dc1210defec9fd3aa13",
+  "kind": "sandstone",
+  "scale": 1,
+  "strength": 1,
+  "metrics": {
+    "source": {
+      "high_frequency_rms": 0.0034503410570323467,
+      "mean_luminance": 0.4157004952430725
+    },
+    "ramp": {
+      "high_frequency_rms": 0.013571013287920066,
+      "mean_luminance": 0.34987618180809993
+    },
+    "abstract": {
+      "high_frequency_rms": 0.004078144006313952,
+      "mean_luminance": 0.3548924571208517
+    }
+  },
+  "output_hashes": {
+    "abstract.png": "0668100d11bef9d8b52260f217ce71d2d771287159fbb0c2e04ab51d25d2ef29",
+    "ramp.png": "eda86e81e5f908de7009969fc2800a6790deac283ef98dabb5d046cdb501138e",
+    "source.png": "ef8aa1e0d4dadeb729d396700038c5d093c1e9db3fbceda3b7bcbe3de453748b"
+  }
+}

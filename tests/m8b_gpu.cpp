@@ -5,11 +5,11 @@
 #include <algorithm>
 
 static void require(bool value,const char* message) { if(!value) throw std::runtime_error(message); }
-static void setFrame(Diagnostic& d,LightConfig light,m8b::Effects effects) {
+static void setFrame(Diagnostic& d,LightConfig light,m8b::Effects effects,glm::vec4 splash={0,0,10,0}) {
     auto frame=makeFrameUniform(glm::mat4(1),light); frame.lightViewProjection=d.lightMatrix;
     m8a::Config config;config.enabled=true;config.density=0;
     glm::mat4 inverse(1);std::array<float,16> m{};std::copy_n(glm::value_ptr(inverse),16,m.begin());
-    frame.environment=m8a::makeTail(config,{0,-.5f,-2},m);frame.effects=m8b::validated(effects);
+    frame.environment=m8a::makeTail(config,{0,-.5f,-2},m);frame.effects=m8b::validated(effects);frame.lakeSplash=splash;
     d.uniform.write(std::as_bytes(std::span(&frame,1)));
 }
 static int pixel(const std::vector<uint8_t>& p,int x,int y,int c){return p[(y*16+x)*4+c];}
@@ -34,6 +34,11 @@ int main(){
    require(d.draw(std::span(&water,1))==w0,"fixed water phase nondeterministic");
    setFrame(d,light,{.2f,0,1,0});auto w1=d.draw(std::span(&water,1));require(w1!=w0,"water did not animate");
    setFrame(d,light,{m8b::tau,0,1,0});auto wrap=d.draw(std::span(&water,1));int maxWrap=0;for(size_t i=0;i<w0.size();++i)maxWrap=std::max(maxWrap,std::abs(int(w0[i])-int(wrap[i])));require(maxWrap<=1,"water phase wrap changed output");
+   auto lake=water;lake.lakeWater=true;setFrame(d,light,{0,0,1,1});auto lake0=d.draw(std::span(&lake,1));require(lake0!=w0,"jungle water did not select its own shading");
+   require(d.draw(std::span(&lake,1))==lake0,"fixed lake phase nondeterministic");
+   setFrame(d,light,{m8b::tau,0,1,1});auto lakeWrap=d.draw(std::span(&lake,1));int lakeDelta=0;for(size_t i=0;i<lake0.size();++i)lakeDelta=std::max(lakeDelta,std::abs(int(lake0[i])-int(lakeWrap[i])));require(lakeDelta<=1,"lake phase wrap changed output");
+   setFrame(d,light,{0,0,1,1},{0,0,.35f,1});auto splash=d.draw(std::span(&lake,1));require(splash!=lake0,"lake entry ripple did not affect rendered pixels");
+   setFrame(d,light,{0,0,1,2});auto submergedSky=d.draw({});require(submergedSky!=sky,"underwater background did not change");
    auto front=opaque;front.object.model=glm::scale(glm::translate(glm::mat4(1),glm::vec3(0,0,-.2f)),glm::vec3(.25f,.25f,1));
    std::array<DrawItem,2> withFront{water,front};auto both=d.draw(withFront);auto frontOnly=d.draw(std::span(&front,1));
    for(int c=0;c<4;++c)require(pixel(both,8,8,c)==pixel(frontOnly,8,8,c),"water overrode foreground depth");

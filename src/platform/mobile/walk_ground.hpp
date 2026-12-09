@@ -22,4 +22,23 @@ inline bool walkBlocked(V3 from,V3 to,std::span<const Box> walls,float radius=.2
     // padded authored obstacles. Deliberately conservative; not a physics engine.
     from.y+=.75f;to.y+=.75f;for(auto box:walls)if(hit(from,to,box,radius))return true;return false;
 }
+// Conservative collisions for the M8C-R3 corner's authored solid geometry.
+// Arch openings remain traversable; the pool is blocked because swimming is absent.
+inline std::array<Box,12> m8cr3Obstacles(){
+    return {{{{1,0,-5.4f},{5.9f,4,-4.7f}},
+        {{-2.60f,0,-7.2f},{-2.10f,2.6f,-6.4f}},{{.10f,0,-7.2f},{.55f,2.6f,-6.4f}},
+        {{-5.8f,-1,-8.1f},{-3.4f,3,-2.7f}},{{-6,0,-9},{-2.1f,2.2f,-8.4f}},
+        {{-4.05f,0,-11.75f},{-3.55f,4,-11.05f}},{{-.75f,0,-11.75f},{-.25f,4,-11.05f}},
+        {{-.11f,0,-8.45f},{.65f,1.2f,-7.75f}},{{4.84f,0,-3.75f},{5.58f,1.2f,-3.06f}},
+        {{-6.2f,0,-13},{-5.9f,3,6}},{{5.9f,0,-13},{6.2f,3,6}},{{-6,0,-13.2f},{6,3,-12.9f}}}};
+}
+inline std::vector<Box> jungleLakeObstacles(){
+    std::vector<Box> boxes{{{-19.2f,-1,-19.2f},{-18.8f,10,19.2f}},{{18.8f,-1,-19.2f},{19.2f,10,19.2f}},
+        {{-19.2f,-1,-19.2f},{19.2f,10,-18.8f}},{{-19.2f,-1,18.8f},{19.2f,10,19.2f}}};
+    constexpr std::array<V2,27> trees{{{-11,-10},{-12,-2},{-12,5},{-12,11},{-7,-12},{-1,-13},{5,-12},{11,-10},{12,-3},{12,4},{11,10},{-6,12},{6,12},{-15,-14},{-15,-5},{-15,8},{0,-16},{8,-15},{15,-12},{15,1},{15,12},{-8,-8.7f},{-5,-9},{-2.5f,-9.2f},{2,-9.5f},{5,-8.9f},{8,-9.2f}}};
+    for(auto p:trees) boxes.push_back({{p.x-.55f,-1,p.y-.55f},{p.x+.55f,10,p.y+.55f}});
+    for(auto p:std::array<V2,6>{{{-12.02f,-6},{-9.98f,-6},{9.13f,-8.5f},{10.87f,-8.5f},{11.29f,8},{12.71f,8}}})
+        boxes.push_back({{p.x-.25f,-1,p.y-.35f},{p.x+.25f,10,p.y+.35f}});
+    return boxes;
+}
 }

@@ -8,7 +8,7 @@ layout(location = 0) in vec3 worldNormal;
 layout(location = 1) in vec3 vertexColour;
 layout(location = 2) in vec2 textureUV;
 layout(location = 3) in float diagnosticLod;
-layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct;  mat4 lightViewProjection; mat4 inverseViewProjection; vec4 eyeDensity; vec4 horizonStart; vec4 zenithEnabled; vec4 sunColourStrength; vec4 environmentEffects; } frame;
+layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct;  mat4 lightViewProjection; mat4 inverseViewProjection; vec4 eyeDensity; vec4 horizonStart; vec4 zenithEnabled; vec4 sunColourStrength; vec4 environmentEffects; vec4 lakeSplash; } frame;
 layout(set = 1, binding = 0) uniform sampler2D baseColour;
 layout(push_constant) uniform Coverage { layout(offset = 112) vec4 mask; } coverage;
 layout(location = 0) out vec4 outColour;
@@ -24,7 +24,23 @@ vec3 environmentFog(vec3 lit,vec3 world) {
     float distanceToEye=length(offset);
     if(distanceToEye<=frame.horizonStart.w || distanceToEye<=1e-6) return lit;
     float t=exp(-min(80.0,frame.eyeDensity.w*max(0.0,distanceToEye-frame.horizonStart.w)));
-    return mix(environmentSkyBase(offset/distanceToEye),lit,t);
+    vec3 fogged=mix(environmentSkyBase(offset/distanceToEye),lit,t);
+    if (frame.environmentEffects.w > 1.5) {
+        float underwaterTransmission=exp(-.19*distanceToEye);
+        return mix(vec3(.015,.20,.23),lit,underwaterTransmission);
+    }
+    if (frame.environmentEffects.w > 0.5) {
+        // Bounded approximation of mist in the lake volume, integrated along the view ray.
+        float density=0.0;
+        for (int i=0;i<4;++i) {
+            vec3 p=frame.eyeDensity.xyz+offset*((float(i)+.5)/4.0);
+            float footprint=1.0-smoothstep(.85,1.15,length(p.xz/vec2(8.0,6.6)));
+            density+=footprint*exp(-abs(p.y-.4)*2.0);
+        }
+        float mist=min(.38,1.0-exp(-.12*distanceToEye*density*.25));
+        fogged=mix(fogged,vec3(.48,.68,.69),mist);
+    }
+    return fogged;
 }
 
 // Insert after environmentFog; only standard lit/shadow colour branches call this.
@@ -51,6 +67,35 @@ vec3 m8bWater(vec3 base, vec3 n, float visibility) {
     return clamp(mix(body,sky,fresnel*.72)+frame.sunColourStrength.rgb*glint*.18,0.0,1.0);
 }
 
+// Surface-attached slow color variation for the explicitly selected jungle lake.
+float lakeHash(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float lakeNoise(vec2 p) {
+    vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
+    return mix(mix(lakeHash(i),lakeHash(i+vec2(1,0)),f.x),mix(lakeHash(i+vec2(0,1)),lakeHash(i+vec2(1,1)),f.x),f.y);
+}
+vec3 jungleLake(vec3 base,vec3 n,float visibility) {
+    vec2 p=worldPosition.xz; float phase=frame.environmentEffects.x;
+    vec2 drift=.12*vec2(cos(phase),sin(phase));
+    float broad=lakeNoise(p*.35+drift);
+    float fine=lakeNoise(p*.9+vec2(broad*.7,.08*sin(phase)));
+    float detail=(fine-.5)*(1.0-smoothstep(.5,1.8,max(fwidth(p.x),fwidth(p.y))));
+    vec3 painted=mix(vec3(.012,.20,.22),vec3(.035,.46,.42),clamp(.35+.48*broad+.18*detail,0.,1.));
+    vec3 body=mix(base,painted,.20)*(0.92+.16*broad);
+    body*=clamp(frame.ambient.rgb+frame.direct.rgb*max(dot(n,frame.lightDirection.xyz),0.0)*visibility,0.,1.);
+    vec3 towardEye=normalize(frame.eyeDensity.xyz-worldPosition);
+    float f=pow(1.0-clamp(dot(n,towardEye),0.,1.),3.0);
+    vec3 reflected=environmentSkyBase(reflect(-towardEye,n));
+    vec3 result=mix(body,reflected,.06+.18*f);
+    float gleam=smoothstep(.75,.95,broad*.65+fine*.35)*.08*visibility;
+    float splash=0.0;
+    if(frame.lakeSplash.w>0.5) {
+        float radius=length(p-frame.lakeSplash.xy);
+        float ring=abs(radius-frame.lakeSplash.z*2.0);
+        splash=(1.0-smoothstep(.045,.14,ring))*exp(-frame.lakeSplash.z*1.5)*.32;
+    }
+    return clamp(result+vec3(.60,.94,.88)*(gleam+splash),0.,1.);
+}
+
 // A bounded, opt-in value remap: keep source hue and texture detail.
 vec3 animeMaterial(vec3 colour) {
     float value=dot(colour,vec3(.2126,.7152,.0722));
@@ -72,7 +117,8 @@ void main() {
     if (!gl_FrontFacing) n = -n;
     if (lightingEnabled && !diagnosticUnlit && !diagnosticDepth) {
         if(!diagnosticExplicitLod && coverage.mask.w>0.5 && frame.environmentEffects.z>0.5) {
-            outColour=vec4(environmentFog(m8bWater(vertexColour*sampleColour,n,1.0),worldPosition),1.0);
+            vec3 water=coverage.mask.w>1.5 ? jungleLake(vertexColour*sampleColour,n,1.0) : m8bWater(vertexColour*sampleColour,n,1.0);
+            outColour=vec4(environmentFog(water,worldPosition),1.0);
             return;
         }
         if (animeTone && !diagnosticExplicitLod) sampleColour=animeMaterial(sampleColour);

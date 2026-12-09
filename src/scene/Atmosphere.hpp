@@ -4,12 +4,15 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <stdexcept>
 namespace m8a {
 using V3=std::array<float,3>;
 using V4=std::array<float,4>;
 struct Config {
     bool enabled=false;
+    // Optional image material uploaded with scene textures; UINT32_MAX selects analytic sky.
+    uint32_t panoramaMaterial=UINT32_MAX;
     float density=.025f, start=5.f, sunStrength=.28f;
     V3 horizon{.38f,.48f,.54f}, zenith{.12f,.32f,.52f}, sunColour{1.f,.78f,.43f};
 };

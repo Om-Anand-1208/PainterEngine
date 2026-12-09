@@ -1,0 +1,56 @@
+[
+  {
+    "name": "stone-source",
+    "source": "assets/research/m8c-r3/sandstone/source.png",
+    "source_sha256": "081e1c50df0376169bef9a783fadd24b5049d878ba5adf18ff1d9b3757eba001",
+    "glb_sha256": "6e259bd3b76d2c94898cc76726209ebd39b40cd8057eec188dedb64c180673dc"
+  },
+  {
+    "name": "stone-r2-ramp",
+    "source": "assets/research/m8c-r3/sandstone/r2-ramp.png",
+    "source_sha256": "1edc3740b32f791cfefedb398dfab764011051df31edbd28b1e6b1233f0c7b9f",
+    "glb_sha256": "9afde6198aeb00529e20a0d303005abccb15b807aca4182718553e5719edba31"
+  },
+  {
+    "name": "stone-r3-ramp",
+    "source": "assets/research/m8c-r3/sandstone/ramp.png",
+    "source_sha256": "d85fa8ac0eeb32a641cc7da333ca9218f48095633c96ff33c9d5297a6502951e",
+    "glb_sha256": "2f68450dc56f60058531bb9cf2d04719ddc5b8ac2f7518a1d7d519a25150fddb"
+  },
+  {
+    "name": "stone-r3-abstract",
+    "source": "assets/research/m8c-r3/sandstone/abstract.png",
+    "source_sha256": "dd93358a9458a97bc00b4db9857d202854e21836508e0a89cb8999a48dcc0a81",
+    "glb_sha256": "ded878a3cd257f9f4717eef786cf7e17950a759e3dee4f78938ad7894f59c9f2"
+  },
+  {
+    "name": "stone-hand-painted",
+    "source": "assets/research/m8c-r3/inputs/rock_02.png",
+    "source_sha256": "41079b7919dda9af6c18b908916178ef7cf9ad870d7a2d19a37f21f8e0ea907c",
+    "glb_sha256": "6f4f440d9d8b5ffd4072a4c7f2777a388c074a61e09c40d975b8a15f8c482cc5"
+  },
+  {
+    "name": "wood-source",
+    "source": "assets/research/m8c-r3/wood/source.png",
+    "source_sha256": "dbd5050922f377b8aa144d3f1659bad3d8763c3f053f9a092bda68a800f7cef6",
+    "glb_sha256": "9ec50631d513f06f9cc7762f1cff1e142a5f209660240c823d0ad7ee358fe99b"
+  },
+  {
+    "name": "wood-r2-ramp",
+    "source": "assets/art-source/m8c-r2/wood-anime.png",
+    "source_sha256": "5c5e84fb26e11fcee5c30ad194bf577ac8e461073579046054b479c907cdb621",
+    "glb_sha256": "4f130ff6f1df7bb417a0963d8626ce481db32963d8b4ab444b98f1242bcd8b3e"
+  },
+  {
+    "name": "wood-r3-ramp",
+    "source": "assets/research/m8c-r3/wood/ramp.png",
+    "source_sha256": "b743f00ff75ebd4dd77fbb9eeeff9881265fcdb7bf5957c1c5a24e5991329931",
+    "glb_sha256": "02961ff0501e9d818737c5cc469152f508b90e1ad64f4283e6d719635df088de"
+  },
+  {
+    "name": "wood-r3-abstract",
+    "source": "assets/research/m8c-r3/wood/abstract.png",
+    "source_sha256": "1c58d98bd477143eb94e720de9bdf7b6a0cfb002622963526b363373b1b96822",
+    "glb_sha256": "8449903f363b2c91007fadd87fa7c6f2a01b705a51b6c2011447cba757275ba5"
+  }
+]

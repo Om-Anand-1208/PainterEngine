@@ -1,0 +1,153 @@
+Test project $HOME/Projects/Game Project/PainterEngine-Starter/engine-starter/build/debug
+      Start  1: mobile_cpu
+ 1/72 Test  #1: mobile_cpu .......................   Passed    0.00 sec
+      Start  2: lake_swim
+ 2/72 Test  #2: lake_swim ........................   Passed    0.00 sec
+      Start  3: mobile_explore
+ 3/72 Test  #3: mobile_explore ...................   Passed    0.01 sec
+      Start  4: mobile_jump
+ 4/72 Test  #4: mobile_jump ......................   Passed    0.00 sec
+      Start  5: mobile_projection
+ 5/72 Test  #5: mobile_projection ................   Passed    0.00 sec
+      Start  6: m8b_cpu
+ 6/72 Test  #6: m8b_cpu ..........................   Passed    0.01 sec
+      Start  7: m8a_motion_gpu
+ 7/72 Test  #7: m8a_motion_gpu ...................   Passed    0.27 sec
+      Start  8: m8a_shadow_fit
+ 8/72 Test  #8: m8a_shadow_fit ...................   Passed    0.30 sec
+      Start  9: m8a_cpu
+ 9/72 Test  #9: m8a_cpu ..........................   Passed    0.00 sec
+      Start 10: m8a_assets
+10/72 Test #10: m8a_assets .......................   Passed    0.04 sec
+      Start 11: m8q_gpu
+11/72 Test #11: m8q_gpu ..........................   Passed    0.27 sec
+      Start 12: m8qr_transaction_gpu
+12/72 Test #12: m8qr_transaction_gpu .............   Passed   21.98 sec
+      Start 13: m8qr_resize_recovery
+13/72 Test #13: m8qr_resize_recovery .............   Passed    2.30 sec
+      Start 14: m8cr3_sky_gpu
+14/72 Test #14: m8cr3_sky_gpu ....................   Passed    0.52 sec
+      Start 15: m8cr2_transaction_gpu
+15/72 Test #15: m8cr2_transaction_gpu ............   Passed    0.44 sec
+      Start 16: m8cr2_shadow_gpu
+16/72 Test #16: m8cr2_shadow_gpu .................   Passed    0.60 sec
+      Start 17: m8qr_scene_gpu
+17/72 Test #17: m8qr_scene_gpu ...................   Passed    2.59 sec
+      Start 18: m8b_gpu
+18/72 Test #18: m8b_gpu ..........................   Passed    0.28 sec
+      Start 19: m8a_gpu
+19/72 Test #19: m8a_gpu ..........................   Passed    0.34 sec
+      Start 20: art_cpu
+20/72 Test #20: art_cpu ..........................   Passed    0.00 sec
+      Start 21: hybrid_gpu
+21/72 Test #21: hybrid_gpu .......................   Passed    0.34 sec
+      Start 22: art_gpu
+22/72 Test #22: art_gpu ..........................   Passed    0.42 sec
+      Start 23: shadow_projection
+23/72 Test #23: shadow_projection ................   Passed    0.00 sec
+      Start 24: draw_validation
+24/72 Test #24: draw_validation ..................   Passed    0.00 sec
+      Start 25: renderer_validation
+25/72 Test #25: renderer_validation ..............   Passed    0.31 sec
+      Start 26: lighting_cpu
+26/72 Test #26: lighting_cpu .....................   Passed    0.01 sec
+      Start 27: shadow_failures
+27/72 Test #27: shadow_failures ..................   Passed    0.21 sec
+      Start 28: shadow_gpu
+28/72 Test #28: shadow_gpu .......................   Passed    0.28 sec
+      Start 29: lighting_gpu
+29/72 Test #29: lighting_gpu .....................   Passed    0.33 sec
+      Start 30: m8cr2_assets
+30/72 Test #30: m8cr2_assets .....................   Passed    0.07 sec
+      Start 31: m8c_hero_assets
+31/72 Test #31: m8c_hero_assets ..................   Passed    2.36 sec
+      Start 32: m8a_terrain
+32/72 Test #32: m8a_terrain ......................   Passed    0.77 sec
+      Start 33: mask_fixture_checks
+33/72 Test #33: mask_fixture_checks ..............   Passed    0.05 sec
+      Start 34: m7b_v6_assets
+34/72 Test #34: m7b_v6_assets ....................   Passed    6.03 sec
+      Start 35: m7b_growth_assets
+35/72 Test #35: m7b_growth_assets ................   Passed    2.52 sec
+      Start 36: m7b_refined_assets
+36/72 Test #36: m7b_refined_assets ...............   Passed    1.06 sec
+      Start 37: m7b_foliage_assets
+37/72 Test #37: m7b_foliage_assets ...............   Passed    0.49 sec
+      Start 38: m7b_assets
+38/72 Test #38: m7b_assets .......................   Passed    1.64 sec
+      Start 39: m7a_assets
+39/72 Test #39: m7a_assets .......................   Passed    0.08 sec
+      Start 40: glb_rejections
+40/72 Test #40: glb_rejections ...................   Passed    0.26 sec
+      Start 41: glb_mutation
+41/72 Test #41: glb_mutation .....................   Passed    0.29 sec
+      Start 42: glb_index_cap
+42/72 Test #42: glb_index_cap ....................   Passed    0.05 sec
+      Start 43: glb_vertex_cap
+43/72 Test #43: glb_vertex_cap ...................   Passed    0.09 sec
+      Start 44: glb_work_cap
+44/72 Test #44: glb_work_cap .....................   Passed    0.05 sec
+      Start 45: glb_numerical
+45/72 Test #45: glb_numerical ....................   Passed    0.10 sec
+      Start 46: glb_synthetic
+46/72 Test #46: glb_synthetic ....................   Passed    0.05 sec
+      Start 47: gpu_failures
+47/72 Test #47: gpu_failures .....................   Passed    0.26 sec
+      Start 48: mask_shadow_gpu
+48/72 Test #48: mask_shadow_gpu ..................   Passed    0.37 sec
+      Start 49: mask_a3_gpu
+49/72 Test #49: mask_a3_gpu ......................   Passed    0.40 sec
+      Start 50: mask_a1_gpu
+50/72 Test #50: mask_a1_gpu ......................   Passed    0.22 sec
+      Start 51: m7a_gpu_order
+51/72 Test #51: m7a_gpu_order ....................   Passed    0.42 sec
+      Start 52: gpu_arch
+52/72 Test #52: gpu_arch .........................   Passed    0.57 sec
+      Start 53: m7b_v6_reference_verify
+53/72 Test #53: m7b_v6_reference_verify ..........   Passed    0.02 sec
+      Start 54: m7b_v6_shadow_reference_gpu
+54/72 Test #54: m7b_v6_shadow_reference_gpu ......   Passed    1.18 sec
+      Start 55: m7b_v6_sampler_gpu
+55/72 Test #55: m7b_v6_sampler_gpu ...............   Passed    0.23 sec
+      Start 56: m7b_v6_color_pair
+56/72 Test #56: m7b_v6_color_pair ................   Passed    1.00 sec
+      Start 57: m7b_v6_receiver_gpu
+57/72 Test #57: m7b_v6_receiver_gpu ..............   Passed    1.11 sec
+      Start 58: m7b_v6_reference_pair
+58/72 Test #58: m7b_v6_reference_pair ............   Passed    0.72 sec
+      Start 59: m7b_growth_receiver_gpu
+59/72 Test #59: m7b_growth_receiver_gpu ..........   Passed    1.14 sec
+      Start 60: m7b_growth_motion_gpu
+60/72 Test #60: m7b_growth_motion_gpu ............   Passed    0.56 sec
+      Start 61: coverage_mips_cpu
+61/72 Test #61: coverage_mips_cpu ................   Passed    0.00 sec
+      Start 62: coverage_mips_gpu
+62/72 Test #62: coverage_mips_gpu ................   Passed    0.70 sec
+      Start 63: foliage_mips_gpu
+63/72 Test #63: foliage_mips_gpu .................   Passed    0.40 sec
+      Start 64: gpu_readback
+64/72 Test #64: gpu_readback .....................   Passed    0.23 sec
+      Start 65: png_policy
+65/72 Test #65: png_policy .......................   Passed    0.05 sec
+      Start 66: material_rejections
+66/72 Test #66: material_rejections ..............   Passed    0.05 sec
+      Start 67: materials
+67/72 Test #67: materials ........................   Passed    0.05 sec
+      Start 68: present_textured
+68/72 Test #68: present_textured .................   Passed    1.15 sec
+      Start 69: glb_fixture
+69/72 Test #69: glb_fixture ......................   Passed    0.01 sec
+      Start 70: present_asset
+70/72 Test #70: present_asset ....................   Passed    1.23 sec
+      Start 71: scene_math
+71/72 Test #71: scene_math .......................   Passed    0.00 sec
+      Start 72: present_scene
+72/72 Test #72: present_scene ....................   Passed    1.19 sec
+
+100% tests passed, 0 tests failed out of 72
+
+Label Time Summary:
+display    =  44.89 sec*proc (36 tests)
+vulkan     =  44.89 sec*proc (36 tests)
+
+Total Test time (real) =  61.17 sec

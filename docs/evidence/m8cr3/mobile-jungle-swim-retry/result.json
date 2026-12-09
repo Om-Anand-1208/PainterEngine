@@ -1,0 +1,7 @@
+{
+  "start_thermal": {
+    "battery_c": 27.0,
+    "thermal_status": 0
+  },
+  "failure": "Timed out waiting for requested event"
+}

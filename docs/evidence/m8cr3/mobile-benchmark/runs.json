@@ -1,0 +1,1361 @@
+[
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "low",
+      "scale": 65,
+      "shadow": 512,
+      "effects": "off",
+      "cap": 30,
+      "repeat": 1,
+      "kind": "preset",
+      "sky": "painted"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "low",
+      "requested_scale": "65",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "0",
+      "water": "0"
+    },
+    "scale": {
+      "requested": "65",
+      "effective": "65",
+      "width": "1040",
+      "height": "468",
+      "allocation_bytes": "9621632",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0022,
+        "p95": 0.0037,
+        "p99": 0.0039,
+        "max": 0.004,
+        "miss": 0.0,
+        "mean": 0.0024
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.0099,
+        "p95": 0.0139,
+        "p99": 0.0145,
+        "max": 0.0156,
+        "miss": 0.0,
+        "mean": 0.0099
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.2544,
+        "p95": 0.4948,
+        "p99": 0.5675,
+        "max": 0.6034,
+        "miss": 0.0,
+        "mean": 0.3066
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.4817,
+        "p95": 0.9912,
+        "p99": 1.116,
+        "max": 1.3286,
+        "miss": 0.0,
+        "mean": 0.5912
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.2363,
+        "p95": 0.4905,
+        "p99": 0.6188,
+        "max": 0.8461,
+        "miss": 0.0,
+        "mean": 0.304
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.5619,
+        "p95": 4.9277,
+        "p99": 5.151,
+        "max": 5.2514,
+        "miss": 0.0,
+        "mean": 3.0606
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.2687,
+        "p95": 35.3148,
+        "p99": 36.3199,
+        "max": 40.1117,
+        "miss": 0.46667,
+        "mean": 33.3441
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 12.7788,
+        "p95": 13.3631,
+        "p99": 13.7878,
+        "max": 15.1099,
+        "miss": 0.0,
+        "mean": 12.8537
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.066,
+        "p95": 1.552,
+        "p99": 1.7945,
+        "max": 3.7665,
+        "miss": 0.0,
+        "mean": 1.1435
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 10.6905,
+        "p95": 11.0715,
+        "p99": 11.3262,
+        "max": 11.6815,
+        "miss": 0.0,
+        "mean": 10.7433
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9734,
+        "p95": 1.1037,
+        "p99": 1.2006,
+        "max": 2.7412,
+        "miss": 0.0,
+        "mean": 0.9669
+      }
+    ],
+    "sampled_pss_kib": 184453,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "medium",
+      "scale": 80,
+      "shadow": 512,
+      "effects": "all",
+      "cap": 30,
+      "repeat": 1,
+      "kind": "preset",
+      "sky": "painted"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "medium",
+      "requested_scale": "80",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "1",
+      "water": "1"
+    },
+    "scale": {
+      "requested": "80",
+      "effective": "80",
+      "width": "1280",
+      "height": "576",
+      "allocation_bytes": "13366400",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0022,
+        "p95": 0.0037,
+        "p99": 0.004,
+        "max": 0.004,
+        "miss": 0.0,
+        "mean": 0.0024
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.0082,
+        "p95": 0.0138,
+        "p99": 0.0165,
+        "max": 0.0222,
+        "miss": 0.0,
+        "mean": 0.0095
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.2352,
+        "p95": 0.5077,
+        "p99": 0.6185,
+        "max": 0.7262,
+        "miss": 0.0,
+        "mean": 0.3016
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.4474,
+        "p95": 1.0071,
+        "p99": 1.1357,
+        "max": 1.4408,
+        "miss": 0.0,
+        "mean": 0.5831
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.2253,
+        "p95": 0.584,
+        "p99": 0.7259,
+        "max": 1.3025,
+        "miss": 0.0,
+        "mean": 0.3141
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.4864,
+        "p95": 4.9815,
+        "p99": 5.2655,
+        "max": 5.3672,
+        "miss": 0.0,
+        "mean": 3.0849
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.2527,
+        "p95": 35.5707,
+        "p99": 36.8409,
+        "max": 38.3397,
+        "miss": 0.45,
+        "mean": 33.348
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 18.0455,
+        "p95": 18.6467,
+        "p99": 18.8406,
+        "max": 19.2748,
+        "miss": 0.0,
+        "mean": 18.1286
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.0687,
+        "p95": 1.4944,
+        "p99": 1.7227,
+        "max": 2.1396,
+        "miss": 0.0,
+        "mean": 1.1317
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 16.001,
+        "p95": 16.4194,
+        "p99": 16.721,
+        "max": 16.9388,
+        "miss": 0.0,
+        "mean": 16.0462
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9703,
+        "p95": 1.0988,
+        "p99": 1.2123,
+        "max": 1.4815,
+        "miss": 0.0,
+        "mean": 0.9507
+      }
+    ],
+    "sampled_pss_kib": 189174,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "medium",
+      "scale": 80,
+      "shadow": 512,
+      "effects": "all",
+      "cap": 30,
+      "repeat": 1,
+      "kind": "preset",
+      "sky": "analytic"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "medium",
+      "requested_scale": "80",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "1",
+      "water": "1"
+    },
+    "scale": {
+      "requested": "80",
+      "effective": "80",
+      "width": "1280",
+      "height": "576",
+      "allocation_bytes": "13366400",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0022,
+        "p95": 0.004,
+        "p99": 0.0043,
+        "max": 0.0052,
+        "miss": 0.0,
+        "mean": 0.0026
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.008,
+        "p95": 0.0141,
+        "p99": 0.0147,
+        "max": 0.0153,
+        "miss": 0.0,
+        "mean": 0.0094
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.2261,
+        "p95": 0.5015,
+        "p99": 0.5843,
+        "max": 0.6502,
+        "miss": 0.0,
+        "mean": 0.2939
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.4178,
+        "p95": 1.0421,
+        "p99": 1.1471,
+        "max": 1.2249,
+        "miss": 0.0,
+        "mean": 0.58
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.2062,
+        "p95": 0.5378,
+        "p99": 0.5962,
+        "max": 1.5859,
+        "miss": 0.0,
+        "mean": 0.3004
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.4267,
+        "p95": 4.9415,
+        "p99": 5.7548,
+        "max": 7.9169,
+        "miss": 0.0,
+        "mean": 3.0074
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.2358,
+        "p95": 35.3914,
+        "p99": 36.5692,
+        "max": 38.9191,
+        "miss": 0.43333,
+        "mean": 33.3456
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 19.0083,
+        "p95": 19.6788,
+        "p99": 19.9206,
+        "max": 20.0902,
+        "miss": 0.0,
+        "mean": 19.1113
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.044,
+        "p95": 1.4585,
+        "p99": 1.5498,
+        "max": 2.1884,
+        "miss": 0.0,
+        "mean": 1.117
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 17.0063,
+        "p95": 17.4587,
+        "p99": 17.677,
+        "max": 17.9195,
+        "miss": 0.0,
+        "mean": 17.0528
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9584,
+        "p95": 1.0772,
+        "p99": 1.2523,
+        "max": 1.4419,
+        "miss": 0.0,
+        "mean": 0.9415
+      }
+    ],
+    "sampled_pss_kib": 154187,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "medium",
+      "scale": 80,
+      "shadow": 512,
+      "effects": "all",
+      "cap": 30,
+      "repeat": 2,
+      "kind": "preset",
+      "sky": "painted"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "medium",
+      "requested_scale": "80",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "1",
+      "water": "1"
+    },
+    "scale": {
+      "requested": "80",
+      "effective": "80",
+      "width": "1280",
+      "height": "576",
+      "allocation_bytes": "13366400",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0019,
+        "p95": 0.0037,
+        "p99": 0.004,
+        "max": 0.0064,
+        "miss": 0.0,
+        "mean": 0.0023
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.0082,
+        "p95": 0.0136,
+        "p99": 0.0142,
+        "max": 0.0154,
+        "miss": 0.0,
+        "mean": 0.0094
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.2447,
+        "p95": 0.4975,
+        "p99": 0.585,
+        "max": 0.7981,
+        "miss": 0.0,
+        "mean": 0.3023
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.456,
+        "p95": 0.9832,
+        "p99": 1.1166,
+        "max": 1.4202,
+        "miss": 0.0,
+        "mean": 0.5849
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.235,
+        "p95": 0.5175,
+        "p99": 0.693,
+        "max": 1.8508,
+        "miss": 0.0,
+        "mean": 0.3131
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.487,
+        "p95": 4.8982,
+        "p99": 5.329,
+        "max": 6.3235,
+        "miss": 0.0,
+        "mean": 2.9672
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.2441,
+        "p95": 35.116,
+        "p99": 36.2839,
+        "max": 37.3378,
+        "miss": 0.45,
+        "mean": 33.3322
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 18.0243,
+        "p95": 18.6055,
+        "p99": 18.764,
+        "max": 18.9785,
+        "miss": 0.0,
+        "mean": 18.0991
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.0698,
+        "p95": 1.4674,
+        "p99": 1.7175,
+        "max": 2.2575,
+        "miss": 0.0,
+        "mean": 1.1208
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 15.992,
+        "p95": 16.4075,
+        "p99": 16.6517,
+        "max": 16.7593,
+        "miss": 0.0,
+        "mean": 16.0286
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9631,
+        "p95": 1.0841,
+        "p99": 1.2092,
+        "max": 1.2888,
+        "miss": 0.0,
+        "mean": 0.9497
+      }
+    ],
+    "sampled_pss_kib": 188965,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "medium",
+      "scale": 80,
+      "shadow": 512,
+      "effects": "all",
+      "cap": 30,
+      "repeat": 2,
+      "kind": "preset",
+      "sky": "analytic"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "medium",
+      "requested_scale": "80",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "1",
+      "water": "1"
+    },
+    "scale": {
+      "requested": "80",
+      "effective": "80",
+      "width": "1280",
+      "height": "576",
+      "allocation_bytes": "13366400",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0021,
+        "p95": 0.0038,
+        "p99": 0.0041,
+        "max": 0.0569,
+        "miss": 0.0,
+        "mean": 0.0026
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.0074,
+        "p95": 0.0132,
+        "p99": 0.0138,
+        "max": 0.0155,
+        "miss": 0.0,
+        "mean": 0.0088
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.2245,
+        "p95": 0.5015,
+        "p99": 0.5649,
+        "max": 0.6729,
+        "miss": 0.0,
+        "mean": 0.2979
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.412,
+        "p95": 0.9988,
+        "p99": 1.105,
+        "max": 1.4898,
+        "miss": 0.0,
+        "mean": 0.5817
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.2128,
+        "p95": 0.5015,
+        "p99": 0.5885,
+        "max": 0.632,
+        "miss": 0.0,
+        "mean": 0.2969
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.4928,
+        "p95": 5.0295,
+        "p99": 5.7458,
+        "max": 8.4962,
+        "miss": 0.0,
+        "mean": 3.0684
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.2675,
+        "p95": 35.2037,
+        "p99": 36.2796,
+        "max": 36.7845,
+        "miss": 0.47333,
+        "mean": 33.3479
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 19.0691,
+        "p95": 19.6624,
+        "p99": 19.9074,
+        "max": 20.3405,
+        "miss": 0.0,
+        "mean": 19.1409
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.0852,
+        "p95": 1.48,
+        "p99": 1.8524,
+        "max": 3.0926,
+        "miss": 0.0,
+        "mean": 1.1445
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 17.0174,
+        "p95": 17.3917,
+        "p99": 17.5966,
+        "max": 18.6747,
+        "miss": 0.0,
+        "mean": 17.0551
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9486,
+        "p95": 1.1176,
+        "p99": 1.2044,
+        "max": 1.2843,
+        "miss": 0.0,
+        "mean": 0.9413
+      }
+    ],
+    "sampled_pss_kib": 163634,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "low",
+      "scale": 65,
+      "shadow": 512,
+      "effects": "off",
+      "cap": 30,
+      "repeat": 2,
+      "kind": "preset",
+      "sky": "painted"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "low",
+      "requested_scale": "65",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "0",
+      "water": "0"
+    },
+    "scale": {
+      "requested": "65",
+      "effective": "65",
+      "width": "1040",
+      "height": "468",
+      "allocation_bytes": "9621632",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0022,
+        "p95": 0.0038,
+        "p99": 0.0041,
+        "max": 0.0042,
+        "miss": 0.0,
+        "mean": 0.0026
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.01,
+        "p95": 0.0136,
+        "p99": 0.0144,
+        "max": 0.0631,
+        "miss": 0.0,
+        "mean": 0.01
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.2652,
+        "p95": 0.504,
+        "p99": 0.5532,
+        "max": 0.6984,
+        "miss": 0.0,
+        "mean": 0.3107
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.4933,
+        "p95": 0.9885,
+        "p99": 1.0873,
+        "max": 1.1951,
+        "miss": 0.0,
+        "mean": 0.5963
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.24,
+        "p95": 0.5446,
+        "p99": 0.6444,
+        "max": 1.0093,
+        "miss": 0.0,
+        "mean": 0.3118
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.5021,
+        "p95": 5.0225,
+        "p99": 6.3348,
+        "max": 7.1645,
+        "miss": 0.0,
+        "mean": 3.172
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.3175,
+        "p95": 35.3467,
+        "p99": 36.2751,
+        "max": 36.8508,
+        "miss": 0.48333,
+        "mean": 33.3479
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 12.7333,
+        "p95": 13.417,
+        "p99": 13.9636,
+        "max": 17.2732,
+        "miss": 0.0,
+        "mean": 12.8471
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.0691,
+        "p95": 1.4825,
+        "p99": 1.6376,
+        "max": 2.0401,
+        "miss": 0.0,
+        "mean": 1.1294
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 10.6925,
+        "p95": 11.1499,
+        "p99": 11.4108,
+        "max": 13.04,
+        "miss": 0.0,
+        "mean": 10.7595
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9655,
+        "p95": 1.104,
+        "p99": 1.3705,
+        "max": 4.6898,
+        "miss": 0.0,
+        "mean": 0.9582
+      }
+    ],
+    "sampled_pss_kib": 184967,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "low",
+      "scale": 65,
+      "shadow": 512,
+      "effects": "off",
+      "cap": 30,
+      "repeat": 3,
+      "kind": "preset",
+      "sky": "painted"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "low",
+      "requested_scale": "65",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "0",
+      "water": "0"
+    },
+    "scale": {
+      "requested": "65",
+      "effective": "65",
+      "width": "1040",
+      "height": "468",
+      "allocation_bytes": "9621632",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0022,
+        "p95": 0.0036,
+        "p99": 0.0039,
+        "max": 0.0042,
+        "miss": 0.0,
+        "mean": 0.0023
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.0082,
+        "p95": 0.0138,
+        "p99": 0.0145,
+        "max": 0.0161,
+        "miss": 0.0,
+        "mean": 0.0094
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.267,
+        "p95": 0.4868,
+        "p99": 0.5562,
+        "max": 0.7745,
+        "miss": 0.0,
+        "mean": 0.3062
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.4766,
+        "p95": 1.0162,
+        "p99": 1.1196,
+        "max": 1.4405,
+        "miss": 0.0,
+        "mean": 0.5849
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.2272,
+        "p95": 0.5452,
+        "p99": 0.6613,
+        "max": 1.2005,
+        "miss": 0.0,
+        "mean": 0.3072
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.5171,
+        "p95": 4.9352,
+        "p99": 5.552,
+        "max": 7.6062,
+        "miss": 0.0,
+        "mean": 3.0723
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.3182,
+        "p95": 35.4169,
+        "p99": 36.6293,
+        "max": 37.5719,
+        "miss": 0.48667,
+        "mean": 33.3491
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 12.7365,
+        "p95": 13.3815,
+        "p99": 13.6782,
+        "max": 14.179,
+        "miss": 0.0,
+        "mean": 12.8429
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.0691,
+        "p95": 1.4618,
+        "p99": 1.6268,
+        "max": 2.2085,
+        "miss": 0.0,
+        "mean": 1.1296
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 10.6966,
+        "p95": 11.1092,
+        "p99": 11.3045,
+        "max": 11.5923,
+        "miss": 0.0,
+        "mean": 10.7486
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9623,
+        "p95": 1.1437,
+        "p99": 1.345,
+        "max": 1.9375,
+        "miss": 0.0,
+        "mean": 0.9648
+      }
+    ],
+    "sampled_pss_kib": 181796,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "medium",
+      "scale": 80,
+      "shadow": 512,
+      "effects": "all",
+      "cap": 30,
+      "repeat": 3,
+      "kind": "preset",
+      "sky": "painted"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "medium",
+      "requested_scale": "80",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "1",
+      "water": "1"
+    },
+    "scale": {
+      "requested": "80",
+      "effective": "80",
+      "width": "1280",
+      "height": "576",
+      "allocation_bytes": "13366400",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0022,
+        "p95": 0.0039,
+        "p99": 0.0042,
+        "max": 0.0074,
+        "miss": 0.0,
+        "mean": 0.0025
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.0082,
+        "p95": 0.0138,
+        "p99": 0.0165,
+        "max": 0.1015,
+        "miss": 0.0,
+        "mean": 0.0099
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.237,
+        "p95": 0.5196,
+        "p99": 0.6089,
+        "max": 0.7492,
+        "miss": 0.0,
+        "mean": 0.3021
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.4427,
+        "p95": 1.0089,
+        "p99": 1.1324,
+        "max": 1.3258,
+        "miss": 0.0,
+        "mean": 0.5894
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.2195,
+        "p95": 0.5255,
+        "p99": 0.6812,
+        "max": 1.1795,
+        "miss": 0.0,
+        "mean": 0.3043
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.4678,
+        "p95": 5.0028,
+        "p99": 5.3446,
+        "max": 5.7726,
+        "miss": 0.0,
+        "mean": 3.0439
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.2541,
+        "p95": 35.2354,
+        "p99": 36.0055,
+        "max": 37.2033,
+        "miss": 0.44667,
+        "mean": 33.3399
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 18.0469,
+        "p95": 18.6877,
+        "p99": 19.0185,
+        "max": 24.2723,
+        "miss": 0.0,
+        "mean": 18.1427
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.0541,
+        "p95": 1.4969,
+        "p99": 1.8202,
+        "max": 2.2569,
+        "miss": 0.0,
+        "mean": 1.1266
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 15.9967,
+        "p95": 16.4326,
+        "p99": 16.6766,
+        "max": 22.1135,
+        "miss": 0.0,
+        "mean": 16.0646
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.966,
+        "p95": 1.0923,
+        "p99": 1.2845,
+        "max": 1.6698,
+        "miss": 0.0,
+        "mean": 0.9515
+      }
+    ],
+    "sampled_pss_kib": 187305,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  },
+  {
+    "case": {
+      "scene": "m8cr3-corner",
+      "quality": "medium",
+      "scale": 80,
+      "shadow": 512,
+      "effects": "all",
+      "cap": 30,
+      "repeat": 3,
+      "kind": "preset",
+      "sky": "analytic"
+    },
+    "start_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "quality": {
+      "tier": "medium",
+      "requested_scale": "80",
+      "fps_cap": "30",
+      "shadow": "512",
+      "clouds": "1",
+      "water": "1"
+    },
+    "scale": {
+      "requested": "80",
+      "effective": "80",
+      "width": "1280",
+      "height": "576",
+      "allocation_bytes": "13366400",
+      "path": "composite"
+    },
+    "windows": [
+      {
+        "kind": "cpu_update",
+        "n": 300,
+        "median": 0.0018,
+        "p95": 0.0037,
+        "p99": 0.0038,
+        "max": 0.0046,
+        "miss": 0.0,
+        "mean": 0.0023
+      },
+      {
+        "kind": "cpu_fence",
+        "n": 300,
+        "median": 0.0076,
+        "p95": 0.0135,
+        "p99": 0.0145,
+        "max": 0.0953,
+        "miss": 0.0,
+        "mean": 0.0093
+      },
+      {
+        "kind": "cpu_acquire",
+        "n": 300,
+        "median": 0.2182,
+        "p95": 0.5167,
+        "p99": 0.6357,
+        "max": 0.7785,
+        "miss": 0.0,
+        "mean": 0.2958
+      },
+      {
+        "kind": "cpu_record",
+        "n": 300,
+        "median": 0.4282,
+        "p95": 0.9966,
+        "p99": 1.1785,
+        "max": 1.4598,
+        "miss": 0.0,
+        "mean": 0.5819
+      },
+      {
+        "kind": "cpu_submit",
+        "n": 300,
+        "median": 0.2078,
+        "p95": 0.5379,
+        "p99": 0.6033,
+        "max": 0.6268,
+        "miss": 0.0,
+        "mean": 0.3037
+      },
+      {
+        "kind": "cpu_present",
+        "n": 300,
+        "median": 2.4535,
+        "p95": 5.0052,
+        "p99": 5.9502,
+        "max": 7.3065,
+        "miss": 0.0,
+        "mean": 3.0031
+      },
+      {
+        "kind": "wall",
+        "n": 300,
+        "median": 33.2354,
+        "p95": 35.4345,
+        "p99": 37.1788,
+        "max": 38.1573,
+        "miss": 0.46,
+        "mean": 33.3352
+      },
+      {
+        "kind": "gpu",
+        "n": 300,
+        "median": 19.0345,
+        "p95": 19.7045,
+        "p99": 19.9597,
+        "max": 20.3871,
+        "miss": 0.0,
+        "mean": 19.1211
+      },
+      {
+        "kind": "gpu_shadow",
+        "n": 300,
+        "median": 1.0514,
+        "p95": 1.4209,
+        "p99": 1.5831,
+        "max": 2.0778,
+        "miss": 0.0,
+        "mean": 1.1093
+      },
+      {
+        "kind": "gpu_scene",
+        "n": 300,
+        "median": 17.0093,
+        "p95": 17.4358,
+        "p99": 17.7441,
+        "max": 17.9858,
+        "miss": 0.0,
+        "mean": 17.0574
+      },
+      {
+        "kind": "gpu_composite",
+        "n": 300,
+        "median": 0.9496,
+        "p95": 1.1345,
+        "p99": 1.2276,
+        "max": 1.6037,
+        "miss": 0.0,
+        "mean": 0.9544
+      }
+    ],
+    "sampled_pss_kib": 164341,
+    "end_thermal": {
+      "status": 0,
+      "battery_c": 30.0
+    },
+    "passed": true
+  }
+]

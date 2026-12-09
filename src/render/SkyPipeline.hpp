@@ -14,6 +14,7 @@ class SkyPipeline {
     VkDevice device_{};
     VkPipelineLayout layout_{};
     VkPipeline pipeline_{};
+    bool painted_{};
     static void check(VkResult r,const char* msg){::check(r,msg);}
     struct Module {
         VkDevice device; VkShaderModule handle{};
@@ -31,12 +32,13 @@ public:
     SkyPipeline(const SkyPipeline&)=delete;SkyPipeline& operator=(const SkyPipeline&)=delete;
     ~SkyPipeline(){reset();}
     void reset(){if(pipeline_)vkDestroyPipeline(device_,pipeline_,nullptr);if(layout_)vkDestroyPipelineLayout(device_,layout_,nullptr);pipeline_={};layout_={};}
-    void initialize(VkRenderPass pass,VkDescriptorSetLayout cameraLayout,const std::filesystem::path& shaders){
+    void initialize(VkRenderPass pass,VkDescriptorSetLayout cameraLayout,const std::filesystem::path& shaders, VkDescriptorSetLayout textureLayout = VK_NULL_HANDLE){
+        painted_=textureLayout != VK_NULL_HANDLE;
         if(pipeline_||layout_)throw std::logic_error("sky already initialized");
         try{
             Module vert(device_,shaders/"sky.vert.spv");painter::quality::failStep();
-            Module frag(device_,shaders/"sky.frag.spv");painter::quality::failStep();
-            VkPipelineLayoutCreateInfo li{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};li.setLayoutCount=1;li.pSetLayouts=&cameraLayout;check(vkCreatePipelineLayout(device_,&li,nullptr,&layout_),"sky pipeline layout");
+            Module frag(device_,shaders/(painted_ ? "sky_painted.frag.spv" : "sky.frag.spv"));painter::quality::failStep();
+            std::array layouts{cameraLayout,textureLayout}; VkPipelineLayoutCreateInfo li{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};li.setLayoutCount=painted_ ? 2 : 1;li.pSetLayouts=layouts.data();check(vkCreatePipelineLayout(device_,&li,nullptr,&layout_),"sky pipeline layout");
             painter::quality::failStep();
             std::array<VkPipelineShaderStageCreateInfo,2> stages{};
             stages[0]={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO};stages[0].stage=VK_SHADER_STAGE_VERTEX_BIT;stages[0].module=vert.handle;stages[0].pName="main";
@@ -57,10 +59,11 @@ public:
     }
     // Call after beginRenderPass and dynamic viewport/scissor; before ordinary scene draws.
     // Caller must rebind the production pipeline and its full descriptor sets afterwards.
-    void record(VkCommandBuffer cmd,VkDescriptorSet camera) const{
+    void record(VkCommandBuffer cmd,VkDescriptorSet camera,VkDescriptorSet panorama = VK_NULL_HANDLE) const{
         if(!pipeline_)throw std::logic_error("sky not initialized");
         vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,pipeline_);
         vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,layout_,0,1,&camera,0,nullptr);
+        if(painted_) { if(!panorama) throw std::logic_error("painted sky descriptor unavailable"); vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,layout_,1,1,&panorama,0,nullptr); }
         vkCmdDraw(cmd,3,1,0,0);
     }
 };

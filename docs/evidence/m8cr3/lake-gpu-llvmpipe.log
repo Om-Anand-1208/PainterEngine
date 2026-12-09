@@ -1,0 +1,19 @@
+Khronos validation enabled
+Device: llvmpipe (LLVM 23.1.5, 256 bits) | graphics family 0 | present family 0 | present fences on
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+Shadow maps: 512x512, format 126, allocation bytes 2097152
+Texture image allocation bytes: 27904
+Materials: 23
+Textures: 9 images, 23 texture combinations, 16 samplers
+Geometry: 12 meshes, 48 vertices, 72 indices, 2400 bytes
+PASS clouds sky pixels=54, water fixed/animated/phase-wrap max=0, depth and shadow water RGB sums 564 -> 502
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates
+Texture lifetime totals: 9 image uploads, 23 descriptor allocations, 23 descriptor updates

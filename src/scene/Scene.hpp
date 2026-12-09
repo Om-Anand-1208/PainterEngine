@@ -33,5 +33,6 @@ struct DrawItem {
     uint32_t material{};
     ArtProfile art{};
     bool water{}; // Explicit opt-in scene tag, not inferred from colour.
+    bool lakeWater{}; // Separate visual treatment for the jungle lake.
 };
 std::vector<DrawItem> makeScene();

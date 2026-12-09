@@ -1,0 +1,9 @@
+{
+  "start_thermal": {
+    "battery_c": 32.0,
+    "thermal_status": 0
+  },
+  "entered_water": true,
+  "underwater": true,
+  "failure": "Command ['/tmp/m8cr3-adb', 'shell', 'dumpsys', 'activity', 'activities'] returned non-zero exit status 1."
+}

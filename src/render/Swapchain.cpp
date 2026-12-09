@@ -34,7 +34,7 @@ VkCompositeAlphaFlagBitsKHR chooseAlpha(VkCompositeAlphaFlagsKHR supported) {
 }
 }
 
-bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment, bool hud, unsigned scale, bool forceComposite, bool softShadow, bool animeTone) {
+bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout, const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment, bool hud, unsigned scale, bool forceComposite, bool softShadow, bool animeTone, bool paintedSky) {
     VkSurfaceCapabilitiesKHR caps;
     check(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device_.physical, device_.surface, &caps), "query surface capabilities");
     transform_ = caps.currentTransform;
@@ -109,7 +109,7 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
             check(vkCreateFence(device_.logical, &fence, nullptr, &target.presentFence), "create present fence");
         }
     }
-    reconfigure(cameraLayout,textureLayout,shaderDir,lighting,shadowLayout,painterly,hybrid,environment,hud,scale,forceComposite,softShadow,animeTone);
+    reconfigure(cameraLayout,textureLayout,shaderDir,lighting,shadowLayout,painterly,hybrid,environment,hud,scale,forceComposite,softShadow,animeTone,paintedSky);
     std::cout << "Swapchain: " << extent_.width << 'x' << extent_.height << ", "
               << images.size() << " images, format " << format.format << ", depth " << device_.depthFormat << ", FIFO\n";
     return true;
@@ -117,7 +117,7 @@ bool Swapchain::initialize(VkExtent2D pixels, VkDescriptorSetLayout cameraLayout
 
 void Swapchain::reconfigure(VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
         const std::filesystem::path& shaderDir, bool lighting, VkDescriptorSetLayout shadowLayout,
-        bool painterly, bool hybrid, bool environment, bool hud, unsigned scale, bool forceComposite, bool softShadow, bool animeTone) {
+        bool painterly, bool hybrid, bool environment, bool hud, unsigned scale, bool forceComposite, bool softShadow, bool animeTone, bool paintedSky) {
     [[maybe_unused]] const auto requestedScale=scale;
     const auto oldBytes=resources_?resources_->allocationBytes():0;
     VkDeviceSize candidateBytes{};
@@ -133,7 +133,7 @@ void Swapchain::reconfigure(VkDescriptorSetLayout cameraLayout, VkDescriptorSetL
     auto e=painter::quality::scaled({extent_.width,extent_.height},scale);candidate->sceneExtent_={e.width,e.height};
     candidate->pipeline_.initialize(format_, device_.depthFormat, cameraLayout, textureLayout, shaderDir,
                          composite ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
-                         false, false, false, lighting, shadowLayout, painterly, hybrid, environment, hud && !composite, softShadow, animeTone);
+                         false, false, false, lighting, shadowLayout, painterly, hybrid, environment, hud && !composite, softShadow, animeTone, paintedSky);
     painter::quality::failStep();
     if (composite) {
         VkAttachmentDescription colour{};colour.format=format_;colour.samples=VK_SAMPLE_COUNT_1_BIT;
@@ -212,6 +212,7 @@ void Swapchain::record(VkCommandBuffer cmd, uint32_t index, const SceneDraw& dra
     if (slot>=r.scaledTargets_.size()) throw std::out_of_range("scaled frame slot");
     const auto& target=*r.scaledTargets_[slot];
     SceneDraw scene{draw.meshes,draw.items,draw.camera,draw.textures,draw.shadow};
+    scene.panorama=draw.panorama;
     r.pipeline_.record(cmd,target.framebuffer,r.sceneExtent_,scene);
     if(query)vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,query,queryBase+2);
     target.visibleToComposite(cmd);

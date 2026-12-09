@@ -1,0 +1,26 @@
+{
+  "source_name": "bark.png",
+  "source_sha256": "7072a2b1bfb7ed0c4333df326df7508e2533b7903b6efa5abebe878bd876ca31",
+  "kind": "wood",
+  "scale": 1,
+  "strength": 1,
+  "metrics": {
+    "source": {
+      "high_frequency_rms": 0.0029230716172605753,
+      "mean_luminance": 0.1501663625240326
+    },
+    "ramp": {
+      "high_frequency_rms": 0.007112404541511841,
+      "mean_luminance": 0.2634097103281071
+    },
+    "abstract": {
+      "high_frequency_rms": 0.007726300351353836,
+      "mean_luminance": 0.2618121158378385
+    }
+  },
+  "output_hashes": {
+    "abstract.png": "f2e2150b114d0f192300b171a0aeefdb2db84d8224de7a3e29a22aff149929a1",
+    "ramp.png": "6cfe4dd58aa3d5839319777e4034e50eb3069cc4023c4516950f0632785d60ff",
+    "source.png": "650741773c7b392f112dc7f86a96577e7b895e4320cda813529fa6ed91518427"
+  }
+}

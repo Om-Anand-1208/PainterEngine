@@ -10,7 +10,18 @@ void req(bool x,const char* m){if(!x)throw std::runtime_error(m);}
 bool near(float a,float b,float e=1e-4f){return std::abs(a-b)<e;}
 struct D{std::vector<int>& a;~D(){a.push_back(2);}};struct R{std::vector<int>& a;~R(){a.push_back(1);}};
 int main(){
+    const auto heroWalls=m8cr3Obstacles();
+    req(walkBlocked({3,0,-4},{3,0,-6},heroWalls),"hero wall must block movement");
+    req(walkBlocked({-2.32f,0,-6},{-2.32f,0,-8},heroWalls),"near arch pillar must block movement");
+    req(walkBlocked({5.2f,0,-2.7f},{5.2f,0,-4},heroWalls),"hero rock must block movement");
+    req(walkBlocked({-.5f,0,-10.3f},{-.5f,0,-12.3f},heroWalls),"far arch pillar must block movement");
+    req(!walkBlocked({-1.f,0,-6},{-1.f,0,-7.6f},heroWalls),"near arch opening must stay walkable");
+    const auto jungleWalls=jungleLakeObstacles();
+    req(!walkBlocked({0,0,8},{0,0,5},jungleWalls),"lake must be enterable for swimming");
+    req(walkBlocked({12,0,2},{12,0,5},jungleWalls),"jungle trunk must block movement");
+    req(!walkBlocked({0,0,14},{0,0,10},jungleWalls),"jungle shore spawn must be walkable");
     Touch t;t.resize(1600.f/720);auto l=t.layout();Player p({0,0,4.5f});auto initial=p.pose();
+    t.setDiveEnabled(true);t.down(91,l.dive);req(t.consume().dive,"dive button must fire");req(!t.consume().dive,"dive must be edge triggered");t.up(91);t.setDiveEnabled(false);
     t.down(11,{.60f,.45f});t.down(12,{.70f,.45f});req(t.pinching(),"pinch ownership");
     t.motion(12,{.80f,.45f});auto c=t.consume();req(near(c.zoomLog,std::log(2.f))&&c.yaw==0&&c.pitch==0,"spread zoom not look");
     p.update(c,0,0);req(near(p.zoom(),2)&&near(p.verticalFov(),27.405f,.02f),"2x optical FOV");req(length(p.feet()-initial.feet)==0&&length(p.pose().eye-initial.eye)==0,"fixed eye");

@@ -19,6 +19,11 @@ public:
     bool draw(VkExtent2D pixels, bool resized, const Camera& camera, std::span<const DrawItem> items, std::span<const painter::explore::HudVertex> hud = {});
     int surfaceRotation() const { if (!swapchain_) return 0; auto t=swapchain_->transform(); return t==VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ? 90 : t==VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR ? 180 : t==VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR ? 270 : 0; }
     void setEffects(m8b::Effects e) { effects_=m8b::validated(e); }
+    void setLakeSplash(glm::vec4 splash) {
+        for(int i=0;i<4;++i) if(!std::isfinite(splash[i])) throw std::invalid_argument("Invalid lake splash");
+        if(splash.z<0 || splash.z>10 || (splash.w!=0 && splash.w!=1)) throw std::invalid_argument("Invalid lake splash");
+        lakeSplash_=splash;
+    }
     void applyRenderQuality(unsigned percent, uint32_t shadowSize);
     bool qualityChangeReady() const { return swapchain_ && !recreate_; }
     uint64_t wsiGeneration() const { return swapchain_ ? swapchain_->generation() : 0; }
@@ -84,6 +89,7 @@ private:
     LightConfig light_{};
     m8a::Config environment_{};
     m8b::Effects effects_{};
+    glm::vec4 lakeSplash_{0,0,10,0};
     std::vector<DrawItem> shadowFitItems_;
     VkQueryPool queryPool_{};
     uint32_t timestampBits_{};

@@ -37,7 +37,8 @@ private:
 }
 
 void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSetLayout cameraLayout, VkDescriptorSetLayout textureLayout,
-                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment, bool hud, bool softShadow, bool animeTone) {
+                          const std::filesystem::path& shaderDir, VkImageLayout finalLayout, bool diagnosticUnlit, bool explicitLod, bool diagnosticDepth, bool lighting, VkDescriptorSetLayout shadowLayout, bool painterly, bool hybrid, bool environment, bool hud, bool softShadow, bool animeTone, bool paintedSky) {
+    if (paintedSky && !environment) throw std::invalid_argument("Painted sky requires an environment pipeline");
     if (environment && (!lighting || diagnosticUnlit || explicitLod || diagnosticDepth)) throw std::invalid_argument("Environment requires a lit colour pipeline");
     if ((softShadow || animeTone) && (painterly || hybrid || !lighting || diagnosticUnlit || explicitLod || diagnosticDepth)) throw std::invalid_argument("Experimental shading requires standard lit colour");
     if (softShadow && !shadowLayout) throw std::invalid_argument("Soft shadows require a shadow pass");
@@ -82,7 +83,7 @@ void Pipeline::initialize(VkFormat format, VkFormat depthFormat, VkDescriptorSet
     painter::quality::failStep();
     if (environment) {
         sky_ = std::make_unique<m8a::SkyPipeline>(device_);
-        sky_->initialize(pass_, cameraLayout, shaderDir);
+        sky_->initialize(pass_, cameraLayout, shaderDir, paintedSky ? textureLayout : VK_NULL_HANDLE);
 #ifdef PAINTER_TESTS
         if(failpoint_==3) throw std::runtime_error("Injected sky pipeline failure");
 #endif
@@ -192,19 +193,19 @@ void Pipeline::record(VkCommandBuffer cmd, VkFramebuffer framebuffer, VkExtent2D
     VkViewport viewport{0, 0, static_cast<float>(extent.width), static_cast<float>(extent.height), 0, 1};
     vkCmdSetViewport(cmd, 0, 1, &viewport);
     vkCmdSetScissor(cmd, 0, 1, &pass.renderArea);
-    if (sky_) sky_->record(cmd, draw.camera);
+    if (sky_) sky_->record(cmd, draw.camera, draw.panorama);
     vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_);
     vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 0, 1, &draw.camera, 0, nullptr);
     if (draw.shadow) vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 2, 1, &draw.shadow, 0, nullptr);
     draw.meshes.bind(cmd);
     for (const auto& item : draw.items) {
         const auto& material=draw.textures.material(item.material);
-        vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,material.doubleSided ? doublePipeline_ : pipeline_);
+        vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_GRAPHICS,(material.doubleSided || item.lakeWater) ? doublePipeline_ : pipeline_);
         auto textureSet = draw.textures.set(item.material);
         vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, layout_, 1, 1, &textureSet, 0, nullptr);
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(item.object), &item.object);
         if (painterly_) vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData), sizeof(item.art), &item.art);
-        const glm::vec4 mask(material.alphaMode == AlphaMode::Mask ? 1.f : 0.f, material.alphaCutoff, material.factor[3], item.water ? 1.f : 0.f);
+        const glm::vec4 mask(material.alphaMode == AlphaMode::Mask ? 1.f : 0.f, material.alphaCutoff, material.factor[3], item.water ? (item.lakeWater ? 2.f : 1.f) : 0.f);
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_FRAGMENT_BIT, sizeof(ObjectData)+sizeof(ArtProfile), sizeof(mask), &mask);
         draw.meshes.draw(cmd, static_cast<MeshId>(item.mesh));
     }

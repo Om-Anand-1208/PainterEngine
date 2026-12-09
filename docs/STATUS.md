@@ -1,3 +1,7 @@
+# M8C-R3 — experimental jungle lake (not artistically accepted)
+
+A larger mountain-ringed jungle lake, scattered ruins, surface mist and a first kinematic swimming/diving prototype run in the existing Vulkan/Android application. GCC Debug and Release passed 73/73 tests; synthetic Galaxy M05 input verified lake entry, diving and resurfacing. The new scene, physical controls, water quality and lifecycle still need user review. Water is not a full fluid simulation. Previous assets and modes remain available. Details, screenshots, sources and user directions are in [M8C_R3_REPORT.md](M8C_R3_REPORT.md). No M8D work has begun.
+
 # Current checkpoint: M8C-R2 material and shading studies (experimental)
 
 Original offline Blender rock and wood ramp bakes, matched native material controls, opt-in anime tone and PCF4 shadows, a research-only layer and a UV-baked stone segment are under review. A finished artistic environment and user visual approval remain outstanding; see [M8C_R2_REPORT.md](M8C_R2_REPORT.md). No M8D work has begun.

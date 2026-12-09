@@ -9,6 +9,7 @@
 #include "platform/mobile/android_log.hpp"
 #include "platform/mobile/recovery.hpp"
 #include "platform/mobile/walk_ground.hpp"
+#include "platform/mobile/lake_swim.hpp"
 #endif
 #include <SDL3/SDL_main.h>
 #include <glm/gtc/matrix_transform.hpp>
@@ -33,6 +34,7 @@ struct Options {
     uint64_t frames{};
     bool reverseDrawOrder{};
     std::filesystem::path asset;
+    std::filesystem::path skyPanorama;
 #ifdef __ANDROID__
     std::filesystem::path shaderDir;
     bool explore{};
@@ -65,12 +67,17 @@ struct Options {
     bool shadowSpecified{},forceComposite{},showOverlay{true};
 };
 
+bool isJungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake.glb"; }
+bool hasWaterScene(const std::filesystem::path& path) {
+    return path.filename()=="pool-courtyard.glb" || path.filename()=="hero-corner.glb" || path.filename()=="m8cr3-corner.glb" || isJungleScene(path);
+}
+
 void applyQuality(Options& options,painter::quality::Tier tier) {
     if(options.painterly||options.hybrid)throw std::runtime_error("Quality presets require standard art mode");
     auto preset=painter::quality::get(tier);options.quality=tier;options.renderScale=preset.scalePercent;
     if(!options.shadowSpecified)options.shadowSize=preset.shadowSize;
     options.clouds=options.environment.enabled && preset.clouds;
-    options.water=options.environment.enabled && preset.water && options.asset.filename()=="pool-courtyard.glb";
+    options.water=options.environment.enabled && preset.water && hasWaterScene(options.asset);
     options.fpsCap=30;
 }
 
@@ -114,6 +121,7 @@ Options parse(int argc, char** argv) {
             char* end=nullptr;errno=0;const char* begin=argv[++i];float phase=std::strtof(begin,&end);
             if(errno||end==begin||*end||!std::isfinite(phase)||phase<0||phase>m8b::tau)throw std::runtime_error("Invalid effect phase");options.fixedPhase=phase;continue;
         }
+        if (flag == "--sky-panorama" && i + 1 < argc) { options.skyPanorama=argv[++i]; if(options.skyPanorama.empty()) throw std::runtime_error("Empty panorama path"); continue; }
         if (flag == "--environment" && i + 1 < argc) {
             std::string_view value(argv[++i]);
             if (value == "daylight") options.environment.enabled = true;
@@ -159,7 +167,7 @@ Options parse(int argc, char** argv) {
         }
         if (flag == "--courtyard-view" && i + 1 < argc) {
             options.courtyardView=argv[++i];
-            if(options.courtyardView!="overview" && options.courtyardView!="close" && options.courtyardView!="grazing" && options.courtyardView!="eye") throw std::runtime_error("Unknown courtyard view");
+            if(options.courtyardView!="overview" && options.courtyardView!="close" && options.courtyardView!="grazing" && options.courtyardView!="eye" && options.courtyardView!="underwater") throw std::runtime_error("Unknown courtyard view");
             continue;
         }
         if (flag == "--art" && i + 1 < argc) {
@@ -233,6 +241,7 @@ Options parse(int argc, char** argv) {
     if(options.capOverride)options.fpsCap=*options.capOverride;
     if (!options.foliageView.empty() && (options.asset.empty() || !options.courtyardView.empty())) throw std::runtime_error("Foliage view requires --asset and no courtyard view");
     if (!options.courtyardView.empty() && options.asset.empty()) throw std::runtime_error("Courtyard view requires --asset");
+    if (options.courtyardView=="underwater" && !isJungleScene(options.asset)) throw std::runtime_error("Underwater view requires the jungle lake scene");
     if ((options.artViewSpecified || options.artSweep) && !options.artScene) throw std::runtime_error("Art view and sweep require --scene art");
     if (options.artSweep && !options.frames) throw std::runtime_error("Art sweep requires --frames");
     if (options.artOverride>=0 && (!options.painterly || options.asset.empty())) throw std::runtime_error("--art-profile requires --art painterly and --asset");
@@ -316,6 +325,21 @@ void run(Options options, std::atomic_uint& validationErrors) {
         else if(options.courtyardView=="close") camera.setView({0.f,2.5f,2.f},{0.f,1.8f,-6.75f});
         else if(options.courtyardView=="grazing") camera.setView({6.f,1.3f,5.f},{0.f,1.5f,-6.f});
         else if(options.courtyardView=="eye") camera.setView({0.f,1.7f,4.5f},{0.f,1.8f,-4.5f});
+        if(isJungleScene(options.asset) && options.courtyardView=="eye") camera.setView({0.f,1.7f,12.f},{0.f,1.4f,-2.f});
+        if(isJungleScene(options.asset) && options.courtyardView=="underwater") camera.setView({0.f,-1.1f,1.f},{0.f,-.45f,-5.f});
+    }
+    if (!options.skyPanorama.empty()) {
+        if (!options.environment.enabled) throw std::runtime_error("Panorama requires daylight environment");
+        std::ifstream file(options.skyPanorama, std::ios::binary | std::ios::ate);
+        const auto length=file.tellg();
+        if(length<=0 || length>32*1024*1024) throw std::runtime_error("Invalid panorama file size");
+        std::vector<uint8_t> bytes(static_cast<size_t>(length)); file.seekg(0);
+        if(!file.read(reinterpret_cast<char*>(bytes.data()),length)) throw std::runtime_error("Cannot read panorama");
+        auto image=decodePng(bytes);
+        if(image.width!=2*image.height || image.width>2048) throw std::runtime_error("Panorama must be 2:1 and at most 2048 pixels wide");
+        auto imageId=materials.addImage(std::move(image)); SamplerData sampler; sampler.wrapT=33071;
+        auto textureId=materials.addTexture({imageId,sampler}); MaterialData mat; mat.texture=textureId;
+        options.environment.panoramaMaterial=materials.addMaterial(mat);
     }
     if(options.artScene) {
         glm::vec3 position{5.2f,4.f,9.f};
@@ -334,13 +358,14 @@ void run(Options options, std::atomic_uint& validationErrors) {
     std::cout << "Scene: " << scene.size() << " instances\n";
     LightConfig sceneLight{};
     if(options.animeDaylight){sceneLight.ambient={m8b::ambient[0],m8b::ambient[1],m8b::ambient[2]};sceneLight.direct={m8b::direct[0],m8b::direct[1],m8b::direct[2]};}
-    m8b::Effects effects{options.fixedPhase.value_or(0.f),options.clouds?1.f:0.f,options.water?1.f:0.f,0.f};
+    m8b::Effects effects{options.fixedPhase.value_or(0.f),options.clouds?1.f:0.f,options.water?1.f:0.f,isJungleScene(options.asset)?(options.courtyardView=="underwater"?2.f:1.f):0.f};
+    if(isJungleScene(options.asset)) for(auto& item:scene) if(registry.at(item.mesh).name=="m8b_water_surface") item.lakeWater=true;
     if(options.water){
         unsigned count=0;
         for(auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface"){
             const auto& mat=materials.material(item.material);
             validateWaterSurface(registry.at(item.mesh),item,mat);
-            item.water=true;++count;
+            item.water=true;item.lakeWater=isJungleScene(options.asset);++count;
         }
         if(count!=1)throw std::runtime_error("Expected exactly one authored water surface");
     }
@@ -358,14 +383,19 @@ void run(Options options, std::atomic_uint& validationErrors) {
     using namespace painter::explore;
     std::vector<Triangle> walkable;
     std::vector<Box> obstacles;
-    Player player({0,0,4.5f});
+    const float spawnZ=isJungleScene(options.asset)?12.f:4.5f;
+    Player player({0,0,spawnZ});
+    LakeSwim lakeSwim;
+    auto explorationPose=[&](){ auto p=player.pose(); if(lakeSwim.swimming()) { float offset=lakeSwim.eyeY()-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } return p; };
     Hud hud(2.222222f);
     if (options.explore) {
         const bool poolScene=options.asset.filename()=="pool-courtyard.glb";
-        if (!poolScene && options.asset.filename() != "valley-courtyard.glb") throw std::runtime_error("Exploration requires valley or pool courtyard");
+        const bool heroScene=options.asset.filename()=="hero-corner.glb" || options.asset.filename()=="m8cr3-corner.glb";
+        const bool jungleScene=isJungleScene(options.asset);
+        if (!poolScene && !heroScene && !jungleScene && options.asset.filename() != "valley-courtyard.glb") throw std::runtime_error("Exploration requires an authored walkable scene");
         for (const auto& item : scene) {
             const auto& mesh=registry.at(item.mesh);
-            if (mesh.name != "terrain" && mesh.name != "path" && mesh.name.rfind("floor",0)!=0) continue;
+            if (mesh.name.rfind("terrain",0)!=0 && mesh.name != "path" && mesh.name.rfind("floor",0)!=0) continue;
             for (size_t i=0; i+2<mesh.data.indices.size(); i+=3) {
                 auto point=[&](uint32_t index) { auto v=glm::vec3(item.object.model * glm::vec4(mesh.data.vertices.at(index).position,1)); return V3{v.x,v.y,v.z}; };
                 walkable.push_back({point(mesh.data.indices[i]),point(mesh.data.indices[i+1]),point(mesh.data.indices[i+2])});
@@ -373,13 +403,15 @@ void run(Options options, std::atomic_uint& validationErrors) {
         }
         auto floor=floorAt(player.feet(),walkable,0.f,2.f,2.f);
         if (!floor) throw std::runtime_error("No designated walkable floor at exploration spawn");
-        player=Player({0,*floor,4.5f});
+        player=Player({0,*floor,spawnZ});
         obstacles={{{-5.83f,0,-4.75f},{-1.87f,2.3f,-4.15f}},{{1.87f,0,-4.75f},{5.83f,2.3f,-4.15f}},
                    {{-3.13f,0,-2.28f},{-2.37f,2.8f,-1.52f}},{{2.37f,0,-2.28f},{3.13f,2.8f,-1.52f}},
                    {{-2.9f,0,-.85f},{-2.2f,2.f,-.15f}},{{2.7f,0,-2.6f},{3.3f,2.f,-2.f}}};
         if(poolScene) obstacles={{{-6,0,-6},{6,.38f,-5.7f}},{{-6,0,-5.7f},{-5.7f,.38f,6}},{{5.7f,0,-5.7f},{6,.38f,6}},
             {{-5.36f,0,-5.16f},{-4.64f,2.8f,-4.44f}},{{-2.86f,0,-5.16f},{-2.14f,2.8f,-4.44f}},{{2.14f,0,-5.16f},{2.86f,2.8f,-4.44f}},{{4.64f,0,-5.16f},{5.36f,2.8f,-4.44f}},{{-1.73f,0,-5.12f},{-1.27f,2,-4.48f}},{{1.27f,0,-5.12f},{1.73f,2,-4.48f}},
             {{-3.3f,-1,-2.3f},{3.3f,3,2.3f}}}; // no swimming in M8B; conservatively block basin
+        if(heroScene) { auto authored=m8cr3Obstacles(); obstacles.assign(authored.begin(),authored.end()); }
+        if(jungleScene) obstacles=jungleLakeObstacles();
 
     }
 #endif
@@ -387,6 +419,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
 #ifdef __ANDROID__
     window.setExploration(options.explore);
     window.enableQualityMenu(options.explore);
+    window.explorationTouch().setDiveEnabled(options.explore && isJungleScene(options.asset));
 #endif
     if (options.reverseDrawOrder) std::ranges::reverse(scene);
     std::cout << "SDL video driver: " << SDL_GetCurrentVideoDriver() << '\n';
@@ -460,7 +493,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     auto recoverSurface=[&](const VulkanError& e) {
         __android_log_print(ANDROID_LOG_WARN,"PainterEngine","PAINTER_RECOVERY generation=%u result=%d stage=%s",generation,int(e.result),e.what());
         __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_PHASE event=surface_loss value=%.6f",effects.phase);
-        if (options.explore) { auto p=player.pose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=surface_loss view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
+        if (options.explore) { auto p=explorationPose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=surface_loss view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
         window.cancelMobileInput();mobileIntervals.resetClock();mobileIntervals.clearSamples();
         session.reset();stableFrames=0;
         retry.lost(std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count());
@@ -530,12 +563,12 @@ void run(Options options, std::atomic_uint& validationErrors) {
                         auto preset=painter::quality::get(tier);
                         if(options.painterly||options.hybrid)throw std::invalid_argument("Quality menu requires standard art mode");
                         if(resized || !session.renderer().qualityChangeReady())throw std::invalid_argument("Quality change deferred during surface recreation");
-                        bool water=options.environment.enabled && preset.water && options.asset.filename()=="pool-courtyard.glb";
+                        bool water=options.environment.enabled && preset.water && hasWaterScene(options.asset);
                         unsigned waterCount=0;
                         if(water)for(const auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface") {validateWaterSurface(registry.at(item.mesh),item,materials.material(item.material));++waterCount;}
                         if(water && waterCount!=1)throw std::invalid_argument("Expected exactly one valid water surface");
                         session.renderer().applyRenderQuality(preset.scalePercent,options.shadows?preset.shadowSize:0);
-                        for(auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface")item.water=water;
+                        for(auto& item:scene)if(registry.at(item.mesh).name=="m8b_water_surface") { item.water=water; item.lakeWater=isJungleScene(options.asset); }
                         options.quality=tier;qualitySettings.tier=tier;options.renderScale=preset.scalePercent;
                         options.shadowSize=preset.shadowSize;options.clouds=options.environment.enabled&&preset.clouds;options.water=water;
                         effects.clouds=options.clouds?1.f:0.f;effects.water=water?1.f:0.f;
@@ -560,21 +593,33 @@ void run(Options options, std::atomic_uint& validationErrors) {
         if (options.explore) {
             auto before=player.feet(); auto controls=window.explorationTouch().consume();
             bool wasGrounded=player.grounded(); float previousVerticalVelocity=player.verticalVelocity();
-            player.update(controls, seconds, player.groundHeight());
+            auto movement=controls;
+            if(lakeSwim.swimming()) { movement.forward*=.55f;movement.right*=.55f;movement.run=false;movement.jump=false; }
+            player.update(movement, seconds, player.groundHeight());
             auto candidate=player.feet();
-            auto floor=floorAt(candidate,walkable,player.groundHeight());
+            const bool inLake=isJungleScene(options.asset) && LakeSwim::contains(candidate);
+            auto floor=inLake ? std::optional<float>(-.14f) : floorAt(candidate,walkable,lakeSwim.swimming()?-.14f:player.groundHeight());
             if (controls.reset) { /* reset returns directly to the validated spawn */ }
             else if (!floor || walkBlocked(before,candidate,obstacles)) {
                 candidate.x=before.x; candidate.z=before.z;
                 player.resolveFeet(candidate,true);
             } else { player.setGroundHeight(*floor); }
+            const bool previouslySwimming=lakeSwim.swimming(),previouslyUnderwater=lakeSwim.underwater();
+            if(isJungleScene(options.asset)) {
+                lakeSwim.update(player.feet(),seconds,controls.dive,controls.jump,controls.reset);
+                effects.reserved=lakeSwim.underwater()?2.f:1.f;
+                auto splash=lakeSwim.splashPosition();
+                session.renderer().setLakeSplash({splash.x,splash.y,lakeSwim.splashAge(),lakeSwim.splashAge()<3.f?1.f:0.f});
+                if(previouslySwimming!=lakeSwim.swimming() || previouslyUnderwater!=lakeSwim.underwater())
+                    __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_LAKE swimming=%d underwater=%d",int(lakeSwim.swimming()),int(lakeSwim.underwater()));
+            }
             if (!controls.reset && wasGrounded && !player.grounded())
                 __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=takeoff feet_y=%.4f",player.feet().y);
             else if (!controls.reset && !wasGrounded && player.grounded())
                 __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=land feet_y=%.4f",player.feet().y);
             else if (previousVerticalVelocity>0 && player.verticalVelocity()<=0 && !player.grounded())
                 __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_JUMP event=apex height=%.4f feet_y=%.4f",player.jumpHeight(),player.feet().y);
-            auto pose=player.pose();
+            auto pose=explorationPose();
             if (controls.zoomLog != 0.f || controls.reset) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=%s view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f", controls.reset ? "reset" : "zoom", "first",pose.feet.x,pose.feet.y,pose.feet.z,pose.eye.x,pose.eye.y,pose.eye.z,pose.yaw);
             camera.setView({pose.eye.x,pose.eye.y,pose.eye.z},{pose.target.x,pose.target.y,pose.target.z});
             camera.setVerticalFov(player.verticalFov());
@@ -583,7 +628,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             hud.aspect=touch.layout().aspect; hud.rotation=session.renderer().surfaceRotation();
             if(window.qualityMenuOpen()) painter::quality::menu(hud,qualitySettings,options.quality.has_value(),options.fpsCap!=0,session.renderer().effectiveScale(),lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz(),qualityNotice);
             else {
-                hud.build(touch,player.zoom());
+                hud.build(touch,player.zoom(),lakeSwim.swimming(),lakeSwim.diving());
                 hud.rect(.61f,.15f,.07f,.10f,{.035f,.045f,.06f,.72f});hud.text({.645f,.20f},"SET",.008f);
                 if(qualitySettings.overlay)painter::quality::overlay(hud,session.renderer().effectiveScale(),options.fpsCap,lastRenderMedian,session.renderer().lastGpuMs(),session.renderer().displayHz());
             }
@@ -629,7 +674,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
         if (drawn && ++stableFrames == 1) {
             __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_SESSION generation=%u first_frame",generation);
             __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_PHASE event=first_frame value=%.6f",effects.phase);
-            if (options.explore) { auto p=player.pose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=first_frame view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
+            if (options.explore) { auto p=explorationPose(); __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_POSE event=first_frame view=%s feet=%.4f,%.4f,%.4f eye=%.4f,%.4f,%.4f yaw=%.4f zoom=%.5f fov=%.5f","first",p.feet.x,p.feet.y,p.feet.z,p.eye.x,p.eye.y,p.eye.z,p.yaw,player.zoom(),player.verticalFov()); }
         }
         if (stableFrames == 60) retry.stable();
         if (drawn) {
