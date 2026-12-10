@@ -1,0 +1,29 @@
+{
+  "styles": {
+    "legacy": {
+      "first_frame": true,
+      "style_event": true
+    },
+    "clear": {
+      "first_frame": true,
+      "style_event": true
+    },
+    "jade": {
+      "first_frame": true,
+      "style_event": true
+    },
+    "bright": {
+      "first_frame": true,
+      "style_event": true
+    }
+  },
+  "start_thermal": {
+    "battery_c": 30.0,
+    "status": 0
+  },
+  "end_thermal": {
+    "battery_c": 30.0,
+    "status": 0
+  },
+  "passed": true
+}

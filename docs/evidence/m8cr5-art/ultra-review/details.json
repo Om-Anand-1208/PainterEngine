@@ -1,0 +1,26 @@
+[
+  {
+    "image": "12-tree-shore-near.png",
+    "description": "Near the trees and vegetation on one bank",
+    "battery_c": 30.0,
+    "thermal_status": 0
+  },
+  {
+    "image": "13-plants-ground-near.png",
+    "description": "Ground plants and flowers from nearby",
+    "battery_c": 30.0,
+    "thermal_status": 0
+  },
+  {
+    "image": "14-opposite-bank-near.png",
+    "description": "Trees and plants on the opposite bank",
+    "battery_c": 30.0,
+    "thermal_status": 0
+  },
+  {
+    "image": "15-foliage-near.png",
+    "description": "Close look down at opposite-bank foliage and flowers",
+    "battery_c": 30.0,
+    "thermal_status": 0
+  }
+]

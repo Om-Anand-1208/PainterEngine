@@ -1,0 +1,30 @@
+[
+  {
+    "water": "PAINTER_WATER_STYLE style=legacy wind=breeze",
+    "PAINTER_BOOT": "PAINTER_BOOT scene=jungle-r5-art lighting=shadow art=standard atmosphere=daylight shadow=512 run=interactive explore=on",
+    "PAINTER_QUALITY": "PAINTER_QUALITY tier=ultra requested_scale=100 fps_cap=30 shadow=2048 clouds=1 water=1",
+    "PAINTER_SCALE": "PAINTER_SCALE requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct",
+    "PAINTER_POSE": "PAINTER_POSE event=first_frame view=first feet=0.0000,0.6591,12.0000 eye=0.0000,2.3091,12.0000 yaw=0.0000 zoom=1.00000 fov=52.00000"
+  },
+  {
+    "water": "PAINTER_WATER_STYLE style=clear wind=breeze",
+    "PAINTER_BOOT": "PAINTER_BOOT scene=jungle-r5-art lighting=shadow art=standard atmosphere=daylight shadow=512 run=interactive explore=on",
+    "PAINTER_QUALITY": "PAINTER_QUALITY tier=ultra requested_scale=100 fps_cap=30 shadow=2048 clouds=1 water=1",
+    "PAINTER_SCALE": "PAINTER_SCALE requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct",
+    "PAINTER_POSE": "PAINTER_POSE event=first_frame view=first feet=0.0000,0.6591,12.0000 eye=0.0000,2.3091,12.0000 yaw=0.0000 zoom=1.00000 fov=52.00000"
+  },
+  {
+    "water": "PAINTER_WATER_STYLE style=jade wind=breeze",
+    "PAINTER_BOOT": "PAINTER_BOOT scene=jungle-r5-art lighting=shadow art=standard atmosphere=daylight shadow=512 run=interactive explore=on",
+    "PAINTER_QUALITY": "PAINTER_QUALITY tier=ultra requested_scale=100 fps_cap=30 shadow=2048 clouds=1 water=1",
+    "PAINTER_SCALE": "PAINTER_SCALE requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct",
+    "PAINTER_POSE": "PAINTER_POSE event=first_frame view=first feet=0.0000,0.6591,12.0000 eye=0.0000,2.3091,12.0000 yaw=0.0000 zoom=1.00000 fov=52.00000"
+  },
+  {
+    "water": "PAINTER_WATER_STYLE style=bright wind=breeze",
+    "PAINTER_BOOT": "PAINTER_BOOT scene=jungle-r5-art lighting=shadow art=standard atmosphere=daylight shadow=512 run=interactive explore=on",
+    "PAINTER_QUALITY": "PAINTER_QUALITY tier=ultra requested_scale=100 fps_cap=30 shadow=2048 clouds=1 water=1",
+    "PAINTER_SCALE": "PAINTER_SCALE requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct",
+    "PAINTER_POSE": "PAINTER_POSE event=first_frame view=first feet=0.0000,0.6591,12.0000 eye=0.0000,2.3091,12.0000 yaw=0.0000 zoom=1.00000 fov=52.00000"
+  }
+]

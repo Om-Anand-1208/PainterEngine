@@ -1,0 +1,87 @@
+{
+  "scene": "jungle-r5-art",
+  "quality": "ultra",
+  "fps_cap": 30,
+  "water_style": "clear",
+  "wind": "breeze",
+  "captures": [
+    {
+      "image": "01-lake-spawn.png",
+      "description": "Initial lake, shoreline, temple and distant mountains",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "02-look-side.png",
+      "description": "First side view from the starting shore",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "03-look-other-side.png",
+      "description": "Opposite side view from the starting shore",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "04-look-up.png",
+      "description": "Sky and upper silhouettes from the shore",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "05-look-down.png",
+      "description": "Near shore, ground and nearby foliage",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "06-water-entry.png",
+      "description": "Shore and water after forward movement",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "07-lake-surface.png",
+      "description": "Water surface looking toward far shore",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "08-underwater.png",
+      "description": "View after requesting dive",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "09-far-shore.png",
+      "description": "Water surface and far shore after resurfacing",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "10-ruin-approach.png",
+      "description": "View of ruins from water near the opposite shore",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    },
+    {
+      "image": "11-ruin-look-up.png",
+      "description": "Upper ruin and skyline looking up from water near the opposite shore",
+      "battery_c": 30.0,
+      "thermal_status": 0
+    }
+  ],
+  "start_thermal": {
+    "battery_c": 30.0,
+    "thermal_status": 0
+  },
+  "quality_log": "PAINTER_QUALITY tier=ultra requested_scale=100 fps_cap=30 shadow=2048 clouds=1 water=1",
+  "scale_log": "PAINTER_SCALE requested=100 effective=100 width=1600 height=720 allocation_bytes=0 path=direct",
+  "initial_pose": "PAINTER_POSE event=first_frame view=first feet=0.0000,0.6591,12.0000 eye=0.0000,2.3091,12.0000 yaw=0.0000 zoom=1.00000 fov=52.00000",
+  "end_thermal": {
+    "battery_c": 30.0,
+    "thermal_status": 0
+  },
+  "completed": true
+}
