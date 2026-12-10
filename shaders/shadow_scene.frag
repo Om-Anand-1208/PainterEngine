@@ -8,7 +8,7 @@ layout(location = 0) in vec3 worldNormal;
 layout(location = 1) in vec3 vertexColour;
 layout(location = 2) in vec2 textureUV;
 layout(location = 3) in float diagnosticLod;
-layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; mat4 lightViewProjection;  mat4 inverseViewProjection; vec4 eyeDensity; vec4 horizonStart; vec4 zenithEnabled; vec4 sunColourStrength; vec4 environmentEffects; vec4 lakeSplash; } frame;
+layout(set = 0, binding = 0, std140) uniform SceneFrame { mat4 viewProjection; vec4 lightDirection; vec4 ambient; vec4 direct; mat4 lightViewProjection;  mat4 inverseViewProjection; vec4 eyeDensity; vec4 horizonStart; vec4 zenithEnabled; vec4 sunColourStrength; vec4 environmentEffects; vec4 lakeSplash; vec4 lakeWind; vec4 lakeRipples[4]; } frame;
 layout(set = 1, binding = 0) uniform sampler2D baseColour;
 layout(set = 2, binding = 0) uniform sampler2D shadowDepth;
 layout(location = 4) in vec3 worldPosition;
@@ -85,30 +85,40 @@ vec3 r4Mist(vec3 lit, vec3 world) {
     return mix(fogged,vec3(.55,.72,.69),mist);
 }
 vec3 r4Water(vec3 base,vec3 n,float visibility,bool paintedOverride) {
-    vec2 p=worldPosition.xz;float t=frame.environmentEffects.x;
+    vec2 p=worldPosition.xz;float t=frame.lakeWind.w;
+    vec2 direction=normalize(frame.lakeWind.xy),crosswind=vec2(-direction.y,direction.x);
+    float strength=frame.lakeWind.z;
     float r=r4Radius(p);float shallow=smoothstep(.78,1.01,r);
-    float a=dot(p,vec2(2.6,1.4))+1.1*sin(p.y*.54+3.*t)+5.*t;
-    float b=dot(p,vec2(-1.8,3.5))+.8*sin(p.x*.63-2.*t)-3.*t;
+    float a=dot(p,direction*2.6+crosswind*.7)+.7*sin(dot(p,crosswind)*.54+2.*t)+3.*t;
+    float b=dot(p,crosswind*3.2+direction*.6)+.5*sin(dot(p,direction)*.63-t)-2.*t;
     float fa=1.-smoothstep(.65,2.7,fwidth(a)),fb=1.-smoothstep(.65,2.7,fwidth(b));
-    vec3 wn=normalize(vec3(-.055*cos(a)*fa-.035*cos(b)*fb,1.,-.04*cos(a)*fa-.07*cos(b)*fb));
+    vec2 slope=(direction*.055*cos(a)*fa+crosswind*.045*cos(b)*fb)*strength;
+    vec3 wn=normalize(vec3(-slope.x,1.,-slope.y));
     if(n.y<0.)wn=-wn;
     vec3 offset=frame.eyeDensity.xyz-worldPosition;
     vec3 v=offset*inversesqrt(max(dot(offset,offset),1e-8));
     float f=.02+.98*pow(1.-clamp(dot(wn,v),0.,1.),5.);
     vec3 body=mix(vec3(.012,.27,.34),vec3(.10,.60,.47),shallow);
-    float patches=r4Noise(p*vec2(.8,1.25)+vec2(cos(t),sin(t))*.10);
+    vec2 windOffset=(direction*sin(t)+crosswind*(1.-cos(t)))*(.12*strength);
+    float patches=r4Noise(p*vec2(.8,1.25)+windOffset);
     float clusters=smoothstep(.38,.73,patches);
     body=mix(body,base,paintedOverride ? .88 : .015)*mix(.84,1.13,clusters);
     body*=clamp(frame.ambient.rgb+frame.direct.rgb*max(wn.y,0.)*visibility,0.,1.);
     vec3 refl=environmentSkyBase(reflect(-v,wn));
-    float lines=smoothstep(.66,.79,r4Noise(p*vec2(1.4,2.3)+vec2(cos(t),sin(t))*.15))*fa*fb;
+    float lines=smoothstep(.66,.79,r4Noise(p*vec2(1.4,2.3)+windOffset*1.2))*fa*fb*strength;
     // Intermittent shoreline highlights, not a continuous white border.
     float edge=(1.-smoothstep(.0,.023,abs(r-.975)))*smoothstep(-.3,.5,sin(p.x*3.+p.y*4.+t));
     float splash=0.;
-    if(frame.lakeSplash.w>.5){
-        float distanceFromEntry=length(p-frame.lakeSplash.xy),age=frame.lakeSplash.z;
-        splash=(1.-smoothstep(.045,.13,abs(distanceFromEntry-age*1.5)))*exp(-age*1.8);
+    for(int i=0;i<4;++i){
+        vec4 ring=frame.lakeRipples[i];
+        if(ring.w>.001 && ring.z<3.){
+            float dist=length(p-ring.xy),radius=ring.z*(.8+.7*sqrt(ring.w));
+            float width=max(.035,fwidth(dist)*1.2);
+            float band=1.-smoothstep(width,width*2.4,abs(dist-radius));
+            splash+=band*ring.w*exp(-ring.z*1.3);
+        }
     }
+    splash=clamp(splash,0.,1.);
     if(n.y<0.) return clamp(mix(vec3(.045,.38,.42),refl,.22)+vec3(.22,.34,.33)*lines*.35,0.,1.);
     return clamp(mix(body,refl,f*.45)+vec3(.52,.84,.80)*(lines*.07*visibility+edge*.18+splash*.36),0.,1.);
 }
@@ -203,8 +213,9 @@ vec3 animeMaterial(vec3 colour) {
 void main() {
     vec2 sampleUV=textureUV;
     if(!diagnosticExplicitLod && coverage.mask.w>2.5 && frame.environmentEffects.z>.5) {
-        float phase=frame.environmentEffects.x;
-        sampleUV+=vec2(cos(phase)-1.,sin(phase))*.006;
+        float phase=frame.lakeWind.w;vec2 direction=normalize(frame.lakeWind.xy);
+        vec2 crosswind=vec2(-direction.y,direction.x);
+        sampleUV+=(direction*sin(phase)+crosswind*(1.-cos(phase)))*(.008*frame.lakeWind.z);
     }
     vec4 sampled = diagnosticExplicitLod ? textureLod(baseColour, textureUV, diagnosticLod) : texture(baseColour, sampleUV);
     vec3 sampleColour = sampled.rgb;

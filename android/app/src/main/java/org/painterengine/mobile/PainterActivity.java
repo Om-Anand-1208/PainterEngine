@@ -61,7 +61,9 @@ public final class PainterActivity extends SDLActivity {
             if(scene.equals("jungle-r4")) {
                 String waterStyle=strictPreset("painter_water_style","clear","clear","jade","bright","legacy");
                 if(!waterStyle.equals("legacy"))args.addAll(Arrays.asList("--water-texture",root.resolve("waters").resolve(waterStyle+".png").toString()));
-                Log.i("PainterEngine","PAINTER_WATER_STYLE style="+waterStyle);
+                String wind=strictPreset("painter_wind","breeze","calm","breeze","windy");
+                args.addAll(Arrays.asList("--lake-wind",wind));
+                Log.i("PainterEngine","PAINTER_WATER_STYLE style="+waterStyle+" wind="+wind);
             }
             if(explore.equals("on")) args.add("--explore");
             // Old presets remain off by default. Pool is the new opt-in demo.

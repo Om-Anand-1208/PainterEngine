@@ -1,0 +1,25 @@
+{
+  "styles": {
+    "calm": {
+      "first_frame": true,
+      "style_event": true
+    },
+    "breeze": {
+      "first_frame": true,
+      "style_event": true
+    },
+    "windy": {
+      "first_frame": true,
+      "style_event": true
+    }
+  },
+  "start_thermal": {
+    "battery_c": 34.0,
+    "status": 0
+  },
+  "end_thermal": {
+    "battery_c": 34.0,
+    "status": 0
+  },
+  "passed": true
+}

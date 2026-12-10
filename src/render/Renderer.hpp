@@ -24,6 +24,15 @@ public:
         if(splash.z<0 || splash.z>10 || (splash.w!=0 && splash.w!=1)) throw std::invalid_argument("Invalid lake splash");
         lakeSplash_=splash;
     }
+    void setLakeDynamics(glm::vec4 wind, const std::array<glm::vec4,4>& ripples) {
+        for(int i=0;i<4;++i) if(!std::isfinite(wind[i])) throw std::invalid_argument("Invalid lake wind");
+        if(wind.z<0 || wind.z>1 || wind.w<0 || wind.w>m8b::tau || std::hypot(wind.x,wind.y)<.5f) throw std::invalid_argument("Invalid lake wind");
+        for(const auto& ring:ripples) {
+            for(int i=0;i<4;++i) if(!std::isfinite(ring[i]))throw std::invalid_argument("Invalid lake ripple");
+            if(ring.z<0 || ring.z>3 || ring.w<0 || ring.w>1)throw std::invalid_argument("Invalid lake ripple");
+        }
+        lakeWind_=wind;lakeRipples_=ripples;
+    }
     void applyRenderQuality(unsigned percent, uint32_t shadowSize);
     bool qualityChangeReady() const { return swapchain_ && !recreate_; }
     uint64_t wsiGeneration() const { return swapchain_ ? swapchain_->generation() : 0; }
@@ -90,6 +99,8 @@ private:
     m8a::Config environment_{};
     m8b::Effects effects_{};
     glm::vec4 lakeSplash_{0,0,10,0};
+    glm::vec4 lakeWind_{.8f,.6f,.45f,0.f};
+    std::array<glm::vec4,4> lakeRipples_{};
     std::vector<DrawItem> shadowFitItems_;
     VkQueryPool queryPool_{};
     uint32_t timestampBits_{};

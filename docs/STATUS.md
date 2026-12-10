@@ -1,10 +1,14 @@
+# M8C-R4 — impact ripples and wind (experimental; visual review pending)
+
+The R4 lake now emits bounded impact, wading and swimming ripples whose intensity responds to movement and fall speed. A scene-configured wind direction animates surface bands, normals and painted colour drift. Galaxy M05 checks covered the controller, a production-path enter/dive/surface walk, and calm/breeze/windy screenshot comparison; the user has not yet reviewed this build's ripple strength or wind appearance. Wind is not live weather and water remains an opaque shader approximation, not fluid physics or refraction. No 15-minute run or desktop tests were performed; no full engine regression was run. The latest debug APK is in `~/Downloads/PainterEngine-Mobile-Explore-debug.apk`. See [M8C_R4_WATER_REPORT.md](M8C_R4_WATER_REPORT.md). No M8D work has begun.
+
 # M8C-R4 — terrain-specific water styles (experimental)
 
 The user liked all three generated water directions for different environments. Clear, jade and bright are selectable material overrides in the existing R4 lake, alongside the legacy control; no automatic biome assignment is implemented. Matched Galaxy captures and a phone-side texture-border check passed, and the rejected droplets were removed while the entry ring remains. Full visual approval, final regression coverage, water transparency and physics remain open. See [M8C_R4_WATER_REPORT.md](M8C_R4_WATER_REPORT.md).
 
 # M8C-R4 — jungle lake and water iteration (partial; not artistically accepted)
 
-The separate R4 lake has a terrain-intersecting shoreline, depth-aware wading and swimming, a revised stylized water treatment and a bounded opaque-droplet splash prototype. Galaxy M05 tests cover standalone swim and splash simulation and a synthetic walkthrough on the final APK; a short phone recording shows the prototype droplets. The user liked the splash ring but rejected the droplets and water appearance; three generated water directions are awaiting their choice. Final-build lifecycle and user art review remain open. Medium GPU time exceeded the 30 FPS budget in a short earlier-build sample. The user requested phone-only testing going forward; the full regression suite has not been run on the final build. See [M8C_R4_REPORT.md](M8C_R4_REPORT.md). No M8D work has begun.
+The separate R4 lake has a terrain-intersecting shoreline, depth-aware wading and swimming, and selectable stylized water materials. The user liked the entry ring and rejected the droplets, which are disabled. Impact/wade/swimming response and scene wind have since been added; latest phone results and limitations are in [M8C_R4_WATER_REPORT.md](M8C_R4_WATER_REPORT.md). User visual review of the latest ring and wind appearance, lifecycle checks and full regression remain open. Earlier Medium GPU time exceeded the 30 FPS budget and is historical. No M8D work has begun.
 
 # M8C-R3 — experimental jungle lake (not artistically accepted)
 

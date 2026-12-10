@@ -20,7 +20,7 @@ int main(int argc,char** argv){
   badMesh=mesh;badMesh.data.vertices[0].position.y+=.2f;mustReject(badMesh,item,material);
  }
  require(count==1,"expected exactly one water surface");
- require(sizeof(FrameUniform)==336 && offsetof(FrameUniform,effects)==304 && offsetof(FrameUniform,lakeSplash)==320,"std140 effects tail");
+ require(sizeof(FrameUniform)==416 && offsetof(FrameUniform,effects)==304 && offsetof(FrameUniform,lakeSplash)==320,"std140 effects tail");
  require(std::abs(m8b::ripple(.2f,.3f,0)-m8b::ripple(.2f,.3f,m8b::tau))<.00002f,"phase periodicity");
  bool rejected=false;try{m8b::validated({0,0,2,0});}catch(const std::invalid_argument&){rejected=true;}require(rejected,"invalid effect value");
  std::cout<<"PASS water surface validation, std140 tail and phase bounds\n";

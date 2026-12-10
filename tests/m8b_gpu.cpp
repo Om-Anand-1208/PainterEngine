@@ -9,7 +9,7 @@ static void setFrame(Diagnostic& d,LightConfig light,m8b::Effects effects,glm::v
     auto frame=makeFrameUniform(glm::mat4(1),light); frame.lightViewProjection=d.lightMatrix;
     m8a::Config config;config.enabled=true;config.density=0;
     glm::mat4 inverse(1);std::array<float,16> m{};std::copy_n(glm::value_ptr(inverse),16,m.begin());
-    frame.environment=m8a::makeTail(config,{0,-.5f,-2},m);frame.effects=m8b::validated(effects);frame.lakeSplash=splash;
+    frame.environment=m8a::makeTail(config,{0,-.5f,-2},m);frame.effects=m8b::validated(effects);frame.lakeSplash=splash;frame.lakeWind.w=effects.phase;
     d.uniform.write(std::as_bytes(std::span(&frame,1)));
 }
 static int pixel(const std::vector<uint8_t>& p,int x,int y,int c){return p[(y*16+x)*4+c];}

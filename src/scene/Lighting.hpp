@@ -32,12 +32,14 @@ struct alignas(16) FrameUniform {
     glm::mat4 lightViewProjection{1};
     m8a::Tail environment{};
     m8b::Effects effects{};
-    glm::vec4 lakeSplash{0,0,10,0}; // world X/Z, age in seconds, active flag
+    glm::vec4 lakeSplash{0,0,10,0}; // Legacy R3 ring.
+    glm::vec4 lakeWind{.8f,.6f,.45f,0.f}; // horizontal direction, strength, wrapped wind phase
+    std::array<glm::vec4,4> lakeRipples{}; // x, z, age, strength
 };
-static_assert(alignof(FrameUniform)==16 && sizeof(FrameUniform)==336);
+static_assert(alignof(FrameUniform)==16 && sizeof(FrameUniform)==416);
 static_assert(offsetof(FrameUniform,lightDirection)==64 && offsetof(FrameUniform,ambient)==80 && offsetof(FrameUniform,direct)==96 && offsetof(FrameUniform,lightViewProjection)==112);
 static_assert(offsetof(FrameUniform,environment)==176 && offsetof(FrameUniform,effects)==304);
-static_assert(offsetof(FrameUniform,lakeSplash)==320);
+static_assert(offsetof(FrameUniform,lakeSplash)==320 && offsetof(FrameUniform,lakeWind)==336 && offsetof(FrameUniform,lakeRipples)==352);
 inline FrameUniform makeFrameUniform(const glm::mat4& matrix, LightConfig config) {
     auto light=validatedLight(config);
     return {matrix, glm::vec4(light.direction,0), glm::vec4(light.ambient,0), glm::vec4(light.direct,0)};

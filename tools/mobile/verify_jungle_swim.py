@@ -36,7 +36,7 @@ try:
  result['entered_water']=True
  if a.scene=='jungle-r4':
   result['rejected_droplets_disabled']=not any('PAINTER_SPLASH event=entry' in x for x in logs(mark))
-  result['ring_triggered']=any('PAINTER_WATER_ENTRY ring=1' in x for x in logs(mark))
+  result['ring_triggered']=any('PAINTER_RIPPLE kind=impact' in x for x in logs(mark))
   if not result['ring_triggered']:raise RuntimeError('No ring entry event observed')
   if not result['rejected_droplets_disabled']:raise RuntimeError('Rejected droplets were emitted')
  shot('surface.png')

@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "failure": "The first phone walkthrough was interrupted before a complete result was recorded.",
+  "superseded_by": "../water-motion-walk-retry/result.json"
+}

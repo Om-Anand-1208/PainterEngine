@@ -250,6 +250,11 @@ After installing the debug APK, open R4 on a USB-connected phone with:
 See [the R4 report](docs/M8C_R4_REPORT.md) for its current results and limitations.
 
 The R4 test scene also accepts `--es painter_water_style clear`, `jade`,
-`bright`, or `legacy` on the Android launch command. These are manual material
-choices on the same scene; automatic biome assignment is future work. See
-[the R4 water report](docs/M8C_R4_WATER_REPORT.md) for phone captures.
+`bright`, or `legacy` and `--es painter_wind calm|breeze|windy` on the Android
+launch command. The scene wind changes directional bands, surface shading and
+painted colour drift. Character entry, wading and swimming strokes add
+strength-scaled rings; the rejected droplets remain disabled. These are
+experimental shader effects, not a fluid simulation. Water styles are manual
+choices on this scene; automatic biome assignment is future work. See
+[the R4 water report](docs/M8C_R4_WATER_REPORT.md) for phone captures, checks
+and limitations.

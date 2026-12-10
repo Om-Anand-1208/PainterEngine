@@ -14,7 +14,7 @@ try:
  adb('shell','input','swipe','208','547','208','425','12000');proc.wait(timeout=30)
  lines=adb('logcat','-d','-v','epoch','-s','PainterEngine:I','*:S').splitlines();events=[]
  for l in lines:
-  if 'PAINTER_WATER_ENTRY ring=1' in l:
+  if 'PAINTER_RIPPLE kind=impact' in l:
    stamp=float(l.split()[0])
    if stamp>=mark:events.append(stamp)
  if not events:raise RuntimeError('No entry event')

@@ -140,6 +140,8 @@ bool Renderer::draw(VkExtent2D pixels, bool resized, const Camera& camera, std::
     uniform.lightViewProjection = lightViewProjection;
     uniform.effects = effects_;
     uniform.lakeSplash = lakeSplash_;
+    uniform.lakeWind = lakeWind_;
+    uniform.lakeRipples = lakeRipples_;
     if (environment_.enabled) {
         const auto inverse = glm::inverse(uniform.viewProjection);
         std::array<float,16> matrix{};

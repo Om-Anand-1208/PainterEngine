@@ -11,6 +11,7 @@
 #include "platform/mobile/walk_ground.hpp"
 #include "platform/mobile/lake_swim.hpp"
 #include "platform/mobile/lake_swim_r4.hpp"
+#include "platform/mobile/water_interaction.hpp"
 #endif
 #include <SDL3/SDL_main.h>
 #include <glm/gtc/matrix_transform.hpp>
@@ -62,6 +63,7 @@ struct Options {
     bool fogSpecified{};
     bool localShadowFit{};
     bool animeDaylight{},clouds{},water{};
+    float lakeWindStrength{.45f};
     std::optional<float> fixedPhase;
     std::optional<painter::quality::Tier> quality;
     std::optional<unsigned> scaleOverride, capOverride;
@@ -123,6 +125,14 @@ Options parse(int argc, char** argv) {
         if (flag == "--effect-phase" && i+1<argc) {
             char* end=nullptr;errno=0;const char* begin=argv[++i];float phase=std::strtof(begin,&end);
             if(errno||end==begin||*end||!std::isfinite(phase)||phase<0||phase>m8b::tau)throw std::runtime_error("Invalid effect phase");options.fixedPhase=phase;continue;
+        }
+        if (flag == "--lake-wind" && i+1<argc) {
+            std::string_view wind(argv[++i]);
+            if(wind=="calm")options.lakeWindStrength=0.f;
+            else if(wind=="breeze")options.lakeWindStrength=.45f;
+            else if(wind=="windy")options.lakeWindStrength=.9f;
+            else throw std::runtime_error("Lake wind must be calm, breeze or windy");
+            continue;
         }
         if (flag == "--water-texture" && i + 1 < argc) { options.waterTexture=argv[++i]; if(options.waterTexture.empty()) throw std::runtime_error("Empty water texture path"); continue; }
         if (flag == "--sky-panorama" && i + 1 < argc) { options.skyPanorama=argv[++i]; if(options.skyPanorama.empty()) throw std::runtime_error("Empty panorama path"); continue; }
@@ -363,6 +373,8 @@ void run(Options options, std::atomic_uint& validationErrors) {
     LightConfig sceneLight{};
     if(options.animeDaylight){sceneLight.ambient={m8b::ambient[0],m8b::ambient[1],m8b::ambient[2]};sceneLight.direct={m8b::direct[0],m8b::direct[1],m8b::direct[2]};}
     m8b::Effects effects{options.fixedPhase.value_or(0.f),options.clouds?1.f:0.f,options.water?1.f:0.f,isR4JungleScene(options.asset)?(options.courtyardView=="underwater"?4.f:3.f):(isJungleScene(options.asset)?(options.courtyardView=="underwater"?2.f:1.f):0.f)};
+    std::array<glm::vec4,4> lakeRipples{};
+    float windPhase=options.fixedPhase.value_or(0.f);
     if(isJungleScene(options.asset)) for(auto& item:scene) if(registry.at(item.mesh).name=="m8b_water_surface") item.lakeWater=true;
     if(options.water){
         unsigned count=0;
@@ -405,6 +417,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
     Player player({0,0,spawnZ});
     LakeSwim lakeSwim;
     painter::lake_r4::State lakeR4;
+    painter::water::Interaction lakeInteraction;
     auto explorationPose=[&](){ auto p=player.pose(); if(isR4JungleScene(options.asset) && lakeR4.initialized) { float offset=lakeR4.eye-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } else if(lakeSwim.swimming()) { float offset=lakeSwim.eyeY()-p.eye.y;p.eye.y+=offset;p.target.y+=offset; } return p; };
     Hud hud(2.222222f);
     if (options.explore) {
@@ -633,8 +646,14 @@ void run(Options options, std::atomic_uint& validationErrors) {
                 auto feet=player.feet(); auto pose=player.pose();
                 lakeR4.update(feet.x,feet.z,player.groundHeight(),pose.eye.y,seconds,controls.dive,controls.jump&&wasSwimming,controls.reset);
                 effects.reserved=lakeR4.underwater?4.f:3.f;
-                if(!wasSwimming && lakeR4.swimming) __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_WATER_ENTRY ring=1");
-                session.renderer().setLakeSplash({lakeR4.x,lakeR4.z,lakeR4.age,lakeR4.age<3.f?1.f:0.f});
+                const float dt=std::clamp(seconds,0.f,.05f);
+                float speed=dt>1e-5f?std::hypot(feet.x-before.x,feet.z-before.z)/dt:0.f;
+                auto event=lakeInteraction.update(dt,feet.x,feet.z,before.y,feet.y,player.groundHeight(),speed,std::max(0.f,-previousVerticalVelocity),lakeR4.swimming,lakeR4.underwater,controls.reset);
+                for(size_t i=0;i<lakeRipples.size();++i){auto ring=lakeInteraction.ripples()[i];lakeRipples[i]={ring.x,ring.z,ring.age,ring.strength};}
+                if(event.event!=painter::water::Event::none){
+                    const char* kind=event.event==painter::water::Event::impact?"impact":event.event==painter::water::Event::wade?"wade":"stroke";
+                    __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_RIPPLE kind=%s strength=%.3f speed=%.3f fall=%.3f",kind,event.strength,speed,std::max(0.f,-previousVerticalVelocity));
+                }
                 if(wasSwimming!=lakeR4.swimming || wasUnderwater!=lakeR4.underwater)
                     __android_log_print(ANDROID_LOG_INFO,"PainterEngine","PAINTER_LAKE swimming=%d underwater=%d floor=%.3f eye=%.3f",int(lakeR4.swimming),int(lakeR4.underwater),player.groundHeight(),lakeR4.eye);
             } else if(isJungleScene(options.asset)) {
@@ -673,6 +692,14 @@ void run(Options options, std::atomic_uint& validationErrors) {
             camera.setView(glm::mix(glm::vec3(3.f,2.4f,5.3f),glm::vec3(10.4f,6.5f,18.f),t),{0,1,0});
         }
         if(!options.fixedPhase && (options.clouds||options.water))effects.phase=m8b::advance(effects.phase,std::max(0.f,seconds));
+        if(!options.fixedPhase && options.water && isR4JungleScene(options.asset)) windPhase=std::fmod(windPhase+std::clamp(seconds,0.f,.05f)*options.lakeWindStrength*.8f,m8b::tau);
+        if(isR4JungleScene(options.asset)) {
+#ifdef __ANDROID__
+            session.renderer().setLakeDynamics({.8f,.6f,options.lakeWindStrength,windPhase},lakeRipples);
+#else
+            renderer.setLakeDynamics({.8f,.6f,options.lakeWindStrength,windPhase},lakeRipples);
+#endif
+        }
 #ifdef __ANDROID__
         session.renderer().setEffects(effects);
 #else

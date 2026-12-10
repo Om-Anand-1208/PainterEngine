@@ -23,7 +23,7 @@ try:
  for i in range(80):
   if i%10==0:thermal()
   adb('shell','input','swipe','208','547','208','425','100')
-  if any('PAINTER_WATER_ENTRY ring=1' in x for x in logs(mark)):
+  if any('PAINTER_RIPPLE kind=impact' in x for x in logs(mark)):
    result['event']=True;im=Image.open(io.BytesIO(adb('exec-out','screencap','-p',binary=True))).convert('RGB')
    if im.size!=(1600,720):raise RuntimeError('Unexpected display size')
    im.crop((0,75,1600,675)).save(a.output/'entry.png');break
