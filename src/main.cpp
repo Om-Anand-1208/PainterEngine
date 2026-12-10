@@ -71,7 +71,7 @@ struct Options {
     bool shadowSpecified{},forceComposite{},showOverlay{true};
 };
 
-bool isR4JungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake-r4.glb"; }
+bool isR4JungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake-r4.glb" || path.filename()=="jungle-lake-r5.glb"; }
 bool isJungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake.glb" || isR4JungleScene(path); }
 bool hasWaterScene(const std::filesystem::path& path) {
     return path.filename()=="pool-courtyard.glb" || path.filename()=="hero-corner.glb" || path.filename()=="m8cr3-corner.glb" || isJungleScene(path);

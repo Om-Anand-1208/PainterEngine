@@ -1,3 +1,7 @@
+# M8C-R5 — terrain-only checkpoint (incomplete)
+
+An explicit R5 candidate uses a 1024² offline blended terrain atlas. A matched Galaxy comparison shows a smoother sand-to-grass transition and a synthetic enter/dive/resurface walkthrough passed; the broader mountain, jungle, temple and underwater art pass is still outstanding. User visual approval, R5 lifecycle and complete regression coverage remain open. See [M8C_R5_REPORT.md](M8C_R5_REPORT.md).
+
 # M8C-R4 — impact ripples and wind (experimental; visual review pending)
 
 The R4 lake now emits bounded impact, wading and swimming ripples whose intensity responds to movement and fall speed. A scene-configured wind direction animates surface bands, normals and painted colour drift. Galaxy M05 checks covered the controller, a production-path enter/dive/surface walk, and calm/breeze/windy screenshot comparison; the user has not yet reviewed this build's ripple strength or wind appearance. Wind is not live weather and water remains an opaque shader approximation, not fluid physics or refraction. No 15-minute run or desktop tests were performed; no full engine regression was run. The latest debug APK is in `~/Downloads/PainterEngine-Mobile-Explore-debug.apk`. See [M8C_R4_WATER_REPORT.md](M8C_R4_WATER_REPORT.md). No M8D work has begun.
