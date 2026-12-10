@@ -1,0 +1,8 @@
+{
+  "styles": {},
+  "start_thermal": {
+    "battery_c": 28.0,
+    "status": 0
+  },
+  "failure": "Missing first frame or style event for clear"
+}

@@ -1,0 +1,80 @@
+{
+  "draws": 7,
+  "triangles": {
+    "r5_cliffs": 594,
+    "r5_temple": 3108,
+    "r5_relief": 712,
+    "r5_broadleaf": 1168,
+    "r5_fern_aquatic": 5924,
+    "r5_flowers": 1440,
+    "r5_submerged": 140
+  },
+  "collision_boxes": 127,
+  "plant_sites": [
+    [
+      -2.1,
+      10.7,
+      "broadleaf"
+    ],
+    [
+      2.3,
+      10.5,
+      "fern"
+    ],
+    [
+      -4.8,
+      9.5,
+      "broadleaf"
+    ],
+    [
+      4.8,
+      9.5,
+      "fern"
+    ],
+    [
+      -6,
+      7.7,
+      "broadleaf"
+    ],
+    [
+      6,
+      7.7,
+      "fern"
+    ],
+    [
+      8.9,
+      4,
+      "fern"
+    ],
+    [
+      -8,
+      -5,
+      "broadleaf"
+    ],
+    [
+      8,
+      -5,
+      "fern"
+    ],
+    [
+      -2.8,
+      -9.0,
+      "broadleaf"
+    ],
+    [
+      2.8,
+      -9.0,
+      "fern"
+    ],
+    [
+      -4.3,
+      11.8,
+      "broadleaf"
+    ],
+    [
+      4.3,
+      12.1,
+      "fern"
+    ]
+  ]
+}

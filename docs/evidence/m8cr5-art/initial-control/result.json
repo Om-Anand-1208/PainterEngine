@@ -1,0 +1,17 @@
+{
+  "styles": {
+    "clear": {
+      "first_frame": true,
+      "style_event": true
+    }
+  },
+  "start_thermal": {
+    "battery_c": 28.0,
+    "status": 0
+  },
+  "end_thermal": {
+    "battery_c": 28.0,
+    "status": 0
+  },
+  "passed": true
+}

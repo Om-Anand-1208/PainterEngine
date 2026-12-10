@@ -1,3 +1,7 @@
+# M8C-R5 art continuation — experimental; art pass incomplete
+
+The separate jungle-r5-art scene runs on Galaxy M05 and includes a revised backdrop, extra gate masonry, plants and underwater fragments. Matched screenshots still fall well short of the private visual target; detailed foliage, mountains, architecture, underwater art and user review remain open. See [M8C_R5_ART_REPORT.md](M8C_R5_ART_REPORT.md).
+
 # M8C-R5 — terrain-only checkpoint (incomplete)
 
 An explicit R5 candidate uses a 1024² offline blended terrain atlas. A matched Galaxy comparison shows a smoother sand-to-grass transition and a synthetic enter/dive/resurface walkthrough passed; the broader mountain, jungle, temple and underwater art pass is still outstanding. User visual approval, R5 lifecycle and complete regression coverage remain open. See [M8C_R5_REPORT.md](M8C_R5_REPORT.md).
