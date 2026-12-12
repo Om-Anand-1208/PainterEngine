@@ -39,7 +39,7 @@ public final class PainterActivity extends SDLActivity {
     @Override protected String[] getArguments() {
         try {
             Path root=PainterAssets.stage(getFilesDir().toPath().resolve("painter-assets"), path -> getAssets().open(path));
-            String scene=preset("painter_scene","jungle-lake","arch","tree","temple","valley","pool","m8c-hero-study","m8cr3-corner","jungle-lake","jungle-r4","jungle-r5","jungle-r5-art","jungle-r5-authored",
+            String scene=preset("painter_scene","jungle-r5-authored","arch","tree","temple","valley","pool","m8c-hero-study","m8cr3-corner","jungle-lake","jungle-r4","jungle-r5","jungle-r5-art","jungle-r5-authored",
                 "m8cr2-rock-raw","m8cr2-rock-current","m8cr2-rock-anime","m8cr2-wood-raw","m8cr2-wood-current","m8cr2-wood-anime");
             String lighting=preset("painter_lighting","shadow","lit","shadow");
             String art=preset("painter_art","standard","standard","anime","hybrid","painterly");
@@ -89,7 +89,9 @@ public final class PainterActivity extends SDLActivity {
             if(scale!=null)args.addAll(Arrays.asList("--render-scale",scale));
             String cap=getIntent().getStringExtra("painter_fps_cap");
             if(cap!=null)args.addAll(Arrays.asList("--fps-cap",cap));
-            if(lighting.equals("shadow") && (quality==null || getIntent().getStringExtra("painter_shadow_size")!=null)) args.addAll(Arrays.asList("--shadow-size",shadow));
+            // An explicit benchmark override may replace the preset. Ordinary
+            // icon launches must let the saved native quality select its map.
+            if(lighting.equals("shadow") && getIntent().getStringExtra("painter_shadow_size")!=null) args.addAll(Arrays.asList("--shadow-size",shadow));
             if(run.equals("short")) args.addAll(Arrays.asList("--frames","360"));
             if(scene.equals("tree")) args.addAll(Arrays.asList("--foliage-view","mid"));
             else if(scene.equals("temple")) args.addAll(Arrays.asList("--courtyard-view","overview"));

@@ -15,6 +15,8 @@ sys.path.insert(0, str(ROOT / 'tasks/r5_pipeline_code'))
 import r5_leaf_surface as leaf_surface
 import numpy as np
 from mesh_v6 import Geometry, sweep
+sys.path.insert(0, str(ROOT / 'tasks/m8c_r5_code'))
+from bake_terrain import read_glb
 import m8cr5_art_refine as reference
 from mesh_v6 import write_glb
 
@@ -43,13 +45,26 @@ for i,(x,z) in enumerate(sites):
     y=reference.mesh_height(x,z); rng=reference.R(700+i)
     if i%2==0:
         sweep(stems, [(x,y-.035,z),(x,y+.14,z),(x,y+.35,z)], [.068,.053,.027], 6)
+        # Low leaves and short radial roots hide the abrupt stump/ground seam.
+        # They also give the painted canopy a visible path back to the terrain.
+        for j in range(5):
+            a=reference.math.tau*(j+.23)/5
+            d=reference.np.array([reference.math.cos(a),0,reference.math.sin(a)])
+            sweep(stems,[(x,y+.035,z),(x+d[0]*.13,reference.mesh_height(x+d[0]*.13,z+d[2]*.13)-.012,z+d[2]*.13)],[.022,.009],5)
+            reference.leaf(leaf_mesh,(x,y+.075,z),a,.30,.105,.08,.045,3)
         for j in range(7):
             a=reference.math.tau*j/7+rng.uniform(-.13,.13)
             d=reference.np.array([reference.math.cos(a),0,reference.math.sin(a)])
-            L=rng.uniform(.52,.78); W=rng.uniform(.24,.34)
-            shoulder=reference.np.array([x,y+.25,z])+d*.11
-            sweep(stems, [(x,y+.14,z),tuple(shoulder)], [.030,.014], 5)
-            reference.leaf(leaf_mesh,shoulder,a,L,W,rng.uniform(.20,.48),.14)
+            L=rng.uniform(.52,.78); W=rng.uniform(.24,.34); lift=rng.uniform(.20,.48)
+            shoulder=reference.np.array([x,y+.25,z])+d*.24
+            middle=reference.np.array([x,y+.19,z])+d*.12
+            sweep(stems, [(x,y+.14,z),tuple(middle),tuple(shoulder)], [.038,.026,.014], 5)
+            # The painted alpha begins around 25% along this UV-mapped leaf.
+            # A narrow green petiole must overlap that visible region, or the
+            # top view shows a gap even when mesh positions technically meet.
+            def axis(t):return tuple(shoulder+d*(L*t)+reference.np.array([0,lift*t+.14*reference.math.sin(reference.math.pi*t),0]))
+            sweep(green_stems,[tuple(shoulder),axis(.20),axis(.42)],[.015,.010,.005],5)
+            reference.leaf(leaf_mesh,shoulder,a,L,W,lift,.14)
     else:
         for j in range(6):
             a=reference.math.tau*j/6; d=reference.np.array([reference.math.cos(a),0,reference.math.sin(a)])
@@ -58,14 +73,72 @@ for i,(x,z) in enumerate(sites):
                 t=k/6; points.append((x+d[0]*t*.65,y+.18+.48*reference.math.sin(t*reference.math.pi/2),z+d[2]*t*.65))
             sweep(green_stems,points,[.031,.026,.018,.008],5)
             for k in range(1,6):
-                t=k/6; p=reference.np.array([x,y+.18+.48*reference.math.sin(t*reference.math.pi/2),z])+d*t*.65
+                t=k/6
+                p=reference.np.array([reference.np.interp(t,(0,1/3,2/3,1),[point[c] for point in points]) for c in range(3)])
                 for side in (-1,1):
                     reference.leaf(fern_mesh,p,a+side*.95,.41*(1-.42*t),.105,.045,.045,3)
     if i%3!=1:
         for j in range(3):
             xx=x+rng.uniform(-.32,.32);zz=z+rng.uniform(-.32,.32);yy=reference.mesh_height(xx,zz)
-            sweep(green_stems,[(xx,yy-.02,zz),(xx+.025,yy+.17,zz),(xx,yy+.30,zz)],[.016,.011,.006],5)
+            sweep(green_stems,[(x,y+.10,z),(xx+.025,yy+.17,zz),(xx,yy+.28,zz)],[.018,.012,.006],5)
+            # Two small leaves sprout from the flower's own stem, so the
+            # blossom is a plant rather than a pink disc on an isolated wire.
+            for side in (-1,1):
+                a=rng.uniform(-.18,.18)+(0 if side>0 else reference.math.pi)
+                reference.leaf(fern_mesh,(xx,yy+.105,zz),a,.21,.072,.085,.035,3)
             for k in range(5):reference.leaf(flower_mesh,(xx,yy+.28,zz),reference.math.tau*k/5,.10,.044,.025,.035,3)
+# Replace the 48 historical R4 plant instances in this candidate. Their leaf
+# cards and thin stems are both present in the source GLB, but their visual
+# relationship is weak. Preserve that original scene and its node records;
+# the final R5-only GLB deactivates those 96 root nodes after composition.
+base_doc,_ = read_glb(ROOT / 'assets/demo/m8c-r5/jungle-lake-r5.glb')
+old_plants=sorted((n for n in base_doc['nodes'] if n.get('name','').startswith('jungle-plant-') and n.get('name','').endswith('-anime_curved_leaves')),
+                  key=lambda n:int(n['name'].split('-')[2]))
+if len(old_plants)!=48:raise ValueError('unexpected historical plant count')
+for i,node in enumerate(old_plants):
+    x,_,z=node['translation']; y=reference.mesh_height(x,z)
+    scale=node['scale'][0];rng=reference.R(17000+i)
+    if not .5<scale<1.5:raise ValueError('unexpected old plant scale')
+    for j in range(4):
+        a=reference.math.tau*(j+.13)/4
+        d=reference.np.array([reference.math.cos(a),0,reference.math.sin(a)])
+        rx=x+d[0]*.15*scale;rz=z+d[2]*.15*scale
+        root=(rx,reference.mesh_height(rx,rz)-.012,rz)
+        sweep(green_stems if i%4==0 else stems,[(x,y+.055*scale,z),root],[.020*scale,.008*scale],5)
+    if i%4==0:
+        # The fern rachises visibly start below the local ground, arc outward,
+        # and carry paired wide leaflets instead of unsupported leaf cards.
+        for j in range(5):
+            a=reference.math.tau*(j+.12)/5+rng.uniform(-.08,.08)
+            d=reference.np.array([reference.math.cos(a),0,reference.math.sin(a)])
+            length=.48*scale
+            points=[(x,y-.045,z),(x+d[0]*length*.25,y+.22*scale,z+d[2]*length*.25),
+                    (x+d[0]*length*.72,y+.45*scale,z+d[2]*length*.72),
+                    (x+d[0]*length,y+.48*scale,z+d[2]*length)]
+            sweep(green_stems,points,[.034,.027,.017,.007],5)
+            for t in (.27,.46,.65,.83):
+                p=reference.np.array([reference.np.interp(t,(0,.25,.72,1),[point[c] for point in points]) for c in range(3)])
+                for side in (-1,1):reference.leaf(fern_mesh,p,a+side*1.04,.25*scale*(1-.32*t),.092*scale,.055*scale,.04*scale,3)
+    else:
+        top=.54*scale
+        sweep(stems,[(x,y-.055,z),(x,y+.22*scale,z),(x+rng.uniform(-.04,.04),y+top,z)],
+              [.063*scale,.047*scale,.025*scale],6)
+        for j in range(7):
+            a=reference.math.tau*j/7+rng.uniform(-.19,.19)
+            d=reference.np.array([reference.math.cos(a),0,reference.math.sin(a)])
+            attach=y+(.20+.035*j)*scale
+            mid=(x+d[0]*.12*scale,attach+.032*scale,z+d[2]*.12*scale)
+            shoulder=(x+d[0]*.25*scale,attach+.07*scale,z+d[2]*.25*scale)
+            sweep(stems,[(x,attach,z),mid,shoulder],[.031*scale,.023*scale,.011*scale],5)
+            L=rng.uniform(.42,.57)*scale; W=rng.uniform(.17,.24)*scale
+            lift=rng.uniform(.12,.24)*scale; arch=.095*scale
+            d=reference.np.asarray(d)
+            def axis(t):return (shoulder[0]+d[0]*L*t,shoulder[1]+lift*t+arch*reference.math.sin(reference.math.pi*t),shoulder[2]+d[2]*L*t)
+            sweep(green_stems,[shoulder,axis(.20),axis(.42)],[.013*scale,.009*scale,.004*scale],5)
+            reference.leaf(leaf_mesh,shoulder,a,L,W,lift,arch,4)
+        for j in range(3):
+            a=reference.math.tau*j/3
+            reference.leaf(leaf_mesh,(x,y+.045,z),a,.23*scale,.09*scale,.075*scale,.035*scale,3)
 # Keep the submerged plants separate from the land fern material. Their base
 # and tips meet the same locations as the historical study's aquatic leaves.
 aquatic = Geometry()

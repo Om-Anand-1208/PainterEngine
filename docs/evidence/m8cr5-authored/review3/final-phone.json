@@ -1,0 +1,98 @@
+{
+  "device": "Galaxy M05 USB debug",
+  "launch": "normal launcher, no scene extra",
+  "boot": "scene=jungle-r5-authored lighting=shadow art=standard atmosphere=daylight shadow=512 run=interactive explore=on",
+  "quality": "tier=ultra requested_scale=100 fps_cap=60 shadow=2048 clouds=1 water=1",
+  "gpu_windows_last_two": {
+    "wall": [
+      {
+        "n": 300.0,
+        "median": 47.1087,
+        "p95": 49.5627,
+        "p99": 50.1009,
+        "max": 51.7188,
+        "mean": 47.4937
+      },
+      {
+        "n": 300.0,
+        "median": 47.3143,
+        "p95": 48.7455,
+        "p99": 50.8996,
+        "max": 56.7228,
+        "mean": 47.4563
+      }
+    ],
+    "gpu": [
+      {
+        "n": 300.0,
+        "median": 47.0353,
+        "p95": 49.4092,
+        "p99": 49.6681,
+        "max": 50.4532,
+        "mean": 47.4607
+      },
+      {
+        "n": 300.0,
+        "median": 47.1604,
+        "p95": 48.3815,
+        "p99": 50.4968,
+        "max": 57.4674,
+        "mean": 47.4193
+      }
+    ],
+    "gpu_shadow": [
+      {
+        "n": 300.0,
+        "median": 4.0403,
+        "p95": 4.528,
+        "p99": 5.2662,
+        "max": 5.9693,
+        "mean": 4.0828
+      },
+      {
+        "n": 300.0,
+        "median": 4.0445,
+        "p95": 4.5392,
+        "p99": 5.3486,
+        "max": 6.7366,
+        "mean": 4.0295
+      }
+    ],
+    "gpu_scene": [
+      {
+        "n": 300.0,
+        "median": 42.9786,
+        "p95": 45.2151,
+        "p99": 45.3425,
+        "max": 45.3718,
+        "mean": 43.3775
+      },
+      {
+        "n": 300.0,
+        "median": 43.0731,
+        "p95": 44.2112,
+        "p99": 46.3942,
+        "max": 53.5428,
+        "mean": 43.3894
+      }
+    ],
+    "display": [
+      {
+        "n": 300.0,
+        "median": 66.5749,
+        "p95": 66.8363,
+        "p99": 83.2452,
+        "max": 99.8578,
+        "mean": 62.5854
+      }
+    ]
+  },
+  "battery_c": 34.0,
+  "thermal_status": 0,
+  "asset_draw_items": 146,
+  "asset_triangles": 208026,
+  "asset_logical_rgba8_mip_bytes": 37968696,
+  "scene_sha256": "4b62a431377e7f50fabf957473cbaff110640ac1c25b089eb75ab01cad33d322",
+  "apk_sha256": "ca221e44179266a7cd8fdf1a465a1fbf3695e81cc57796d0785e6a0df85222f2",
+  "limitations": "Short windows only; visual approval pending; old/new top screenshots have different camera positions."
+}

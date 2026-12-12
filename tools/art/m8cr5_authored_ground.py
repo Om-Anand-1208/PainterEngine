@@ -5,6 +5,7 @@ No geometry, collision, water or historical scene is changed. The atlas is
 embedded in a new GLB image view so the original base image stays intact.
 """
 import io
+import re
 import sys
 from pathlib import Path
 import numpy as np
@@ -58,6 +59,18 @@ def atlas():
 def main(src,dst):
     if src.resolve()==dst.resolve() or dst.exists():raise ValueError('new output path required')
     image=atlas();doc,blob=read_glb(src)
+    # This GLB is the separate authored candidate. Historical source meshes,
+    # textures and nodes remain byte-for-byte in the file, but their 48 weak
+    # plant instances are removed from the active scene in favour of the
+    # connected replacements generated in the authored add-on.
+    pattern=re.compile(r'jungle-plant-(\d+)-anime_(curved_leaves|leaf_stems)$')
+    old=[i for i,n in enumerate(doc['nodes']) if pattern.fullmatch(n.get('name',''))]
+    if len(old)!=96 or {int(pattern.fullmatch(doc['nodes'][i]['name']).group(1)) for i in old}!=set(range(48)):
+        raise ValueError('unexpected historical R4 plant instances')
+    active=doc['scenes'][0]['nodes']
+    if any(i not in active for i in old):raise ValueError('historical plant already inactive')
+    doc['scenes'][0]['nodes']=[i for i in active if i not in set(old)]
+    if not any(n.get('name')=='r5_visible-stems' for n in doc['nodes']):raise ValueError('replacement plants absent')
     indices=[i for i,obj in enumerate(doc['images']) if obj.get('name')=='r5-ground-baked']
     if len(indices)!=1:raise ValueError('expected one R5 terrain image')
     stream=io.BytesIO();image.save(stream,format='PNG',optimize=True)
