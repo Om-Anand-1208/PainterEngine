@@ -43,7 +43,10 @@ public final class PainterActivity extends SDLActivity {
                 "m8cr2-rock-raw","m8cr2-rock-current","m8cr2-rock-anime","m8cr2-wood-raw","m8cr2-wood-current","m8cr2-wood-anime");
             String lighting=preset("painter_lighting","shadow","lit","shadow");
             String art=preset("painter_art","standard","standard","anime","hybrid","painterly");
-            String shadowFilter=preset("painter_shadow_filter","hard","hard","pcf4");
+            // The authored lake has large, close foreground shadow receivers.
+            // Use the existing four-tap filter only in its supported colour modes.
+            String authoredSoft=scene.equals("jungle-r5-authored") && (art.equals("standard")||art.equals("anime")) ? "pcf4" : "hard";
+            String shadowFilter=preset("painter_shadow_filter",authoredSoft,"hard","pcf4");
             String atmosphere=preset("painter_atmosphere","daylight","off","daylight");
             String shadow=preset("painter_shadow_size","512","512","1024","2048");
             String run=preset("painter_run","interactive","interactive","short");

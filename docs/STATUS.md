@@ -1,6 +1,6 @@
 # R5 authored-art pipeline — experimental and incomplete
 
-A separate Galaxy-rendered study replaces leaf UVs/materials and the procedural backdrop with approved CC0 rock meshes. The requested finished shoreline, cliffs, architecture and underwater art remain incomplete and unapproved. See [M8C_R5_AUTHORED_REPORT.md](M8C_R5_AUTHORED_REPORT.md).
+The user liked the new rocks but identified floating-looking plants, a flat green grassland, too little pond sand and pixelated shadows. The separate Galaxy-rendered authored scene now has connected plant stalks and rachises, broader leaves, small grass blades, and a wider authored sand/ground atlas. Ultra phone captures and a short GPU measurement are in [M8C_R5_AUTHORED_REPORT.md](M8C_R5_AUTHORED_REPORT.md). Shadows still look coarse; an experimental shoreline fit was reverted after it failed the visual check. Finished shoreline/vegetation, grounded architecture, underwater art and user visual approval remain outstanding. Latest debug APK is in `~/Downloads/PainterEngine-Mobile-Explore-debug.apk`.
 
 # M8C-R5 art continuation — experimental; art pass incomplete
 
