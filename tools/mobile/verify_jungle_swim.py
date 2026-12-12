@@ -3,7 +3,7 @@
 import argparse,io,json,re,subprocess,time
 from pathlib import Path
 from PIL import Image
-p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',required=True,type=Path);p.add_argument('--scene',default='jungle-lake',choices=('jungle-lake','jungle-r4','jungle-r5','jungle-r5-art'));a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False);app='org.painterengine.mobile';result={}
+p=argparse.ArgumentParser();p.add_argument('--adb',default='adb');p.add_argument('--output',required=True,type=Path);p.add_argument('--scene',default='jungle-lake',choices=('jungle-lake','jungle-r4','jungle-r5','jungle-r5-art','jungle-r5-authored'));a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False);app='org.painterengine.mobile';result={}
 def adb(*x,binary=False):
  r=subprocess.run([a.adb,*x],capture_output=True,check=True,timeout=30).stdout;return r if binary else r.decode(errors='replace')
 def safe():
@@ -34,7 +34,7 @@ try:
   if any('PAINTER_LAKE swimming=1' in x for x in logs(mark)):entered=True;break
  if not entered:raise RuntimeError('Did not reach water with synthetic joystick')
  result['entered_water']=True
- if a.scene in ('jungle-r4','jungle-r5','jungle-r5-art'):
+ if a.scene in ('jungle-r4','jungle-r5','jungle-r5-art','jungle-r5-authored'):
   result['rejected_droplets_disabled']=not any('PAINTER_SPLASH event=entry' in x for x in logs(mark))
   result['ring_triggered']=any('PAINTER_RIPPLE kind=impact' in x for x in logs(mark))
   if not result['ring_triggered']:raise RuntimeError('No ring entry event observed')

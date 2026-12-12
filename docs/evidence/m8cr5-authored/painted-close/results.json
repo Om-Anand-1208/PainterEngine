@@ -1,0 +1,20 @@
+[
+  {
+    "scene": "jungle-r5-art",
+    "quality": "ultra",
+    "phase": 0,
+    "water": "clear",
+    "wind": "breeze",
+    "battery_c": 31.0,
+    "thermal_status": 0
+  },
+  {
+    "scene": "jungle-r5-authored",
+    "quality": "ultra",
+    "phase": 0,
+    "water": "clear",
+    "wind": "breeze",
+    "battery_c": 31.0,
+    "thermal_status": 0
+  }
+]

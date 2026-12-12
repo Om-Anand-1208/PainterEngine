@@ -1,0 +1,43 @@
+{
+  "active_nodes": 3,
+  "draw_items": 3,
+  "triangles": 960,
+  "meshes": {
+    "broadleaf": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 320
+    },
+    "fern": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 320
+    },
+    "flower": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 320
+    }
+  },
+  "images": [
+    {
+      "image": 0,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 1,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 2,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    }
+  ],
+  "logical_rgba8_mip_bytes": 4194300
+}

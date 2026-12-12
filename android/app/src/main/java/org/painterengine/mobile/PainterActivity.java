@@ -39,7 +39,7 @@ public final class PainterActivity extends SDLActivity {
     @Override protected String[] getArguments() {
         try {
             Path root=PainterAssets.stage(getFilesDir().toPath().resolve("painter-assets"), path -> getAssets().open(path));
-            String scene=preset("painter_scene","jungle-lake","arch","tree","temple","valley","pool","m8c-hero-study","m8cr3-corner","jungle-lake","jungle-r4","jungle-r5","jungle-r5-art",
+            String scene=preset("painter_scene","jungle-lake","arch","tree","temple","valley","pool","m8c-hero-study","m8cr3-corner","jungle-lake","jungle-r4","jungle-r5","jungle-r5-art","jungle-r5-authored",
                 "m8cr2-rock-raw","m8cr2-rock-current","m8cr2-rock-anime","m8cr2-wood-raw","m8cr2-wood-current","m8cr2-wood-anime");
             String lighting=preset("painter_lighting","shadow","lit","shadow");
             String art=preset("painter_art","standard","standard","anime","hybrid","painterly");
@@ -47,9 +47,9 @@ public final class PainterActivity extends SDLActivity {
             String atmosphere=preset("painter_atmosphere","daylight","off","daylight");
             String shadow=preset("painter_shadow_size","512","512","1024","2048");
             String run=preset("painter_run","interactive","interactive","short");
-            boolean r4family=scene.equals("jungle-r4")||scene.equals("jungle-r5")||scene.equals("jungle-r5-art");
+            boolean r4family=scene.equals("jungle-r4")||scene.equals("jungle-r5")||scene.equals("jungle-r5-art")||scene.equals("jungle-r5-authored");
             String explore=preset("painter_explore", run.equals("interactive") && (scene.equals("valley")||scene.equals("pool")||scene.equals("m8cr3-corner")||(scene.equals("jungle-lake")||r4family)) ? "on" : "off", "on", "off");
-            String name=scene.equals("jungle-r5-art") ? "jungle-lake-r5-art.glb" : scene.equals("jungle-r5") ? "jungle-lake-r5.glb" : r4family ? "jungle-lake-r4.glb" : scene.equals("jungle-lake") ? "jungle-lake.glb" : scene.equals("m8cr3-corner") ? "m8cr3-corner.glb" : scene.startsWith("m8cr2-") ? scene+".glb" : scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : scene.equals("m8c-hero-study") ? "m8c-hero-study.glb" : "valley-courtyard.glb";
+            String name=scene.equals("jungle-r5-authored") ? "jungle-lake-r5-authored.glb" : scene.equals("jungle-r5-art") ? "jungle-lake-r5-art.glb" : scene.equals("jungle-r5") ? "jungle-lake-r5.glb" : r4family ? "jungle-lake-r4.glb" : scene.equals("jungle-lake") ? "jungle-lake.glb" : scene.equals("m8cr3-corner") ? "m8cr3-corner.glb" : scene.startsWith("m8cr2-") ? scene+".glb" : scene.equals("arch") ? "arch.glb" : scene.equals("tree") ? "tree.glb" : scene.equals("temple") ? "classical-temple.glb" : scene.equals("pool") ? "pool-courtyard.glb" : scene.equals("m8c-hero-study") ? "m8c-hero-study.glb" : "valley-courtyard.glb";
             ArrayList<String> args=new ArrayList<>(Arrays.asList("--asset",root.resolve("scenes").resolve(name).toString(),
                 "--shader-dir",root.resolve("shaders").toString(),"--art",art,"--lighting",lighting,
                 "--environment",atmosphere,"--foliage-mips","ordinary","--benchmark"));

@@ -1,0 +1,293 @@
+{
+  "active_nodes": 236,
+  "draw_items": 236,
+  "triangles": 232540,
+  "meshes": {
+    "terrain_grass": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 6396
+    },
+    "terrain_sand": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 1796
+    },
+    "terrain_mountain": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 3360
+    },
+    "ruins": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 868
+    },
+    "ruin_trim": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 648
+    },
+    "m8b_water_surface": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 96
+    },
+    "lakebed_rocks": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 100
+    },
+    "aquatic_plants": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 98
+    },
+    "jungle_palm_trunk": {
+      "instances": 5,
+      "draws": 5,
+      "triangles": 4130
+    },
+    "jungle_palm_fronds": {
+      "instances": 5,
+      "draws": 5,
+      "triangles": 660
+    },
+    "trunk": {
+      "instances": 22,
+      "draws": 22,
+      "triangles": 110440
+    },
+    "leaf0": {
+      "instances": 22,
+      "draws": 22,
+      "triangles": 6556
+    },
+    "leaf1": {
+      "instances": 22,
+      "draws": 22,
+      "triangles": 7260
+    },
+    "leaf2": {
+      "instances": 22,
+      "draws": 22,
+      "triangles": 7612
+    },
+    "leaf3": {
+      "instances": 22,
+      "draws": 22,
+      "triangles": 7172
+    },
+    "curved_leaf_mesh": {
+      "instances": 48,
+      "draws": 48,
+      "triangles": 46080
+    },
+    "Cylinder": {
+      "instances": 48,
+      "draws": 48,
+      "triangles": 15360
+    },
+    "vine_stem": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 768
+    },
+    "vine0": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 16
+    },
+    "vine1": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 18
+    },
+    "vine2": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 2
+    },
+    "vine3": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 18
+    },
+    "r5_cliffs": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 594
+    },
+    "r5_temple": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 3108
+    },
+    "r5_relief": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 712
+    },
+    "r5_broadleaf": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 1168
+    },
+    "r5_fern_aquatic": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 5924
+    },
+    "r5_flowers": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 1440
+    },
+    "r5_submerged": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 140
+    }
+  },
+  "images": [
+    {
+      "image": 3,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_mip_bytes": 5592404
+    },
+    {
+      "image": 4,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_mip_bytes": 5592404
+    },
+    {
+      "image": 5,
+      "width": 4,
+      "height": 4,
+      "rgba8_mip_bytes": 84
+    },
+    {
+      "image": 6,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_mip_bytes": 5592404
+    },
+    {
+      "image": 7,
+      "width": 128,
+      "height": 64,
+      "rgba8_mip_bytes": 43692
+    },
+    {
+      "image": 8,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 9,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 10,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 11,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 12,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 13,
+      "width": 1312,
+      "height": 1199,
+      "rgba8_mip_bytes": 8386400
+    },
+    {
+      "image": 15,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 16,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 17,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 18,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 19,
+      "width": 256,
+      "height": 256,
+      "rgba8_mip_bytes": 349524
+    },
+    {
+      "image": 21,
+      "width": 1024,
+      "height": 1024,
+      "rgba8_mip_bytes": 5592404
+    },
+    {
+      "image": 22,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 23,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 24,
+      "width": 4,
+      "height": 4,
+      "rgba8_mip_bytes": 84
+    },
+    {
+      "image": 25,
+      "width": 8,
+      "height": 8,
+      "rgba8_mip_bytes": 340
+    },
+    {
+      "image": 26,
+      "width": 8,
+      "height": 8,
+      "rgba8_mip_bytes": 340
+    },
+    {
+      "image": 27,
+      "width": 8,
+      "height": 8,
+      "rgba8_mip_bytes": 340
+    }
+  ],
+  "logical_rgba8_mip_bytes": 39189488
+}

@@ -10,6 +10,7 @@
 #include "platform/mobile/recovery.hpp"
 #include "platform/mobile/walk_ground.hpp"
 #include "platform/mobile/r5_art_obstacles.hpp"
+#include "platform/mobile/r5_authored_obstacles.hpp"
 #include "platform/mobile/lake_swim.hpp"
 #include "platform/mobile/lake_swim_r4.hpp"
 #include "platform/mobile/water_interaction.hpp"
@@ -72,7 +73,7 @@ struct Options {
     bool shadowSpecified{},forceComposite{},showOverlay{true};
 };
 
-bool isR4JungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake-r4.glb" || path.filename()=="jungle-lake-r5.glb" || path.filename()=="jungle-lake-r5-art.glb"; }
+bool isR4JungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake-r4.glb" || path.filename()=="jungle-lake-r5.glb" || path.filename()=="jungle-lake-r5-art.glb" || path.filename()=="jungle-lake-r5-authored.glb"; }
 bool isJungleScene(const std::filesystem::path& path) { return path.filename()=="jungle-lake.glb" || isR4JungleScene(path); }
 bool hasWaterScene(const std::filesystem::path& path) {
     return path.filename()=="pool-courtyard.glb" || path.filename()=="hero-corner.glb" || path.filename()=="m8cr3-corner.glb" || isJungleScene(path);
@@ -329,7 +330,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
         }
         // The authored R5 backdrop extends beyond the generic fit guard. Its
         // eye view is supplied explicitly below and uses the existing far plane.
-        if (!(options.asset.filename()=="jungle-lake-r5-art.glb" && options.courtyardView=="eye"))
+        if (!((options.asset.filename()=="jungle-lake-r5-art.glb" || options.asset.filename()=="jungle-lake-r5-authored.glb") && options.courtyardView=="eye"))
             camera.fit(minimum, maximum);
         if(options.asset.filename()=="pool-courtyard.glb") camera.setView({.2f,2.7f,7.9f},{0.f,.85f,-3.2f});
         if(options.foliageView=="close") camera.setView({3.2f,3.5f,5.f},{0.f,3.2f,0.f});
@@ -447,7 +448,7 @@ void run(Options options, std::atomic_uint& validationErrors) {
             {{-5.36f,0,-5.16f},{-4.64f,2.8f,-4.44f}},{{-2.86f,0,-5.16f},{-2.14f,2.8f,-4.44f}},{{2.14f,0,-5.16f},{2.86f,2.8f,-4.44f}},{{4.64f,0,-5.16f},{5.36f,2.8f,-4.44f}},{{-1.73f,0,-5.12f},{-1.27f,2,-4.48f}},{{1.27f,0,-5.12f},{1.73f,2,-4.48f}},
             {{-3.3f,-1,-2.3f},{3.3f,3,2.3f}}}; // no swimming in M8B; conservatively block basin
         if(heroScene) { auto authored=m8cr3Obstacles(); obstacles.assign(authored.begin(),authored.end()); }
-        if(jungleScene) obstacles=options.asset.filename()=="jungle-lake-r5-art.glb"?jungleR5ArtObstacles():isR4JungleScene(options.asset)?jungleR4Obstacles():jungleLakeObstacles();
+        if(jungleScene) obstacles=options.asset.filename()=="jungle-lake-r5-authored.glb"?jungleR5AuthoredObstacles():options.asset.filename()=="jungle-lake-r5-art.glb"?jungleR5ArtObstacles():isR4JungleScene(options.asset)?jungleR4Obstacles():jungleLakeObstacles();
 
     }
 #endif

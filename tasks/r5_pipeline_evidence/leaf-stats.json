@@ -1,0 +1,14 @@
+{
+  "broadleaf": {
+    "triangles": 320,
+    "vertices": 225
+  },
+  "fern": {
+    "triangles": 320,
+    "vertices": 225
+  },
+  "flower": {
+    "triangles": 320,
+    "vertices": 225
+  }
+}

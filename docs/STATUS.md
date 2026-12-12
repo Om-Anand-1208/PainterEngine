@@ -1,3 +1,7 @@
+# R5 authored-art pipeline — experimental and incomplete
+
+A separate Galaxy-rendered study replaces leaf UVs/materials and the procedural backdrop with approved CC0 rock meshes. The requested finished shoreline, cliffs, architecture and underwater art remain incomplete and unapproved. See [M8C_R5_AUTHORED_REPORT.md](M8C_R5_AUTHORED_REPORT.md).
+
 # M8C-R5 art continuation — experimental; art pass incomplete
 
 The separate jungle-r5-art scene runs on Galaxy M05 and includes a revised backdrop, extra gate masonry, plants and underwater fragments. Matched screenshots still fall well short of the private visual target; detailed foliage, mountains, architecture, underwater art and user review remain open. See [M8C_R5_ART_REPORT.md](M8C_R5_ART_REPORT.md).

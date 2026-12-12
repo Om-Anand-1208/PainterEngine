@@ -1,0 +1,81 @@
+{
+  "active_nodes": 7,
+  "draw_items": 7,
+  "triangles": 10013,
+  "meshes": {
+    "r5_cliffs": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 693
+    },
+    "r5_temple": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 1568
+    },
+    "r5_relief": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 128
+    },
+    "r5_broadleaf": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 840
+    },
+    "r5_fern_aquatic": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 5204
+    },
+    "r5_flowers": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 1440
+    },
+    "r5_submerged": {
+      "instances": 1,
+      "draws": 1,
+      "triangles": 140
+    }
+  },
+  "images": [
+    {
+      "image": 0,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 1,
+      "width": 512,
+      "height": 512,
+      "rgba8_mip_bytes": 1398100
+    },
+    {
+      "image": 2,
+      "width": 4,
+      "height": 4,
+      "rgba8_mip_bytes": 84
+    },
+    {
+      "image": 3,
+      "width": 8,
+      "height": 8,
+      "rgba8_mip_bytes": 340
+    },
+    {
+      "image": 4,
+      "width": 8,
+      "height": 8,
+      "rgba8_mip_bytes": 340
+    },
+    {
+      "image": 5,
+      "width": 8,
+      "height": 8,
+      "rgba8_mip_bytes": 340
+    }
+  ],
+  "logical_rgba8_mip_bytes": 2797304
+}
